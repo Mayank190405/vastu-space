@@ -117,6 +117,19 @@ from core.coordinates.conventions import (
     CameraConvention,
     C_OPENCV_FROM_ARKIT
 )
+from core.reconstruction.depth_consistency import (
+    MultiViewDepthConsistencyEngine,
+    DepthConsistencyConfig,
+    DepthRejectionReason
+)
+from core.reconstruction.depth_diagnostics import (
+    export_all_depth_diagnostics,
+    export_depth_model_metadata,
+    export_depth_consistency_summary,
+    export_depth_pairwise_metrics_csv,
+    export_depth_rejection_reasons,
+    export_depth_alignment_parameters
+)
 
 ARTIFACT_DIRS = [
     "00_capture", "01_keyframes", "02_calibration", "03_features",
