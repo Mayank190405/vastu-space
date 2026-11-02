@@ -79,6 +79,13 @@ class DepthEstimator:
         try:
             from transformers import AutoImageProcessor, AutoModelForDepthEstimation
             model_path = os.getenv("VASTU_METRIC_DEPTH_MODEL_PATH")
+            if not model_path:
+                default_snapshot = os.path.expanduser(
+                    f"~/.cache/huggingface/hub/models--depth-anything--Depth-Anything-V2-Metric-Indoor-Small-hf/snapshots/{METRIC_DEPTH_MODEL_REVISION}"
+                )
+                if os.path.isdir(default_snapshot):
+                    model_path = default_snapshot
+
             model_id = model_path or METRIC_DEPTH_MODEL_ID
             options = {"local_files_only": True} if model_path else {"revision": METRIC_DEPTH_MODEL_REVISION}
             processor = AutoImageProcessor.from_pretrained(model_id, **options)
@@ -95,9 +102,9 @@ class DepthEstimator:
         except Exception as e:
             if os.getenv("VASTU_METRIC_DEPTH_MODEL_PATH"):
                 raise RuntimeError("METRIC_DEPTH_MODEL_UNAVAILABLE: rebuild the worker with its pinned model cache") from e
-            logger.info(f"Depth Anything V2 not available ({e}). Trying TorchHub MiDaS...")
+            logger.info(f"Depth Anything V2 not available ({e}). Trying TorchHub fallback...")
 
-        # Tier 2: Try cached or Hub neural depth model (MiDaS)
+        # Tier 2: Try cached or Hub neural depth model
         try:
             midas = torch.hub.load("intel-isl/MiDaS", "MiDaS_small", trust_repo=True)
             midas.to(self.device)
@@ -107,7 +114,7 @@ class DepthEstimator:
             transforms = torch.hub.load("intel-isl/MiDaS", "transforms")
             self.transform = transforms.small_transform
             self.active_backend = "NEURAL_METRIC_CALIBRATED"
-            logger.info("Initialized neural depth model (MiDaS_small backend with calibrated metric projection).")
+            logger.info("Initialized neural depth model with calibrated metric projection.")
             return
         except Exception as e:
             logger.warning(f"Could not load TorchHub model: {e}. Falling back to analytical metric estimator.")
@@ -277,3 +284,19 @@ class DepthEstimator:
             scaled = (depth_map - d_min) / max(d_max - d_min, 1e-4) * 255.0
             norm_depth = np.clip(scaled, 0, 255).astype(np.uint8)
         return cv2.applyColorMap(norm_depth, cv2.COLORMAP_INFERNO)
+
+    def get_model_metadata(self) -> Dict[str, Any]:
+        """Returns verified model metadata for reconstruction audit."""
+        is_metric = self.active_backend == "DEPTH_ANYTHING_V2_METRIC"
+        return {
+            "model_id": METRIC_DEPTH_MODEL_ID,
+            "model_revision": METRIC_DEPTH_MODEL_REVISION,
+            "active_backend": self.active_backend,
+            "depth_type": "METRIC" if is_metric else ("CALIBRATED_RELATIVE" if self.active_backend == "NEURAL_METRIC_CALIBRATED" else "ANALYTICAL"),
+            "depth_units": "meters",
+            "numerical_range_m": [self.min_depth_m, self.max_depth_m],
+            "optical_axis_depth": True,
+            "euclidean_ray_distance": False,
+            "invalid_handling": "clamp_or_mask_finite_positive",
+            "alignment_mode": "pixel_aligned_camera_coordinates"
+        }

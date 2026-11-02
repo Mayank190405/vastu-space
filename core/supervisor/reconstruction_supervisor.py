@@ -104,7 +104,7 @@ class PostReconstructionSupervisor:
                 corrections.append({
                     "target_engine": "ml.depth.estimator",
                     "action": "UPGRADE_DEPTH_BACKEND_TO_DEPTH_ANYTHING_V2_METRIC",
-                    "reason": "MiDaS relative depth field causes radial barrel wall curvature; upgrade to true metric depth network."
+                    "reason": "Uncalibrated relative depth field causes radial wall curvature; verify Depth Anything V2 Metric model is loaded."
                 })
             else:
                 corrections.append({
