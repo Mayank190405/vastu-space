@@ -3485,6 +3485,14 @@ class VastuDigitalTwinPipeline:
         <div class="poi-hint" id="poi-place-hint">
             Click anywhere on the 3D reconstruction to place a POI marker.
         </div>
+        <input type="text" id="poi-search" class="poi-input" placeholder="Search POIs (e.g., Entrance, Kitchen)..." style="font-size:12px; padding:7px 10px;">
+        <div id="nav-status-bar" style="display:none; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:8px; background:rgba(16,185,129,0.14); border:1px solid #10b981; font-size:11px;">
+            <span id="nav-status-text" style="color:#6ee7b7; font-family:'JetBrains Mono',monospace;">Path ready</span>
+            <div style="display:flex; gap:4px;">
+                <button class="btn" id="btn-nav-walk" style="padding:3px 8px; font-size:10px;">Walk</button>
+                <button class="btn" id="btn-nav-clear" style="padding:3px 7px; font-size:10px;">✕</button>
+            </div>
+        </div>
         <div class="poi-list" id="poi-list">
             <div style="font-size:11px; color:var(--text-muted); padding:6px 2px;">No POIs placed yet. Click "+ Place POI" then click on the 3D scene.</div>
         </div>
@@ -3496,9 +3504,10 @@ class VastuDigitalTwinPipeline:
             <div class="poi-coords" id="poi-detail-coords"></div>
             <div id="poi-detail-notes" style="font-size:11px; color:var(--text-muted); display:none;"></div>
             <div class="btn-group" style="margin-top:2px;">
+                <button class="btn active" id="btn-poi-nav">Navigate</button>
                 <button class="btn" id="btn-poi-focus">Focus</button>
                 <button class="btn" id="btn-poi-edit">Edit</button>
-                <button class="btn btn-danger" id="btn-poi-delete">Delete</button>
+                <button class="btn btn-danger" id="btn-poi-delete">Del</button>
             </div>
         </div>
     </div>
@@ -3923,6 +3932,7 @@ class VastuDigitalTwinPipeline:
         let isPlacePoiMode = false;
         let pendingPoiPoint = null;
         let editingPoiId = null;
+        let poiSearchQuery = '';
 
         const poiGroup = new THREE.Group();
         scene.add(poiGroup);
@@ -4023,8 +4033,17 @@ class VastuDigitalTwinPipeline:
 
             poiCountEl.textContent = String(pois.length);
 
+            const filteredPois = poiSearchQuery
+                ? pois.filter(p =>
+                    (p.label || '').toLowerCase().includes(poiSearchQuery) ||
+                    (p.category || '').toLowerCase().includes(poiSearchQuery) ||
+                    (p.notes || '').toLowerCase().includes(poiSearchQuery))
+                : pois;
+
             if (pois.length === 0) {{
                 poiListEl.innerHTML = '<div style="font-size:11px; color:var(--text-muted); padding:6px 2px;">No POIs placed yet. Click "+ Place POI" then click on the 3D scene.</div>';
+            }} else if (filteredPois.length === 0) {{
+                poiListEl.innerHTML = '<div style="font-size:11px; color:var(--text-muted); padding:6px 2px;">No POIs match "' + escapeHtml(poiSearchQuery) + '".</div>';
             }} else {{
                 poiListEl.innerHTML = '';
             }}
@@ -4044,7 +4063,10 @@ class VastuDigitalTwinPipeline:
                 }});
                 poiLabelsLayer.appendChild(tag);
                 poiLabelEls.set(poi.id, tag);
+            }});
 
+            filteredPois.forEach((poi) => {{
+                const cssColor = POI_CATEGORY_CSS[poi.category] || '#dfb873';
                 const row = document.createElement('div');
                 row.className = 'poi-item' + (poi.id === selectedPoiId ? ' selected' : '');
                 row.innerHTML = `
@@ -4284,6 +4306,277 @@ class VastuDigitalTwinPipeline:
             renderPois();
         }})();
 
+        // --- VĀSTU Spatial Search & Obstacle-Aware Floor Pathfinding (A*) ---
+        const poiSearchInput = document.getElementById('poi-search');
+        const navStatusBar = document.getElementById('nav-status-bar');
+        const navStatusText = document.getElementById('nav-status-text');
+        const btnNavWalk = document.getElementById('btn-nav-walk');
+        const btnNavClear = document.getElementById('btn-nav-clear');
+        const btnPoiNav = document.getElementById('btn-poi-nav');
+
+        const navPathGroup = new THREE.Group();
+        scene.add(navPathGroup);
+        let activeNavWaypoints = [];
+        let isAutoWalking = false;
+        let autoWalkIdx = 0;
+        let cachedNavGrid = null;
+
+        if (poiSearchInput) {{
+            poiSearchInput.addEventListener('input', (e) => {{
+                poiSearchQuery = (e.target.value || '').trim().toLowerCase();
+                renderPois();
+            }});
+            poiSearchInput.addEventListener('keydown', (e) => {{
+                if (e.key === 'Enter' && poiSearchQuery) {{
+                    const match = pois.find(p =>
+                        (p.label || '').toLowerCase().includes(poiSearchQuery) ||
+                        (p.category || '').toLowerCase().includes(poiSearchQuery)
+                    );
+                    if (match) {{
+                        selectPoi(match.id);
+                        navigateToPoi(match);
+                    }}
+                }}
+            }});
+        }}
+
+        function buildWalkableGrid() {{
+            if (cachedNavGrid) return cachedNavGrid;
+            const box = pcdBbox ? pcdBbox.clone() : new THREE.Box3(new THREE.Vector3(-4, 0, -4), new THREE.Vector3(4, 2.5, 4));
+            const res = 0.14;
+            const minX = box.min.x - 0.3;
+            const maxX = box.max.x + 0.3;
+            const minZ = box.min.z - 0.3;
+            const maxZ = box.max.z + 0.3;
+            const floorY = Math.max(0.0, box.min.y);
+            const cols = Math.max(8, Math.min(120, Math.ceil((maxX - minX) / res)));
+            const rows = Math.max(8, Math.min(120, Math.ceil((maxZ - minZ) / res)));
+            const rawBlocked = new Uint8Array(cols * rows);
+
+            const markVertex = (vx, vy, vz) => {{
+                const hAboveFloor = vy - floorY;
+                if (hAboveFloor >= 0.22 && hAboveFloor <= 1.85) {{
+                    const gx = Math.floor((vx - minX) / res);
+                    const gz = Math.floor((vz - minZ) / res);
+                    if (gx >= 0 && gx < cols && gz >= 0 && gz < rows) {{
+                        rawBlocked[gz * cols + gx] = 1;
+                    }}
+                }}
+            }};
+
+            if (meshObject) {{
+                meshObject.updateMatrixWorld(true);
+                meshObject.traverse((child) => {{
+                    if (child.isMesh && child.geometry && child.geometry.attributes.position) {{
+                        const pos = child.geometry.attributes.position;
+                        const step = Math.max(1, Math.floor(pos.count / 25000));
+                        const v = new THREE.Vector3();
+                        for (let i = 0; i < pos.count; i += step) {{
+                            v.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
+                            markVertex(v.x, v.y, v.z);
+                        }}
+                    }}
+                }});
+            }} else if (pcdObject && pcdObject.geometry && pcdObject.geometry.attributes.position) {{
+                const pos = pcdObject.geometry.attributes.position;
+                const step = Math.max(1, Math.floor(pos.count / 25000));
+                for (let i = 0; i < pos.count; i += step) {{
+                    markVertex(pos.getX(i), pos.getY(i), pos.getZ(i));
+                }}
+            }}
+
+            const inflated = new Uint8Array(rawBlocked);
+            for (let z = 1; z < rows - 1; z++) {{
+                for (let x = 1; x < cols - 1; x++) {{
+                    if (rawBlocked[z * cols + x]) {{
+                        for (let dz = -1; dz <= 1; dz++) {{
+                            for (let dx = -1; dx <= 1; dx++) {{
+                                inflated[(z + dz) * cols + (x + dx)] = 1;
+                            }}
+                        }}
+                    }}
+                }}
+            }}
+
+            cachedNavGrid = {{ res, minX, minZ, floorY, cols, rows, rawBlocked, inflated }};
+            return cachedNavGrid;
+        }}
+
+        function findNearestFree(grid, blocked, sx, sz) {{
+            const cx = Math.max(0, Math.min(grid.cols - 1, sx));
+            const cz = Math.max(0, Math.min(grid.rows - 1, sz));
+            if (!blocked[cz * grid.cols + cx]) return [cx, cz];
+            for (let r = 1; r <= 12; r++) {{
+                for (let dz = -r; dz <= r; dz++) {{
+                    for (let dx = -r; dx <= r; dx++) {{
+                        const nx = cx + dx, nz = cz + dz;
+                        if (nx >= 0 && nx < grid.cols && nz >= 0 && nz < grid.rows && !blocked[nz * grid.cols + nx]) {{
+                            return [nx, nz];
+                        }}
+                    }}
+                }}
+            }}
+            return [cx, cz];
+        }}
+
+        function runAStar(grid, blocked, sCell, gCell) {{
+            const cols = grid.cols, rows = grid.rows;
+            const total = cols * rows;
+            const startIdx = sCell[1] * cols + sCell[0];
+            const goalIdx = gCell[1] * cols + gCell[0];
+            const gScore = new Float32Array(total).fill(Infinity);
+            const fScore = new Float32Array(total).fill(Infinity);
+            const parent = new Int32Array(total).fill(-1);
+            const closed = new Uint8Array(total);
+            const open = [startIdx];
+            gScore[startIdx] = 0;
+            fScore[startIdx] = Math.hypot(gCell[0] - sCell[0], gCell[1] - sCell[1]);
+
+            const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]];
+            while (open.length > 0) {{
+                let bestPos = 0;
+                for (let i = 1; i < open.length; i++) {{
+                    if (fScore[open[i]] < fScore[open[bestPos]]) bestPos = i;
+                }}
+                const cur = open.splice(bestPos, 1)[0];
+                if (cur === goalIdx) {{
+                    const path = [];
+                    let p = cur;
+                    while (p !== -1) {{
+                        const px = p % cols, pz = Math.floor(p / cols);
+                        path.push(new THREE.Vector3(grid.minX + (px + 0.5) * grid.res, grid.floorY + 0.06, grid.minZ + (pz + 0.5) * grid.res));
+                        p = parent[p];
+                    }}
+                    return path.reverse();
+                }}
+                closed[cur] = 1;
+                const cx = cur % cols, cz = Math.floor(cur / cols);
+                for (const [dx, dz, cost] of dirs) {{
+                    const nx = cx + dx, nz = cz + dz;
+                    if (nx < 0 || nx >= cols || nz < 0 || nz >= rows) continue;
+                    const nIdx = nz * cols + nx;
+                    if (closed[nIdx] || blocked[nIdx]) continue;
+                    if (dx !== 0 && dz !== 0 && (blocked[cz * cols + nx] || blocked[nz * cols + cx])) continue;
+                    const tentG = gScore[cur] + cost;
+                    if (tentG < gScore[nIdx]) {{
+                        parent[nIdx] = cur;
+                        gScore[nIdx] = tentG;
+                        fScore[nIdx] = tentG + Math.hypot(gCell[0] - nx, gCell[1] - nz);
+                        if (!open.includes(nIdx)) open.push(nIdx);
+                    }}
+                }}
+            }}
+            return null;
+        }}
+
+        function clearNavigationPath() {{
+            while (navPathGroup.children.length > 0) navPathGroup.remove(navPathGroup.children[0]);
+            activeNavWaypoints = [];
+            isAutoWalking = false;
+            if (navStatusBar) navStatusBar.style.display = 'none';
+            if (btnNavWalk) btnNavWalk.textContent = 'Walk';
+        }}
+
+        function navigateToPoi(poi) {{
+            if (!poi) return;
+            clearNavigationPath();
+            const grid = buildWalkableGrid();
+            const startPos = camera.position.clone();
+            const gx0 = Math.floor((startPos.x - grid.minX) / grid.res);
+            const gz0 = Math.floor((startPos.z - grid.minZ) / grid.res);
+            const gx1 = Math.floor((poi.position.x - grid.minX) / grid.res);
+            const gz1 = Math.floor((poi.position.z - grid.minZ) / grid.res);
+
+            let path = runAStar(grid, grid.inflated, findNearestFree(grid, grid.inflated, gx0, gz0), findNearestFree(grid, grid.inflated, gx1, gz1));
+            if (!path) {{
+                path = runAStar(grid, grid.rawBlocked, findNearestFree(grid, grid.rawBlocked, gx0, gz0), findNearestFree(grid, grid.rawBlocked, gx1, gz1));
+            }}
+            if (!path || path.length < 2) {{
+                path = [
+                    new THREE.Vector3(startPos.x, grid.floorY + 0.06, startPos.z),
+                    new THREE.Vector3(poi.position.x, grid.floorY + 0.06, poi.position.z)
+                ];
+            }}
+
+            activeNavWaypoints = path;
+            const curve = new THREE.CatmullRomCurve3(path);
+            const tubeGeom = new THREE.TubeGeometry(curve, Math.max(16, path.length * 3), 0.032, 8, false);
+            const tubeMat = new THREE.MeshBasicMaterial({{ color: 0x10b981, transparent: true, opacity: 0.92 }});
+            navPathGroup.add(new THREE.Mesh(tubeGeom, tubeMat));
+
+            // Directional chevrons along the walkable floor path
+            let totalDist = 0;
+            for (let i = 1; i < path.length; i++) {{
+                totalDist += path[i].distanceTo(path[i - 1]);
+                if (i % 3 === 0 || i === path.length - 1) {{
+                    const coneGeom = new THREE.ConeGeometry(0.065, 0.14, 10);
+                    coneGeom.rotateX(Math.PI / 2);
+                    const coneMat = new THREE.MeshBasicMaterial({{ color: 0xdfb873 }});
+                    const cone = new THREE.Mesh(coneGeom, coneMat);
+                    cone.position.copy(path[i]).setY(grid.floorY + 0.09);
+                    cone.lookAt(path[Math.min(path.length - 1, i + 1)].x, grid.floorY + 0.09, path[Math.min(path.length - 1, i + 1)].z);
+                    navPathGroup.add(cone);
+                }}
+            }}
+
+            if (navStatusBar && navStatusText) {{
+                navStatusBar.style.display = 'flex';
+                navStatusText.textContent = `Path to ${{poi.label}}: ${{totalDist.toFixed(2)}} m`;
+            }}
+        }}
+
+        if (btnPoiNav) {{
+            btnPoiNav.addEventListener('click', () => {{
+                const sel = pois.find(p => p.id === selectedPoiId);
+                if (sel) navigateToPoi(sel);
+            }});
+        }}
+        if (btnNavClear) {{
+            btnNavClear.addEventListener('click', clearNavigationPath);
+        }}
+        if (btnNavWalk) {{
+            btnNavWalk.addEventListener('click', () => {{
+                if (activeNavWaypoints.length < 2) return;
+                isAutoWalking = !isAutoWalking;
+                if (isAutoWalking) {{
+                    autoWalkIdx = 0;
+                    isRoamMode = false;
+                    btnModeOrbit.classList.add('active');
+                    btnModeRoam.classList.remove('active');
+                    roamHud.style.display = 'none';
+                    crosshair.style.display = 'none';
+                    btnNavWalk.textContent = 'Stop';
+                }} else {{
+                    btnNavWalk.textContent = 'Walk';
+                }}
+            }});
+        }}
+
+        function stepAutoWalk(delta) {{
+            if (!isAutoWalking || activeNavWaypoints.length < 2) return;
+            const targetWp = activeNavWaypoints[autoWalkIdx];
+            const walkY = (cachedNavGrid ? cachedNavGrid.floorY : 0.0) + 1.45;
+            const dest = new THREE.Vector3(targetWp.x, walkY, targetWp.z);
+            const dist = camera.position.distanceTo(dest);
+            if (dist < 0.25) {{
+                if (autoWalkIdx < activeNavWaypoints.length - 1) {{
+                    autoWalkIdx++;
+                }} else {{
+                    isAutoWalking = false;
+                    if (btnNavWalk) btnNavWalk.textContent = 'Walk';
+                    return;
+                }}
+            }} else {{
+                const step = Math.min(dist, 2.2 * Math.max(0.008, Math.min(0.05, delta)));
+                const dir = dest.clone().sub(camera.position).normalize();
+                camera.position.addScaledVector(dir, step);
+                const lookIdx = Math.min(activeNavWaypoints.length - 1, autoWalkIdx + 2);
+                const lookPt = activeNavWaypoints[lookIdx];
+                orbitControls.target.set(lookPt.x, walkY - 0.15, lookPt.z);
+                orbitControls.update();
+            }}
+        }}
+
         function animate() {{
             requestAnimationFrame(animate);
             const time = performance.now();
@@ -4316,6 +4609,7 @@ class VastuDigitalTwinPipeline:
             }}
 
             prevTime = time;
+            stepAutoWalk(delta);
             updatePoiLabels();
             renderer.render(scene, camera);
         }}

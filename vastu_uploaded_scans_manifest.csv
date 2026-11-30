@@ -1,0 +1,6 @@
+file,room,floor,device,resolution_fps,exposure_focus_locked,lighting,capture_date,duration,original_phone_filename,notes
+vastu-01f3ccf7-upright.vercel.app,Main Hall,Ground,iPhone 16,1920x1440 6.35fps,no (ARKit auto),indoor room lights,2026-11-30,2:24,8860f73e_capture.mp4,912 frames; upright-aligned preview; https://vastu-01f3ccf7-upright.vercel.app
+vastu-4ad870b6-4265186487.vercel.app,Main Hall,Ground,iPhone 16,1920x1440 10.29fps,no (ARKit auto),indoor room lights,2026-11-26,1:06,f50ef952_capture.mp4,680 frames; attempt-4265186487; https://vastu-4ad870b6-4265186487.vercel.app
+vastu-4ad870b6-icp5.vercel.app,Main Hall,Ground,iPhone 16,1920x1440 10.29fps,no (ARKit auto),indoor room lights,2026-11-26,1:06,f50ef952_capture.mp4,680 frames; attempt-icp-5 (ICP refined); https://vastu-4ad870b6-icp5.vercel.app
+vastu-eabb950c-2319392093.vercel.app,Main Hall,Ground,iPhone 16,1920x1440 8.12fps,no (ARKit auto),indoor room lights,2026-11-30,1:42,a4a1b106_capture.mp4,827 frames; attempt-2319392093; https://vastu-eabb950c-2319392093.vercel.app
+vastu-sample-indoor.vercel.app,Sample Indoor,Unknown,Sample Dataset,1280x720 30fps,unknown,indoor,2026-11-02,0:04,sample_indoor_scan.mp4,120 frames; test_data/sample_indoor_scan.mp4; https://vastu-sample-indoor.vercel.app
