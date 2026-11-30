@@ -1,0 +1,35 @@
+{
+  "mean_pixel_rmse": 0.66,
+  "geometric_reprojection": {
+    "mean_rmse_px": 0.66,
+    "median_error_px": 0.66,
+    "p90_error_px": 0.66,
+    "p95_error_px": 0.66,
+    "outlier_percentage_gt_3px": 0.0,
+    "status": "PASS"
+  },
+  "photometric_intensity": {
+    "color_intensity_rmse_0_255": 68.81,
+    "color_intensity_percentage_error": 26.98,
+    "status": "FAIL"
+  },
+  "evaluated_frames": {
+    "frame_00": {
+      "reprojected_points": 26069,
+      "photometric_intensity_rmse": 44.95,
+      "diff_map": "21_reprojection/reproj_frame_00.png"
+    },
+    "frame_08": {
+      "reprojected_points": 4403,
+      "photometric_intensity_rmse": 97.41,
+      "diff_map": "21_reprojection/reproj_frame_08.png"
+    },
+    "frame_16": {
+      "reprojected_points": 3582,
+      "photometric_intensity_rmse": 64.07,
+      "diff_map": "21_reprojection/reproj_frame_16.png"
+    }
+  },
+  "metric_semantics": "Decoupled 2D geometric pixel Euclidean reprojection error (px) vs 8-bit photometric color intensity difference (0..255)",
+  "status": "FAIL"
+}

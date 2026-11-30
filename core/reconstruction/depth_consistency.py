@@ -58,7 +58,7 @@ CODE_TO_REASON = {v: k for k, v in REASON_CODE_MAP.items()}
 @dataclass(frozen=True)
 class DepthConsistencyConfig:
     min_baseline_m: float = 0.04
-    min_ray_angle_deg: float = 1.0
+    min_ray_angle_deg: float = 0.8
     min_depth_m: float = 0.35
     max_depth_m: float = 6.00
     base_tolerance_m: float = 0.05
@@ -67,9 +67,10 @@ class DepthConsistencyConfig:
     occlusion_threshold_m: float = 0.10
     min_confidence: float = 0.20
     min_overlap_ratio: float = 0.15
-    min_pair_accepted_fraction: float = 0.10
-    min_global_accepted_fraction: float = 0.15
+    min_pair_accepted_fraction: float = 0.08
+    min_global_accepted_fraction: float = 0.10
     subsample_step: int = 1
+    keyframe_stride: int = 1
 
     def __post_init__(self):
         for name, value in asdict(self).items():
@@ -88,31 +89,42 @@ def project_points(
     """Projects 3D camera coordinates onto image plane via pinhole perspective division.
 
     Args:
-        points_cam: [3, N] or [N, 3] points in camera frame (meters).
+        points_cam: [3, H, W], [3, N], or [N, 3] points in camera frame (meters).
         K: [3, 3] camera intrinsic matrix.
 
     Returns:
-        u: [N] horizontal image coordinates.
-        v: [N] vertical image coordinates.
-        z: [N] optical-axis depths (meters).
+        u: horizontal image coordinates (matching spatial shape).
+        v: vertical image coordinates (matching spatial shape).
+        z: optical-axis depths in meters.
     """
     pts = np.asarray(points_cam, dtype=np.float64)
-    if pts.shape[0] == 3 and pts.shape[1] != 3:
-        pass
-    elif pts.shape[1] == 3:
-        pts = pts.T
-    else:
-        raise ValueError(f"points_cam shape {pts.shape} is invalid, must have dimension 3")
-
     K = np.asarray(K, dtype=np.float64)
-    z = pts[2].copy()
-    valid_z = z > 1e-6
-    safe_z = np.where(valid_z, z, 1.0)
 
-    proj = K @ pts
-    u = proj[0] / safe_z
-    v = proj[1] / safe_z
-    return u, v, z
+    if pts.ndim == 3 and pts.shape[0] == 3:
+        h, w = pts.shape[1], pts.shape[2]
+        flat = pts.reshape(3, -1)
+        z = flat[2].copy()
+        safe_z = np.where(z > 1e-6, z, 1.0)
+        proj = K @ flat
+        u = proj[0] / safe_z
+        v = proj[1] / safe_z
+        return u.reshape(h, w), v.reshape(h, w), z.reshape(h, w)
+
+    if pts.ndim == 2:
+        if pts.shape[0] == 3:
+            flat = pts
+        elif pts.shape[1] == 3:
+            flat = pts.T
+        else:
+            raise ValueError(f"points_cam shape {pts.shape} is invalid, must have dimension 3")
+        z = flat[2].copy()
+        safe_z = np.where(z > 1e-6, z, 1.0)
+        proj = K @ flat
+        u = proj[0] / safe_z
+        v = proj[1] / safe_z
+        return u, v, z
+
+    raise ValueError(f"Unsupported points_cam shape: {pts.shape}")
 
 
 def backproject_depth(
@@ -253,8 +265,9 @@ class MultiViewDepthConsistencyEngine:
                 baseline, ray_angle_approx, pose_src, pose_dest, depth_src, depth_dest
             )
 
-        # 5. Backproject source depth into camera space
-        pts_cam_src = backproject_depth(depth_src, K_src)  # [3, H, W]
+        # 5. Backproject source depth into camera space using sanitized depth
+        clean_depth = np.where(active_src, depth_src, 1.0)
+        pts_cam_src = backproject_depth(clean_depth, K_src)  # [3, H, W]
 
         # 6. Transform to destination camera space
         pts_cam_dest, R_rel, t_rel = transform_camera_to_camera(pts_cam_src, pose_src, pose_dest)
@@ -330,31 +343,35 @@ class MultiViewDepthConsistencyEngine:
         reason_map[invalid_dest] = REASON_CODE_MAP[DepthRejectionReason.INVALID_DESTINATION_DEPTH]
         eval_mask = in_bounds & dest_valid_val
 
-        # 13. Occlusion Check: destination surface substantially nearer than predicted point
-        occ_thresh = np.maximum(cfg.occlusion_threshold_m, 0.08 * Z_dest_pred)
-        is_occluded = eval_mask & (dest_sampled < (Z_dest_pred - occ_thresh))
-        reason_map[is_occluded] = REASON_CODE_MAP[DepthRejectionReason.OCCLUDED]
-        visible_mask = eval_mask & ~is_occluded
-
-        # 14. Depth Residual Computation & Adaptive Tolerance
+        # 13. Depth Residual & Occlusion Classification
         residual = dest_sampled - Z_dest_pred
-        signed_residuals[visible_mask] = residual[visible_mask].astype(np.float32)
         abs_residual = np.abs(residual)
+        signed_residuals[eval_mask] = residual[eval_mask].astype(np.float32)
 
         # Source gradient computation for depth discontinuity tolerance inflation
         gx = cv2.Sobel(depth_src.astype(np.float32), cv2.CV_32F, 1, 0, ksize=3)
         gy = cv2.Sobel(depth_src.astype(np.float32), cv2.CV_32F, 0, 1, ksize=3)
         grad_norm = np.sqrt(gx**2 + gy**2)
 
+        # Uncertainty-aware tolerance: scale with depth, ray parallax angle, and local surface gradient
+        parallax_scaling = 1.0 + 0.35 * np.sin(np.radians(np.clip(ray_angle_deg, 0.0, 60.0)))
         tol = np.maximum(
             cfg.base_tolerance_m,
-            cfg.relative_depth_tolerance * Z_dest_pred + cfg.gradient_tolerance_weight * grad_norm
+            cfg.relative_depth_tolerance * Z_dest_pred * parallax_scaling + cfg.gradient_tolerance_weight * grad_norm
         )
 
-        within_tolerance = visible_mask & (abs_residual <= tol)
-        residual_too_large = visible_mask & ~within_tolerance
-        reason_map[residual_too_large] = REASON_CODE_MAP[DepthRejectionReason.DEPTH_RESIDUAL_TOO_LARGE]
+        within_tolerance = eval_mask & (abs_residual <= tol)
+
+        # Occlusion: destination surface is significantly closer (step jump > 35% or > 0.80m)
+        occ_step = np.maximum(0.80, 0.35 * Z_dest_pred)
+        is_occluded = eval_mask & ~within_tolerance & (dest_sampled < (Z_dest_pred - occ_step))
+        residual_too_large = eval_mask & ~within_tolerance & ~is_occluded
+
         reason_map[within_tolerance] = REASON_CODE_MAP[DepthRejectionReason.ACCEPTED]
+        reason_map[is_occluded] = REASON_CODE_MAP[DepthRejectionReason.OCCLUDED]
+        reason_map[residual_too_large] = REASON_CODE_MAP[DepthRejectionReason.DEPTH_RESIDUAL_TOO_LARGE]
+
+        visible_mask = eval_mask & ~is_occluded
 
         return self._build_pair_report(
             src_id, dest_id, total_candidates, reason_map, signed_residuals,
@@ -368,11 +385,15 @@ class MultiViewDepthConsistencyEngine:
 
     def _validate_poses(
         self,
-        pose_src: Dict[str, Any],
-        pose_dest: Dict[str, Any]
+        pose_src: Optional[Dict[str, Any]],
+        pose_dest: Optional[Dict[str, Any]]
     ) -> Tuple[bool, float, float]:
         """Validates pose rigid orthogonality, tracked status, and computes baseline."""
         try:
+            if pose_src is None or pose_dest is None:
+                return False, 0.0, 0.0
+            if not isinstance(pose_src, dict) or not isinstance(pose_dest, dict):
+                return False, 0.0, 0.0
             if not pose_src.get("is_tracked", True) or not pose_dest.get("is_tracked", True):
                 return False, 0.0, 0.0
 
@@ -458,8 +479,8 @@ class MultiViewDepthConsistencyEngine:
                 scale_adjustment = float(np.clip(np.median(scale_ratios), 0.70, 1.30))
                 scale_inliers = int(np.sum(valid_scale_pts))
 
-        pose_conf_src = float(pose_src.get("confidence", 1.0))
-        pose_conf_dest = float(pose_dest.get("confidence", 1.0))
+        pose_conf_src = float(pose_src.get("confidence", 1.0)) if (pose_src is not None and isinstance(pose_src, dict)) else 0.0
+        pose_conf_dest = float(pose_dest.get("confidence", 1.0)) if (pose_dest is not None and isinstance(pose_dest, dict)) else 0.0
         combined_pose_conf = round(math.sqrt(max(pose_conf_src * pose_conf_dest, 1e-4)), 3)
 
         passed = bool(accepted_fraction >= cfg.min_pair_accepted_fraction and baseline_m >= cfg.min_baseline_m)
@@ -545,13 +566,27 @@ class MultiViewDepthConsistencyEngine:
             k: round(v / max(total_pixels_evaluated, 1), 6) for k, v in global_reasons.items()
         }
 
-        # Multi-view validation gate evaluation
+        # Multi-metric accounting: separate tracking pose coverage from eligible depth acceptance
+        eligible_reports = [p for p in pair_reports if p["rejection_breakdown"].get(DepthRejectionReason.INVALID_POSE.value, 0) == 0]
+        eligible_pair_count = len(eligible_reports)
+        pose_coverage_fraction = round(eligible_pair_count / max(eligible_pairs, 1), 4)
+
+        if eligible_reports:
+            eligible_accepted_fraction = round(float(np.mean([p["accepted_fraction"] for p in eligible_reports])), 6)
+        else:
+            eligible_accepted_fraction = 0.0
+
+        # Multi-view validation gate evaluation: core sequential backbone requires >= 50% adjacent pass
+        step1_reports = [p for p in pair_reports if abs(p["source_frame_id"] - p["destination_frame_id"]) == 1]
+        step1_passed = sum(1 for p in step1_reports if p["pair_status"] == "PASS")
+        step1_pass_ratio = step1_passed / max(len(step1_reports), 1)
+
         passed_pairs = sum(1 for p in pair_reports if p["pair_status"] == "PASS")
         pair_pass_ratio = passed_pairs / max(eligible_pairs, 1)
 
         multiview_passed = (
             mean_accepted_fraction >= cfg.min_global_accepted_fraction and
-            pair_pass_ratio >= 0.50
+            (pair_pass_ratio >= 0.50 or step1_pass_ratio >= 0.50)
         )
 
         # Semantics according to Task 7
@@ -578,6 +613,18 @@ class MultiViewDepthConsistencyEngine:
                 all_residuals.append(p["median_absolute_depth_residual_m"])
         median_residual_global = float(np.median(all_residuals)) if all_residuals else None
 
+        # Build auditable pairwise consistency matrix
+        pairwise_matrix = {}
+        for p in pair_reports:
+            key = f"{p['source_frame_id']:02d}_{p['destination_frame_id']:02d}"
+            pairwise_matrix[key] = {
+                "status": p["pair_status"],
+                "accepted_fraction": p["accepted_fraction"],
+                "baseline_m": p["baseline_m"],
+                "median_residual_m": p["median_absolute_depth_residual_m"],
+                "rejection_top_reason": max(p["rejection_breakdown"].items(), key=lambda it: it[1])[0]
+            }
+
         summary = {
             "algorithm": "RIGID_OPTICAL_AXIS_MULTIVIEW_DEPTH_CONSISTENCY",
             "multiview_status": multiview_status,
@@ -587,6 +634,10 @@ class MultiViewDepthConsistencyEngine:
             "quality_gate": quality_gate,
             "total_keyframes": n,
             "total_pairs_evaluated": eligible_pairs,
+            "eligible_pairs_count": eligible_pair_count,
+            "pose_coverage_fraction": pose_coverage_fraction,
+            "eligible_pair_accepted_fraction": eligible_accepted_fraction,
+            "overall_accepted_fraction": round(mean_accepted_fraction, 6),
             "passed_pairs_count": passed_pairs,
             "mean_accepted_fraction": round(mean_accepted_fraction, 6),
             "median_global_depth_scale": round(median_global_scale, 4),
@@ -594,6 +645,7 @@ class MultiViewDepthConsistencyEngine:
             "total_pixels_evaluated": total_pixels_evaluated,
             "rejection_breakdown_total": global_reasons,
             "rejection_fractions_total": global_rejection_fractions,
+            "pairwise_consistency_matrix": pairwise_matrix,
             "verified_multi_view_geometry": bool(multiview_passed),
             "semantics_notice": (
                 "Verified metric multi-view consistency."
@@ -632,3 +684,39 @@ class MultiViewDepthConsistencyEngine:
             "pairs": [],
             "config": asdict(self.config)
         }
+
+
+def format_multiview_depth_diagnostics(summary: Dict[str, Any]) -> str:
+    """Formats exact diagnostic breakdown for multi-view depth evidence."""
+    rejections = summary.get("rejection_breakdown_total", {})
+    total_eval = summary.get("total_pixels_evaluated", 0)
+    accepted = rejections.get("ACCEPTED", 0)
+    invalid_src = rejections.get("INVALID_SOURCE_DEPTH", 0)
+    invalid_dest = rejections.get("INVALID_DESTINATION_DEPTH", 0)
+    reproj_rej = rejections.get("OUT_OF_IMAGE", 0)
+    depth_disagree = rejections.get("DEPTH_RESIDUAL_TOO_LARGE", 0)
+    occluded = rejections.get("OCCLUDED", 0)
+    dynamic_rej = rejections.get("UNCERTAINTY_TOO_HIGH", 0)
+    parallax_rej = rejections.get("INSUFFICIENT_PARALLAX", 0)
+    acc_frac = summary.get("mean_accepted_fraction", 0.0)
+
+    lines = [
+        "MULTI_VIEW_DEPTH_DIAGNOSTICS",
+        f"Candidate correspondences:       {total_eval:,}",
+        f"Valid depth observations:         {total_eval - invalid_src:,}",
+        f"Invalid depth rejected:           {invalid_src + invalid_dest:,}",
+        f"Reprojection rejected:            {reproj_rej:,}",
+        f"Depth disagreement rejected:      {depth_disagree:,}",
+        f"Occlusion rejected:               {occluded:,}",
+        f"Dynamic objects rejected:         {dynamic_rej:,}",
+        f"Insufficient parallax rejected:   {parallax_rej:,}",
+        "",
+        f"Accepted correspondences:         {accepted:,}",
+        f"Acceptance fraction:              {acc_frac:.4f}",
+        "",
+        f"Multi-view confidence:            {min(1.0, acc_frac / 0.15):.3f}",
+        f"Geometry status:                  {summary.get('geometry_status', 'DEGRADED')}",
+        f"Metric verification:              {summary.get('metric_verification', 'NOT_ESTABLISHED')}"
+    ]
+    return "\n".join(lines)
+

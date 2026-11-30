@@ -1,24 +1,21 @@
 {
-  "total_points": 335607,
+  "total_points": 298149,
   "bounding_box_min": [
-    -0.716,
-    -0.062,
-    0.801
+    -3.182589489867505,
+    -3.1305999099936974,
+    -0.7780715748804278
   ],
   "bounding_box_max": [
-    2.866,
-    2.368,
-    4.058
+    1.6500917372662396,
+    0.8155831252740247,
+    3.692610163212955
   ],
   "dimensions_m": {
-    "width_x": 3.58,
-    "height_y": 2.43,
-    "depth_z": 3.26
+    "width_x": 4.832681227133745,
+    "height_y": 3.946183035267722,
+    "depth_z": 4.470681738093383
   },
+  "room_ceiling_height_m": null,
   "floor_level_m": 0.0,
-  "spatial_variance": [
-    0.8076,
-    0.4069,
-    0.4074
-  ]
+  "dimension_semantics": "observed_cloud_AABB_not_room_height"
 }

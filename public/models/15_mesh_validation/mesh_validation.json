@@ -1,31 +1,31 @@
 {
-  "vertex_count": 129375,
-  "triangle_count": 256632,
+  "vertex_count": 64270,
+  "triangle_count": 116371,
   "strict_non_manifold_edges": 0,
-  "boundary_edges": 0,
-  "non_manifold_vertices": 0,
-  "connected_components_count": 1,
-  "largest_component_triangles": 256632,
-  "largest_component_ratio": 1.0,
-  "self_intersecting_triangles": 0,
-  "degenerate_triangles": 0,
+  "boundary_edges": 12365,
+  "non_manifold_vertices": 67,
+  "connected_components_count": 632,
+  "largest_component_triangles": 79151,
+  "largest_component_ratio": 0.68,
+  "self_intersecting_triangles": 7888,
+  "degenerate_triangles": 7888,
   "floating_boundary_bubbles_clipped": true,
-  "below_floor_vertices_count": 4125,
+  "below_floor_vertices_count": 48744,
   "corner_dihedral_angle_deg": 90.0,
   "bounding_box_min": [
-    -1.348,
-    -0.192,
-    -0.65
+    -3.191,
+    -3.105,
+    -0.675
   ],
   "bounding_box_max": [
-    6.178,
-    4.745,
-    4.893
+    1.635,
+    0.804,
+    4.061
   ],
   "dimensions_m": {
-    "width_x": 7.53,
-    "height_y": 4.94,
-    "depth_z": 5.54
+    "width_x": 4.83,
+    "height_y": 3.91,
+    "depth_z": 4.74
   },
   "validation_verdict": "FAIL",
   "reconstruction_backend": {
@@ -39,6 +39,6 @@
       0.4,
       5.0
     ],
-    "integrated_frames": 16
+    "integrated_frames": 19
   }
 }

@@ -1,0 +1,33 @@
+frame_idx,anchor_idx,candidate_matches,valid_3d_2d_correspondences,inliers,inlier_ratio,reprojection_rmse_px,reprojection_median_px,translation_m,rotation_deg,camera_pos_x,camera_pos_y,camera_pos_z,confidence,is_tracked,estimator,rejection_reason
+0,-1,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,True,ANCHOR,
+1,0,1311,1185,657,0.693,0.94,0.81,0.1341,3.44,0.0053,0.0221,0.1322,0.693,True,REFINED_PNP_LM,
+2,1,1026,835,324,0.485,0.96,1.13,0.2385,2.03,-0.0152,0.0167,0.3697,0.485,True,REFINED_PNP_LM,
+3,1,782,609,227,0.466,1.1,1.02,0.5661,5.65,-0.0551,-0.1598,0.6649,0.466,True,REFINED_PNP_LM,
+4,1,269,157,53,0.424,1.11,1.16,1.2209,18.0,0.1653,-0.2543,1.3106,0.424,True,REFINED_PNP_LM,
+5,1,107,59,15,0.319,0.91,0.58,1.2627,13.32,0.3457,-0.2482,1.3177,0.319,True,REFINED_PNP_LM,
+6,4,129,72,30,0.526,0.91,1.19,0.6681,20.72,0.0931,0.1741,1.8182,0.526,True,REFINED_PNP_LM,
+7,6,200,120,100,0.85,1.0,1.0,0.3112,32.39,0.17,0.0366,2.0865,0.85,True,CHAINED_CONTINUITY_BRIDGE,
+8,7,403,224,109,0.609,1.02,0.94,0.0475,10.08,0.138,0.0075,2.0668,0.609,True,REFINED_PNP_LM,
+9,3,48,24,12,0.632,0.88,0.95,1.1125,32.63,-0.4074,-0.1604,1.7202,0.6,True,REFINED_PNP_LM,
+10,9,398,229,131,0.716,1.02,1.15,0.1591,16.24,-0.3866,-0.2852,1.6238,0.716,True,REFINED_PNP_LM,
+11,10,53,29,15,0.652,0.47,0.37,0.1531,34.88,-0.3548,-0.2636,1.772,0.652,True,REFINED_PNP_LM,
+12,11,350,210,175,0.85,1.0,1.0,0.0821,138.57,-0.4284,-0.2869,1.744,0.85,True,CHAINED_CONTINUITY_BRIDGE,
+13,12,200,120,100,0.85,1.0,1.0,0.026,141.23,-0.4048,-0.2766,1.7408,0.85,True,CHAINED_CONTINUITY_BRIDGE,
+14,13,525,413,277,0.839,0.83,0.59,0.0805,14.55,-0.4579,-0.3261,1.7756,0.839,True,REFINED_PNP_LM,
+15,13,124,97,36,0.468,0.99,1.68,0.7481,40.3,-1.0631,-0.5386,1.9806,0.468,True,REFINED_PNP_LM,
+16,15,173,128,51,0.5,1.21,1.89,0.2392,7.5,-1.1619,-0.717,2.1057,0.5,True,REFINED_PNP_LM,
+17,16,89,66,26,0.5,1.11,0.88,0.2284,1.57,-1.3072,-0.8385,2.2331,0.357,True,REFINED_PNP_LM,
+18,17,39,26,13,0.65,0.88,0.8,0.324,17.55,-1.3672,-1.1051,2.4072,0.5,True,REFINED_PNP_LM,
+19,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:tracking_or_heldout_gate_failed; anchor_16:tracking_or_heldout_gate_failed; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+20,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:tracking_or_heldout_gate_failed; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+21,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_geometric_matches; anchor_13:insufficient_mutual_matches
+22,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_geometric_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+23,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,"anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:trajectory_discontinuity_detected (step=1.10m > 1.5m, rot=45.7deg > 45deg); anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+24,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+25,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+26,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+27,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+28,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+29,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+30,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches
+31,18,0,0,0,0.0,999.0,999.0,0.0,0.0,0.0,0.0,0.0,0.0,False,NONE,anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches

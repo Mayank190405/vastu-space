@@ -1,0 +1,14 @@
+{
+  "frame_id": 21,
+  "resolution": [
+    960,
+    720
+  ],
+  "min_depth_m": 0.827,
+  "max_depth_m": 3.909,
+  "median_depth_m": 1.822,
+  "confidence_ratio": 0.963,
+  "clutter_ratio": 0.308,
+  "depth_units": "meters",
+  "depth_type": "METRIC"
+}

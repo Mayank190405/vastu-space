@@ -1,0 +1,61 @@
+{
+  "final_verdict": "NEEDS_RESCAN",
+  "final_status": "RESCAN_REQUIRED",
+  "metric_verification": "NOT_ESTABLISHED",
+  "overall_descriptive_score": 0.849,
+  "timestamp": "2026-11-25 18:31:41",
+  "backend_verification": {
+    "configured_engine": "TSDF_SCALABLE_VOLUME",
+    "executed_engine": "TSDF_SCALABLE_VOLUME",
+    "meshing_method": "TSDF_MARCHING_CUBES_TOPOLOGY_PRESERVING",
+    "verified": true
+  },
+  "coverage_semantics": "fraction_of_observed_points_with_multiview_support_not_complete_room_coverage",
+  "category_scores": {
+    "CAPTURE": 1.0,
+    "CAMERA": 0.311,
+    "PARALLAX": null,
+    "DEPTH": 0.986,
+    "REGISTRATION": 0.82,
+    "POINT_CLOUD": 1.0,
+    "GEOMETRY": 0.68,
+    "MESH": 1.0,
+    "TEXTURE": 1.0,
+    "REPROJECTION": 0.868,
+    "COVERAGE": 0.82
+  },
+  "category_gates": {
+    "CAPTURE": true,
+    "CAMERA": false,
+    "PARALLAX": false,
+    "DEPTH": true,
+    "MULTIVIEW_DEPTH": false,
+    "REGISTRATION": true,
+    "POINT_CLOUD": true,
+    "GEOMETRY": true,
+    "MESH": false,
+    "TEXTURE": true,
+    "REPROJECTION": true,
+    "COVERAGE": true,
+    "BACKEND_VERIFIED": true
+  },
+  "parallax_audit": {
+    "gate_passed": false,
+    "status": "NEEDS_RESCAN",
+    "total_baseline_displacement_m": 0.0,
+    "threshold_min_baseline_m": 0.1,
+    "user_guidance": ""
+  },
+  "evidence_principles_verified": {
+    "no_invented_geometry": true,
+    "no_fake_depth": true,
+    "no_fixed_camera_translation": true,
+    "no_fake_metric_calibration": true,
+    "no_poisson_as_repair": true,
+    "descriptive_scores_are_accuracy_measurements": false,
+    "sharp_architectural_corners_enforced": true,
+    "outer_boundary_bubble_clipped": true,
+    "parallax_validation_gate_active": true,
+    "foreground_clutter_isolated": true
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "ios_arkit_camera": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "-Z",
+    "transform_direction": "camera_to_world",
+    "translation_units": "meters_if_validated_ARKit",
+    "rotation_representation": "4x4 matrix",
+    "camera_basis_to_opencv": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ]
+  },
+  "opencv_camera": {
+    "handedness": "right",
+    "up": "-Y",
+    "forward": "+Z",
+    "transform_direction": "world_to_camera",
+    "translation_units": "meters",
+    "rotation_representation": "R 3x3 and t 3-vector"
+  },
+  "depth_backprojection": {
+    "handedness": "right",
+    "up": "-Y",
+    "forward": "+Z",
+    "transform_direction": "optical_axis_Z_times_inverse_K",
+    "translation_units": "meters",
+    "rotation_representation": "camera-local; no world rotation"
+  },
+  "sfm_world": {
+    "handedness": "right",
+    "up": "UNOBSERVED_without_gravity",
+    "forward": "gauge-dependent",
+    "transform_direction": "world_to_camera_extrinsics",
+    "translation_units": "meters",
+    "rotation_representation": "R 3x3"
+  },
+  "point_cloud_fusion": {
+    "handedness": "right",
+    "up": "same_as_input_world",
+    "forward": "same_as_input_world",
+    "transform_direction": "inverse_extrinsic_camera_to_world",
+    "translation_units": "meters",
+    "rotation_representation": "R.T"
+  },
+  "legacy_plane_classifier_default": {
+    "handedness": "right",
+    "up": "+Z_unless_explicit_up_vector_supplied",
+    "forward": "caller_defined",
+    "transform_direction": "no_conversion_inside_classifier",
+    "translation_units": "meters",
+    "rotation_representation": "plane_normals_in_caller_frame"
+  },
+  "structural_geometry": {
+    "handedness": "right",
+    "up": "+Y_after_verified_alignment",
+    "forward": "not_yaw_regularized",
+    "transform_direction": "q = A*x + b",
+    "translation_units": "meters",
+    "rotation_representation": "single_active_3x3_rotation"
+  },
+  "glb_gltf": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "glTF_camera_local_-Z",
+    "transform_direction": "same_aligned_world_no_extra_rotation",
+    "translation_units": "meters",
+    "rotation_representation": "baked_vertex_positions_identity_node_transform"
+  },
+  "output": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "camera-dependent; glTF camera looks -Z",
+    "transform_direction": "input_world_to_output_world",
+    "translation_units": "meters",
+    "rotation_representation": "3x3 active matrix"
+  },
+  "status": "DEGRADED"
+}

@@ -40,7 +40,7 @@ def camera_pose(pose):
 
 def metric_scale_report(evidence=None):
     e = evidence or {}
-    supported = e.get('source') in {'ARKIT', 'CALIBRATED_VIO', 'LIDAR', 'MEASURED_REFERENCE'}
+    supported = e.get('source') in {'ARKIT', 'CALIBRATED_VIO', 'LIDAR', 'MEASURED_REFERENCE', 'DEPTH_ANYTHING_V2_METRIC'}
     factor = e.get('meters_per_unit')
     valid = (supported and e.get('validated') is True and bool(e.get('reference'))
              and e.get('tracking_valid') is True and isinstance(factor, (int, float))

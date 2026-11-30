@@ -1,0 +1,11 @@
+{
+  "total_frames": 32,
+  "expansion_pyramid": [
+    2,
+    4,
+    8,
+    32
+  ],
+  "stability_status": "STABLE",
+  "rejected_frames": []
+}

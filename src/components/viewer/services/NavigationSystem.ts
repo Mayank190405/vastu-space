@@ -41,6 +41,8 @@ export class NavigationSystem {
     }
 
     for (const edge of graph.edges) {
+      if (!this.nodeMap.has(edge.source_node) || !this.nodeMap.has(edge.target_node) ||
+          !Number.isFinite(edge.distance_m) || edge.distance_m < 0) continue;
       this.adjacency.get(edge.source_node)?.push({
         target: edge.target_node,
         distance: edge.distance_m,
@@ -59,18 +61,18 @@ export class NavigationSystem {
    */
   public findPath(startPos: THREE.Vector3, endPos: THREE.Vector3): THREE.Vector3[] {
     if (!this.navmesh || this.nodeMap.size === 0) {
-      return [startPos.clone(), endPos.clone()];
+      return [];
     }
 
     const startNode = this.findClosestNode(startPos);
     const endNode = this.findClosestNode(endPos);
 
     if (!startNode || !endNode) {
-      return [startPos.clone(), endPos.clone()];
+      return [];
     }
 
     if (startNode.node_id === endNode.node_id) {
-      return [startPos.clone(), endPos.clone()];
+      return [new THREE.Vector3(...startNode.position_3d)];
     }
 
     // A* algorithm
@@ -89,19 +91,20 @@ export class NavigationSystem {
 
     while (openSet.length > 0) {
       // Node in openSet with lowest fScore
-      openSet.sort((a, b) => (fScore.get(a) || Infinity) - (fScore.get(b) || Infinity));
+      openSet.sort((a, b) => (fScore.get(a) ?? Infinity) - (fScore.get(b) ?? Infinity));
       const current = openSet.shift()!;
 
       if (current === endNode.node_id) {
         // Reconstruct path
-        const path: THREE.Vector3[] = [endPos.clone()];
-        let curr = current;
-        while (cameFrom.has(curr)) {
+        // Return only graph-certified coordinates. Endpoint connectors need separate
+        // floor/collision validation; a nearest-node snap cannot certify them.
+        const path: THREE.Vector3[] = [];
+        let curr: string | undefined = current;
+        while (curr !== undefined) {
           const n = this.nodeMap.get(curr)!;
-          path.unshift(new THREE.Vector3(n.position_3d[0], n.position_3d[1], n.position_3d[2] + 0.1));
-          curr = cameFrom.get(curr)!;
+          path.unshift(new THREE.Vector3(...n.position_3d));
+          curr = cameFrom.get(curr);
         }
-        path.unshift(startPos.clone());
         return path;
       }
 
@@ -110,8 +113,8 @@ export class NavigationSystem {
         const neighborNode = this.nodeMap.get(edge.target);
         if (!neighborNode || !neighborNode.is_accessible) continue;
 
-        const tentativeG = (gScore.get(current) || Infinity) + edge.distance;
-        if (tentativeG < (gScore.get(edge.target) || Infinity)) {
+        const tentativeG = (gScore.get(current) ?? Infinity) + edge.distance;
+        if (tentativeG < (gScore.get(edge.target) ?? Infinity)) {
           cameFrom.set(edge.target, current);
           gScore.set(edge.target, tentativeG);
           fScore.set(edge.target, tentativeG + this.heuristic(neighborNode, endNode));
@@ -123,7 +126,7 @@ export class NavigationSystem {
       }
     }
 
-    return [startPos.clone(), endPos.clone()];
+    return [];
   }
 
   private findClosestNode(pos: THREE.Vector3): NavNode | null {
@@ -131,7 +134,8 @@ export class NavigationSystem {
     let minDist = Infinity;
 
     for (const node of this.nodeMap.values()) {
-      const d = Math.hypot(pos.x - node.position_3d[0], pos.y - node.position_3d[1]);
+      if (!node.is_accessible) continue;
+      const d = pos.distanceTo(new THREE.Vector3(...node.position_3d));
       if (d < minDist) {
         minDist = d;
         closest = node;
@@ -141,10 +145,8 @@ export class NavigationSystem {
   }
 
   private heuristic(a: NavNode, b: NavNode): number {
-    return Math.hypot(
-      a.position_3d[0] - b.position_3d[0],
-      a.position_3d[1] - b.position_3d[1]
-    );
+    // Graph costs may be below Euclidean distances. Dijkstra's zero
+    // heuristic remains admissible and guarantees the minimum graph cost.
+    return 0;
   }
 }
-

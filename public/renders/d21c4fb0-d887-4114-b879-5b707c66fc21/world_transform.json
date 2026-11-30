@@ -1,0 +1,28 @@
+{
+  "rotation": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": 1.0,
+  "direction": "input_world_to_output_world",
+  "equation": "q = R*x + t",
+  "status": "DEGRADED"
+}

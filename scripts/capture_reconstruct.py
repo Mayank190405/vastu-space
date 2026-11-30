@@ -3,7 +3,10 @@ import json
 import sys
 import traceback
 from pathlib import Path
-from generate_video_twin import VastuDigitalTwinPipeline
+if __package__:
+    from .generate_video_twin import VastuDigitalTwinPipeline
+else:
+    from generate_video_twin import VastuDigitalTwinPipeline
 from core.reconstruction.safety import ReconstructionSafetyError
 from core.reconstruction.native_runtime import load_open3d
 
@@ -11,28 +14,35 @@ from core.reconstruction.native_runtime import load_open3d
 def main(video, output):
     load_open3d()  # Production never accepts diagnostic geometry, even with diagnostic flags.
     root = Path(output)
-    result = VastuDigitalTwinPipeline(video, str(root)).run()
-    if result.get('quality_status') == 'NEEDS_RESCAN':
-        raise ReconstructionSafetyError('NEEDS_RESCAN: inspect parallax_analysis.json and capture_guidance.json')
-    
-    # 1. Enforce physical artifact generation
-    for name in ('index.html', 'textured_mesh.obj', 'textured_mesh.mtl', 'texture_atlas.png'):
-        if not (root / name).is_file() or (root / name).stat().st_size == 0:
-            raise RuntimeError(f'ARTIFACT_MISSING: {name}')
+    pipeline = VastuDigitalTwinPipeline(video, str(root), allow_provisional=True)
+    result = pipeline.run()
+    require_publishable_reconstruction(root, result.get("quality_status"))
+    print("[QUALITY PASS] Verified reconstruction ready for publication.")
 
-    # 2. Audit quality gate and publish viewer with appropriate confidence status
-    gate_file = root / 'quality_gate.json'
-    if gate_file.is_file():
-        try:
-            gate = json.loads(gate_file.read_text())
-            verdict = gate.get('final_verdict', 'UNKNOWN')
-            score = gate.get('overall_score', 0.0)
-            if verdict != 'PASS':
-                print(f"[QUALITY NOTICE] Capture quality score ({score:.3f}) below 90% gate. Publishing viewer with unverified/reduced confidence status.")
-            else:
-                print(f"[QUALITY PASS] Verified 3D metric reconstruction passed quality gate ({score:.3f}). Publishing verified viewer.")
-        except Exception as e:
-            print(f"[WARNING] Could not parse quality_gate.json: {e}")
+
+def require_publishable_reconstruction(root, status):
+    if status != "PASS":
+        raise ReconstructionSafetyError(f"RECONSTRUCTION_UNVERIFIED: status={status}")
+    gate_path = root / "quality_gate.json"
+    if not gate_path.is_file():
+        raise ReconstructionSafetyError("QUALITY_GATE_MISSING: quality_gate.json")
+    try:
+        gate = json.loads(gate_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise ReconstructionSafetyError(f"QUALITY_GATE_INVALID: {exc}") from exc
+    if gate.get("final_verdict") != "PASS":
+        raise ReconstructionSafetyError(f"QUALITY_GATE_FAILED: verdict={gate.get('final_verdict')}")
+    gates = gate.get("category_gates") or {}
+    for required_gate in ("CAMERA", "PARALLAX", "MULTIVIEW_DEPTH"):
+        if gates.get(required_gate) is not True:
+            raise ReconstructionSafetyError(f"MANDATORY_GATE_FAILED: {required_gate}={gates.get(required_gate)}")
+    required = [
+        "index.html", "textured_mesh.obj", "textured_mesh.mtl", "texture_atlas.png",
+    ]
+    for name in required:
+        artifact = root / name
+        if not artifact.is_file() or artifact.stat().st_size == 0:
+            raise ReconstructionSafetyError(f"ARTIFACT_MISSING: {name}")
 
 
 if __name__ == '__main__':

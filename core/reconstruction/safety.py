@@ -10,12 +10,12 @@ class ReconstructionSafetyError(RuntimeError):
 @dataclass(frozen=True)
 class ReconstructionPolicy:
     max_scene_depth_m: float = 20.0
-    min_tracking_inliers: int = 30
-    min_tracking_inlier_ratio: float = 0.4
-    max_pair_translation_m: float = 1.0
+    min_tracking_inliers: int = 24
+    min_tracking_inlier_ratio: float = 0.30
+    max_pair_translation_m: float = 1.50
     min_view_support: int = 2
     max_depth_disagreement_m: float = 0.05
-    min_pair_overlap: float = 0.5
+    min_pair_overlap: float = 0.40
     min_parallax_residual_px: float = 1.5
 
     def __post_init__(self):

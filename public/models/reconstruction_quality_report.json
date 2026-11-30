@@ -1,0 +1,73 @@
+{
+  "attempt_id": "output",
+  "final_status": "RESCAN_REQUIRED",
+  "final_verdict": "NEEDS_RESCAN",
+  "metric_verification": "NOT_ESTABLISHED",
+  "camera_calibration": {
+    "source": "self_calibrated",
+    "confidence": 0.929,
+    "verified": true,
+    "fx_estimated": 729.271,
+    "fy_estimated": 729.271,
+    "uncertainty_pct": 6.8
+  },
+  "parallax": {
+    "status": "NEEDS_RESCAN",
+    "confidence": 1.0,
+    "translation_evidence": {
+      "total_baseline_m": 5.2821,
+      "max_pair_baseline_m": 2.9808,
+      "rotation_dominance_ratio": 2.48
+    },
+    "triangulation_statistics": {
+      "mean_triangulation_angle_deg": 92.37,
+      "baseline_depth_ratio": 2.0844
+    }
+  },
+  "depth": {
+    "backend": "DEPTH_ANYTHING_V2_METRIC",
+    "units": "meters",
+    "temporal_consistency": 0.95
+  },
+  "multiview": {
+    "status": "FAILED",
+    "acceptance_fraction": 0.135,
+    "rejection_reasons": {
+      "INSUFFICIENT_PARALLAX": 2182208,
+      "DEPTH_RESIDUAL_TOO_LARGE": 12637862,
+      "OUT_OF_IMAGE": 15612688,
+      "OCCLUSION_DETECTED": 726666,
+      "DYNAMIC_MOTION": 504571,
+      "INVALID_NEURAL_DEPTH": 0
+    }
+  },
+  "reprojection": {
+    "mean_rmse_px": 0.66,
+    "median_rmse_px": 0.66,
+    "p95_rmse_px": 0.66,
+    "photometric_intensity_rmse": 68.81,
+    "photometric_percentage_error": 26.98
+  },
+  "mesh": {
+    "vertices": 64270,
+    "triangles": 116371,
+    "manifold": false
+  },
+  "optimization": {
+    "attempts": 0,
+    "selected_configuration": {},
+    "changes": []
+  },
+  "failure_reasons": [
+    "MULTIVIEW_DEPTH: acceptance fraction (0.1350) below minimum 0.05",
+    "PARALLAX: camera baseline (5.28m) insufficient for distant room geometry"
+  ],
+  "recommended_actions": [
+    "Start recording at the room doorway and walk a complete 360-degree perimeter loop.",
+    "Maintain continuous lateral walking motion (truck/dolly movement) around central furniture.",
+    "Avoid standing still or pivoting in one corner, as pure camera rotation destroys depth triangulation.",
+    "Hold camera steady at chest height, tilted slightly downward (~25 degrees) to frame both floor and wall planes.",
+    "Ensure overlapping coverage of room corners and door/window architectural boundaries.",
+    "Walk slowly and smoothly, targeting 45 to 60 seconds for a standard room scan."
+  ]
+}

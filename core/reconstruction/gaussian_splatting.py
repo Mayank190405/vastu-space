@@ -5,7 +5,11 @@ Computes 3D means, anisotropic covariance scales, rotation quaternions, opacitie
 Exports standard 3DGS binary PLY format compatible with WebGL/WebGPU Gaussian viewers.
 """
 
+import json
 import os
+import shutil
+from bisect import bisect_right
+from pathlib import Path
 import struct
 import logging
 from typing import Dict, Any, List, Optional
@@ -141,3 +145,96 @@ end_header
         logger.info(f"Exported {n_splats} 3D Gaussians to {output_ply_path}")
         return True
 
+
+
+def export_capture_training_dataset(package: Path, destination: Path) -> Path:
+    """Export sensor-native iOS images with their matching ARKit camera-to-world poses."""
+    import cv2
+
+    calibration = json.loads((package / "calibration.json").read_text(encoding="utf-8"))
+    width, height = int(calibration["imageWidth"]), int(calibration["imageHeight"])
+    intrinsics = {key: float(calibration[key]) for key in ("fx", "fy", "cx", "cy")}
+    if width <= 0 or height <= 0 or not np.isfinite(list(intrinsics.values())).all():
+        raise ValueError("The capture package has invalid intrinsics or image dimensions")
+    if intrinsics["fx"] <= 0 or intrinsics["fy"] <= 0:
+        raise ValueError("The capture package needs measured focal lengths")
+
+    events = package / "tracking_events.jsonl"
+    step_events = []
+    if events.is_file():
+        with events.open(encoding="utf-8") as event_file:
+            for line in event_file:
+                event = json.loads(line)
+                if event.get("event_type") == "GUIDED_CAPTURE_STEP":
+                    step_events.append((float(event["timestamp_sec"]), event))
+        step_events.sort(key=lambda pair: pair[0])
+    step_times = [timestamp for timestamp, _ in step_events]
+
+    records = []
+    source_images = []
+    with (package / "camera_poses.jsonl").open(encoding="utf-8") as poses:
+        for line in poses:
+            pose = json.loads(line)
+            if pose.get("trackingState") != "NORMAL":
+                continue
+            frame_id = pose["frameId"]
+            if Path(frame_id).name != frame_id or not frame_id.endswith(".jpg"):
+                raise ValueError("Invalid capture frame filename")
+            source = package / "frames" / frame_id
+            if not source.is_file():
+                continue  # A backpressured encoder can drop an image after its pose is logged.
+            frame = cv2.imread(str(source), cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
+            if frame is None or frame.shape[:2] != (height, width):
+                raise ValueError(f"Capture image does not match sensor calibration: {frame_id}")
+
+            transform = np.asarray(pose["transformMatrix"], dtype=float)
+            if (transform.shape != (4, 4) or not np.isfinite(transform).all()
+                    or not np.allclose(transform[3], [0, 0, 0, 1])):
+                raise ValueError(f"Invalid ARKit transform for {frame_id}")
+            rotation = transform[:3, :3]
+            if (not np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-4)
+                    or not np.isclose(np.linalg.det(rotation), 1, atol=1e-4)):
+                raise ValueError(f"Invalid ARKit camera rotation for {frame_id}")
+
+            # Both ARKit and the training format use right, up and backwards camera axes.
+            record = {"file_path": f"images/{frame_id}", "transform_matrix": transform.tolist()}
+            step_index = bisect_right(step_times, float(pose["timestampSec"])) - 1
+            if step_index >= 0:
+                _, step = step_events[step_index]
+                if step["status"] == "started":
+                    record["capture_step"] = {
+                        key: step[key] for key in ("step_id", "room_id", "surface", "plan_revision")
+                        if key in step
+                    }
+            source_images.append(source)
+            records.append(record)
+
+    if len(records) < 2:
+        raise ValueError("The package needs at least two readable images with normal ARKit tracking")
+    destination.mkdir(parents=True, exist_ok=False)
+    (destination / "images").mkdir()
+    for source, record in zip(source_images, records):
+        shutil.copyfile(source, destination / record["file_path"])
+    manifest = {
+        "camera_model": "OPENCV",
+        "fl_x": intrinsics["fx"],
+        "fl_y": intrinsics["fy"],
+        "cx": intrinsics["cx"],
+        "cy": intrinsics["cy"],
+        "w": width,
+        "h": height,
+        "frames": records,
+    }
+    manifest_path = destination / "transforms.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest_path
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Export an iOS capture package for splat training")
+    parser.add_argument("package", type=Path, help="Unpacked iOS capture package directory")
+    parser.add_argument("destination", type=Path, help="New training dataset directory")
+    args = parser.parse_args()
+    print(export_capture_training_dataset(args.package, args.destination))

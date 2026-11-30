@@ -1,135 +1,456 @@
 {
-  "model": "MiDaS_small",
-  "metric_scale_status": "CALIBRATED_EMPIRICAL",
+  "model": "DEPTH_ANYTHING_V2_METRIC",
+  "metric_scale_status": "CALIBRATED_METRIC_NEURAL",
+  "depth_type": "METRIC",
   "clutter_layer_active": true,
   "frame_statistics": [
     {
       "frame_id": 0,
-      "min_depth_m": 0.8,
-      "max_depth_m": 4.2,
-      "median_depth_m": 2.562,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.204
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.802,
+      "max_depth_m": 2.745,
+      "median_depth_m": 2.359,
+      "confidence_ratio": 0.997,
+      "clutter_ratio": 0.39,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 1,
-      "min_depth_m": 0.8,
-      "max_depth_m": 4.19,
-      "median_depth_m": 2.718,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.152
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.66,
+      "max_depth_m": 2.937,
+      "median_depth_m": 2.488,
+      "confidence_ratio": 0.996,
+      "clutter_ratio": 0.413,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 2,
-      "min_depth_m": 1.05,
-      "max_depth_m": 4.144,
-      "median_depth_m": 2.722,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.139
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.51,
+      "max_depth_m": 2.701,
+      "median_depth_m": 2.245,
+      "confidence_ratio": 0.996,
+      "clutter_ratio": 0.429,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 3,
-      "min_depth_m": 1.079,
-      "max_depth_m": 3.631,
-      "median_depth_m": 2.556,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.304
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.512,
+      "max_depth_m": 2.566,
+      "median_depth_m": 2.114,
+      "confidence_ratio": 0.996,
+      "clutter_ratio": 0.447,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 4,
-      "min_depth_m": 1.067,
-      "max_depth_m": 3.671,
-      "median_depth_m": 2.455,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.354
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.915,
+      "max_depth_m": 2.015,
+      "median_depth_m": 1.465,
+      "confidence_ratio": 0.985,
+      "clutter_ratio": 0.376,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 5,
-      "min_depth_m": 1.044,
-      "max_depth_m": 3.725,
-      "median_depth_m": 2.741,
-      "confidence_ratio": 0.998,
-      "clutter_ratio": 0.223
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.956,
+      "max_depth_m": 2.049,
+      "median_depth_m": 1.518,
+      "confidence_ratio": 0.989,
+      "clutter_ratio": 0.367,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 6,
-      "min_depth_m": 1.047,
-      "max_depth_m": 3.605,
-      "median_depth_m": 2.822,
-      "confidence_ratio": 0.998,
-      "clutter_ratio": 0.187
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.726,
+      "max_depth_m": 1.6,
+      "median_depth_m": 1.218,
+      "confidence_ratio": 0.991,
+      "clutter_ratio": 0.381,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 7,
-      "min_depth_m": 1.042,
-      "max_depth_m": 3.55,
-      "median_depth_m": 2.997,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.192
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.528,
+      "max_depth_m": 1.045,
+      "median_depth_m": 0.662,
+      "confidence_ratio": 0.978,
+      "clutter_ratio": 0.043,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 8,
-      "min_depth_m": 1.024,
-      "max_depth_m": 3.667,
-      "median_depth_m": 2.925,
-      "confidence_ratio": 1.0,
-      "clutter_ratio": 0.187
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.515,
+      "max_depth_m": 1.661,
+      "median_depth_m": 0.667,
+      "confidence_ratio": 0.986,
+      "clutter_ratio": 0.048,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 9,
-      "min_depth_m": 1.06,
-      "max_depth_m": 3.778,
-      "median_depth_m": 2.622,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.268
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.881,
+      "max_depth_m": 1.967,
+      "median_depth_m": 1.116,
+      "confidence_ratio": 0.98,
+      "clutter_ratio": 0.649,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 10,
-      "min_depth_m": 1.052,
-      "max_depth_m": 3.734,
-      "median_depth_m": 2.732,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.245
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.015,
+      "max_depth_m": 1.711,
+      "median_depth_m": 1.264,
+      "confidence_ratio": 0.99,
+      "clutter_ratio": 0.483,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 11,
-      "min_depth_m": 1.062,
-      "max_depth_m": 3.627,
-      "median_depth_m": 2.77,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.226
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.76,
+      "max_depth_m": 1.217,
+      "median_depth_m": 0.99,
+      "confidence_ratio": 1.0,
+      "clutter_ratio": 0.12,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 12,
-      "min_depth_m": 1.057,
-      "max_depth_m": 3.724,
-      "median_depth_m": 2.856,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.203
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.649,
+      "max_depth_m": 2.106,
+      "median_depth_m": 1.026,
+      "confidence_ratio": 0.997,
+      "clutter_ratio": 0.055,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 13,
-      "min_depth_m": 1.06,
-      "max_depth_m": 3.851,
-      "median_depth_m": 2.869,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.181
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.26,
+      "max_depth_m": 2.266,
+      "median_depth_m": 1.832,
+      "confidence_ratio": 0.994,
+      "clutter_ratio": 0.273,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 14,
-      "min_depth_m": 1.061,
-      "max_depth_m": 3.887,
-      "median_depth_m": 2.807,
-      "confidence_ratio": 0.999,
-      "clutter_ratio": 0.193
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.064,
+      "max_depth_m": 1.72,
+      "median_depth_m": 1.383,
+      "confidence_ratio": 0.994,
+      "clutter_ratio": 0.37,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     },
     {
       "frame_id": 15,
-      "min_depth_m": 0.968,
-      "max_depth_m": 3.84,
-      "median_depth_m": 2.724,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.662,
+      "max_depth_m": 2.016,
+      "median_depth_m": 1.256,
+      "confidence_ratio": 0.982,
+      "clutter_ratio": 0.302,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 16,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.36,
+      "max_depth_m": 1.428,
+      "median_depth_m": 1.013,
+      "confidence_ratio": 0.984,
+      "clutter_ratio": 0.197,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 17,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.35,
+      "max_depth_m": 1.512,
+      "median_depth_m": 0.98,
+      "confidence_ratio": 0.986,
+      "clutter_ratio": 0.192,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 18,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.415,
+      "max_depth_m": 2.258,
+      "median_depth_m": 1.504,
+      "confidence_ratio": 0.975,
+      "clutter_ratio": 0.173,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 19,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.488,
+      "max_depth_m": 1.521,
+      "median_depth_m": 1.059,
+      "confidence_ratio": 0.989,
+      "clutter_ratio": 0.102,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 20,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.739,
+      "max_depth_m": 3.737,
+      "median_depth_m": 1.972,
+      "confidence_ratio": 0.967,
+      "clutter_ratio": 0.324,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 21,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.827,
+      "max_depth_m": 3.909,
+      "median_depth_m": 1.822,
+      "confidence_ratio": 0.963,
+      "clutter_ratio": 0.308,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 22,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.762,
+      "max_depth_m": 3.679,
+      "median_depth_m": 2.037,
+      "confidence_ratio": 0.965,
+      "clutter_ratio": 0.303,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 23,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.891,
+      "max_depth_m": 2.845,
+      "median_depth_m": 1.793,
+      "confidence_ratio": 0.981,
+      "clutter_ratio": 0.435,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 24,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.861,
+      "max_depth_m": 2.079,
+      "median_depth_m": 1.64,
+      "confidence_ratio": 0.979,
+      "clutter_ratio": 0.447,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 25,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.369,
+      "max_depth_m": 3.433,
+      "median_depth_m": 1.976,
+      "confidence_ratio": 0.98,
+      "clutter_ratio": 0.277,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 26,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.862,
+      "max_depth_m": 2.212,
+      "median_depth_m": 1.52,
+      "confidence_ratio": 0.979,
+      "clutter_ratio": 0.527,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 27,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.691,
+      "max_depth_m": 1.977,
+      "median_depth_m": 1.395,
+      "confidence_ratio": 0.991,
+      "clutter_ratio": 0.259,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 28,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 1.114,
+      "max_depth_m": 2.792,
+      "median_depth_m": 1.844,
       "confidence_ratio": 0.988,
-      "clutter_ratio": 0.191
+      "clutter_ratio": 0.623,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 29,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.498,
+      "max_depth_m": 1.293,
+      "median_depth_m": 0.948,
+      "confidence_ratio": 0.984,
+      "clutter_ratio": 0.59,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 30,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.509,
+      "max_depth_m": 1.127,
+      "median_depth_m": 0.702,
+      "confidence_ratio": 0.993,
+      "clutter_ratio": 0.592,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
+    },
+    {
+      "frame_id": 31,
+      "resolution": [
+        960,
+        720
+      ],
+      "min_depth_m": 0.571,
+      "max_depth_m": 1.172,
+      "median_depth_m": 0.856,
+      "confidence_ratio": 0.989,
+      "clutter_ratio": 0.468,
+      "depth_units": "meters",
+      "depth_type": "METRIC"
     }
   ]
 }

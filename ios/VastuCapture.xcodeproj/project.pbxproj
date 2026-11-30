@@ -36,6 +36,10 @@
 		76F6C779A9E740C386FD6637 /* LocalModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7CE925FB025487C947F4FB9 /* LocalModelManager.swift */; };
 		783B4DB7FBBE4ABFB0C65794 /* KeyframeSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25975E49FC4F4DA3802E0A77 /* KeyframeSelector.swift */; };
 		79A3AC1533114314AD427A83 /* UploadCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2716C03176BE4794AEFCC286 /* UploadCompletionView.swift */; };
+		7A11B22C33D44E55F6778899 /* RecordingsDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A11B22C33D44E55F6778899 /* RecordingsDashboardView.swift */; };
+		7B11B22C33D44E55F6778899 /* RecordingInstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B11B22C33D44E55F6778899 /* RecordingInstructionsView.swift */; };
+		7C11B22C33D44E55F6778899 /* batch_scan_guide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2C11B22C33D44E55F6778899 /* batch_scan_guide.jpg */; };
+		7D11B22C33D44E55F6778899 /* small_bedroom_guide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2D11B22C33D44E55F6778899 /* small_bedroom_guide.jpg */; };
 		7AE2F054CC284399ADD3C3B1 /* ARSegmentationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB592AEAD7454C9F85977441 /* ARSegmentationOverlay.swift */; };
 		7DEEB0195CDA441BA69BB0C7 /* BoundaryDetectionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D376586A624BB4B118C43A /* BoundaryDetectionEngine.swift */; };
 		8194E6EC0ED0493F8A82A7F3 /* CameraPoseLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DECB5454824828B91D87FF /* CameraPoseLogger.swift */; };
@@ -82,6 +86,10 @@
 		24B215730BBB4236B8C36D81 /* VastuCaptureApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VastuCaptureApp.swift; path = App/VastuCaptureApp.swift; sourceTree = "<group>"; };
 		25975E49FC4F4DA3802E0A77 /* KeyframeSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeyframeSelector.swift; path = Spatial/KeyframeSelector.swift; sourceTree = "<group>"; };
 		2716C03176BE4794AEFCC286 /* UploadCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UploadCompletionView.swift; path = Features/Upload/UploadCompletionView.swift; sourceTree = "<group>"; };
+		2A11B22C33D44E55F6778899 /* RecordingsDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecordingsDashboardView.swift; path = Features/Recordings/RecordingsDashboardView.swift; sourceTree = "<group>"; };
+		2B11B22C33D44E55F6778899 /* RecordingInstructionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecordingInstructionsView.swift; path = Features/Capture/RecordingInstructionsView.swift; sourceTree = "<group>"; };
+		2C11B22C33D44E55F6778899 /* batch_scan_guide.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = batch_scan_guide.jpg; path = Resources/batch_scan_guide.jpg; sourceTree = "<group>"; };
+		2D11B22C33D44E55F6778899 /* small_bedroom_guide.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = small_bedroom_guide.jpg; path = Resources/small_bedroom_guide.jpg; sourceTree = "<group>"; };
 		2BF6FD5B65A445C69E49EA05 /* LiveRoomMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LiveRoomMapView.swift; path = Features/Capture/Components/LiveRoomMapView.swift; sourceTree = "<group>"; };
 		39281E0DC5F34138BE84974B /* SessionAuthorizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SessionAuthorizationManager.swift; path = Services/SessionAuthorizationManager.swift; sourceTree = "<group>"; };
 		3A77DF983C714DE9A6041072 /* FurnitureDetectionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FurnitureDetectionEngine.swift; path = LocalAI/FurnitureDetectionEngine.swift; sourceTree = "<group>"; };
@@ -155,6 +163,10 @@
 				1FFF2374A32949B5ABDFD0DE /* QRScannerView.swift */,
 				D96D7C857F6245DF8E27DC88 /* SessionDetailsView.swift */,
 				2716C03176BE4794AEFCC286 /* UploadCompletionView.swift */,
+				2A11B22C33D44E55F6778899 /* RecordingsDashboardView.swift */,
+				2B11B22C33D44E55F6778899 /* RecordingInstructionsView.swift */,
+				2C11B22C33D44E55F6778899 /* batch_scan_guide.jpg */,
+				2D11B22C33D44E55F6778899 /* small_bedroom_guide.jpg */,
 				0C3A3256F9C44210AC747F5D /* AIConfidenceEvaluator.swift */,
 				EB592AEAD7454C9F85977441 /* ARSegmentationOverlay.swift */,
 				99D376586A624BB4B118C43A /* BoundaryDetectionEngine.swift */,
@@ -272,6 +284,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7C11B22C33D44E55F6778899 /* batch_scan_guide.jpg in Resources */,
+				7D11B22C33D44E55F6778899 /* small_bedroom_guide.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,6 +312,8 @@
 				44082E733ACD4E1A80881D34 /* QRScannerView.swift in Sources */,
 				D0ABDA325F1D4CA9A4FF4E53 /* SessionDetailsView.swift in Sources */,
 				79A3AC1533114314AD427A83 /* UploadCompletionView.swift in Sources */,
+				7A11B22C33D44E55F6778899 /* RecordingsDashboardView.swift in Sources */,
+				7B11B22C33D44E55F6778899 /* RecordingInstructionsView.swift in Sources */,
 				874760B43F9349DAA9389491 /* AIConfidenceEvaluator.swift in Sources */,
 				7AE2F054CC284399ADD3C3B1 /* ARSegmentationOverlay.swift in Sources */,
 				7DEEB0195CDA441BA69BB0C7 /* BoundaryDetectionEngine.swift in Sources */,

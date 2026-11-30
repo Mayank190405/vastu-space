@@ -241,12 +241,10 @@ public final class GuidedCaptureIntelligence: ObservableObject {
             activePrompt = "💡 Low light — turn on room lights if possible"
         } else if trackingState == "LIMITED_INSUFFICIENT_FEATURES" {
             activePrompt = "⚠️ Blank wall — keep floor baseboard in view"
-        } else if !isBaselineSufficient {
-            activePrompt = "Step sideways along the floor (\(String(format: "%.1f", translationBaselineMeters))m / 0.8m baseline)"
         } else if coveragePct < 80.0 {
-            activePrompt = "Continue perimeter loop to capture remaining walls"
+            activePrompt = "Mapping room perimeter — walk slowly along walls"
         } else {
-            activePrompt = "✅ Optimal coverage — complete loop at the doorway"
+            activePrompt = "✅ Room mapped — tap checkmark when done"
         }
     }
 }

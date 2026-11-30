@@ -1,0 +1,2854 @@
+{
+  "algorithm": "BOUNDED_PLANE_REGULARIZATION_AND_SMALL_GAP_COMPLETION",
+  "config": {
+    "max_planes": 6,
+    "plane_distance_m": 0.025,
+    "max_snap_m": 0.04,
+    "min_plane_points": 200,
+    "min_plane_extent_m": 0.7,
+    "min_normal_alignment": 0.9,
+    "smoothing_iterations": 3,
+    "max_smoothing_m": 0.015,
+    "max_hole_diameter_m": 0.1,
+    "max_hole_perimeter_m": 0.35,
+    "max_holes": 300
+  },
+  "planes": [
+    {
+      "normal": [
+        -0.17533085520965036,
+        0.018474737579993513,
+        0.9843362104905027
+      ],
+      "offset": -2.8192755067618522,
+      "support_vertices": 4926,
+      "snapped_vertices": 2529,
+      "extent_m": [
+        5.290407853398008,
+        2.9519070020594063
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    },
+    {
+      "normal": [
+        -0.11998144469852128,
+        -0.07941993847453618,
+        0.9895943241049621
+      ],
+      "offset": -2.867848141125043,
+      "support_vertices": 3706,
+      "snapped_vertices": 1276,
+      "extent_m": [
+        5.28051929974621,
+        3.1262773768017276
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    },
+    {
+      "normal": [
+        -0.49942708311757317,
+        0.6904248265341791,
+        -0.5233413298736508
+      ],
+      "offset": 2.1484294721771846,
+      "support_vertices": 3323,
+      "snapped_vertices": 1237,
+      "extent_m": [
+        4.943345147469409,
+        2.4682769894230736
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    },
+    {
+      "normal": [
+        -0.004371525391852655,
+        0.030515734342295823,
+        0.9995247269193989
+      ],
+      "offset": -2.8076395700445493,
+      "support_vertices": 2769,
+      "snapped_vertices": 759,
+      "extent_m": [
+        5.052023943875213,
+        2.748821938109849
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    },
+    {
+      "normal": [
+        0.6911074789475097,
+        0.5211836359164308,
+        -0.5007375262507763
+      ],
+      "offset": 3.1514175590942477,
+      "support_vertices": 2732,
+      "snapped_vertices": 1879,
+      "extent_m": [
+        2.695144862752613,
+        2.1424637302327216
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    },
+    {
+      "normal": [
+        0.006516532075712076,
+        0.9999527147811287,
+        0.007218241583442127
+      ],
+      "offset": -0.7282993669383027,
+      "support_vertices": 2620,
+      "snapped_vertices": 2624,
+      "extent_m": [
+        3.060746786585568,
+        1.5924616041485167
+      ],
+      "semantics": "large_observed_plane_not_semantically_classified"
+    }
+  ],
+  "filled_holes": [
+    {
+      "boundary_vertices": [
+        4,
+        8,
+        69
+      ],
+      "diameter_m": 0.006403001523668953,
+      "perimeter_m": 0.018058052286602056
+    },
+    {
+      "boundary_vertices": [
+        6,
+        7,
+        12
+      ],
+      "diameter_m": 0.003552959990429772,
+      "perimeter_m": 0.009679299343572796
+    },
+    {
+      "boundary_vertices": [
+        9,
+        13,
+        72
+      ],
+      "diameter_m": 0.021821185299348973,
+      "perimeter_m": 0.06029519369625762
+    },
+    {
+      "boundary_vertices": [
+        10,
+        11,
+        17
+      ],
+      "diameter_m": 0.017925444971491254,
+      "perimeter_m": 0.04992631468040144
+    },
+    {
+      "boundary_vertices": [
+        21,
+        23,
+        79
+      ],
+      "diameter_m": 0.005736207116834967,
+      "perimeter_m": 0.015591551052250177
+    },
+    {
+      "boundary_vertices": [
+        25,
+        29,
+        82
+      ],
+      "diameter_m": 0.017514369473332052,
+      "perimeter_m": 0.04767890320820674
+    },
+    {
+      "boundary_vertices": [
+        27,
+        28,
+        33
+      ],
+      "diameter_m": 0.011391265719772737,
+      "perimeter_m": 0.030610949622901867
+    },
+    {
+      "boundary_vertices": [
+        42,
+        44,
+        91
+      ],
+      "diameter_m": 0.0037699625336458584,
+      "perimeter_m": 0.010396961697422581
+    },
+    {
+      "boundary_vertices": [
+        46,
+        50,
+        94
+      ],
+      "diameter_m": 0.015052851698880721,
+      "perimeter_m": 0.04189585968290231
+    },
+    {
+      "boundary_vertices": [
+        48,
+        49,
+        54
+      ],
+      "diameter_m": 0.008685397529773419,
+      "perimeter_m": 0.0233047434642103
+    },
+    {
+      "boundary_vertices": [
+        51,
+        55,
+        97
+      ],
+      "diameter_m": 0.03332373677619496,
+      "perimeter_m": 0.09246098032062652
+    },
+    {
+      "boundary_vertices": [
+        52,
+        53,
+        59
+      ],
+      "diameter_m": 0.03129228873962498,
+      "perimeter_m": 0.08576366715991665
+    },
+    {
+      "boundary_vertices": [
+        57,
+        62,
+        101
+      ],
+      "diameter_m": 0.010231044263005215,
+      "perimeter_m": 0.027181675678014675
+    },
+    {
+      "boundary_vertices": [
+        60,
+        61,
+        66
+      ],
+      "diameter_m": 0.012908677758863788,
+      "perimeter_m": 0.03491515945485166
+    },
+    {
+      "boundary_vertices": [
+        63,
+        67,
+        104
+      ],
+      "diameter_m": 0.02816665565126151,
+      "perimeter_m": 0.07804432804359508
+    },
+    {
+      "boundary_vertices": [
+        64,
+        65,
+        403
+      ],
+      "diameter_m": 0.026133457973486075,
+      "perimeter_m": 0.07326787356170662
+    },
+    {
+      "boundary_vertices": [
+        68,
+        70,
+        106
+      ],
+      "diameter_m": 0.013136633677011114,
+      "perimeter_m": 0.036386798284106556
+    },
+    {
+      "boundary_vertices": [
+        71,
+        73,
+        108
+      ],
+      "diameter_m": 0.02285775359137454,
+      "perimeter_m": 0.06308066821418332
+    },
+    {
+      "boundary_vertices": [
+        78,
+        80,
+        115
+      ],
+      "diameter_m": 0.006972501481830021,
+      "perimeter_m": 0.01893138880165904
+    },
+    {
+      "boundary_vertices": [
+        81,
+        83,
+        118
+      ],
+      "diameter_m": 0.02136708641882529,
+      "perimeter_m": 0.05907840409257761
+    },
+    {
+      "boundary_vertices": [
+        88,
+        89,
+        125
+      ],
+      "diameter_m": 0.00018045240573023335,
+      "perimeter_m": 0.0005162917658872955
+    },
+    {
+      "boundary_vertices": [
+        90,
+        92,
+        128
+      ],
+      "diameter_m": 0.008718389407893098,
+      "perimeter_m": 0.025232860538240223
+    },
+    {
+      "boundary_vertices": [
+        93,
+        95,
+        131
+      ],
+      "diameter_m": 0.01814334073588072,
+      "perimeter_m": 0.05047810377996872
+    },
+    {
+      "boundary_vertices": [
+        100,
+        102,
+        138
+      ],
+      "diameter_m": 0.011279991401445163,
+      "perimeter_m": 0.03014552642915265
+    },
+    {
+      "boundary_vertices": [
+        114,
+        116,
+        149
+      ],
+      "diameter_m": 0.008009079967663382,
+      "perimeter_m": 0.022210197212188566
+    },
+    {
+      "boundary_vertices": [
+        117,
+        119,
+        152
+      ],
+      "diameter_m": 0.022732787402764375,
+      "perimeter_m": 0.06252836698657485
+    },
+    {
+      "boundary_vertices": [
+        124,
+        126,
+        159
+      ],
+      "diameter_m": 0.0072782158966420004,
+      "perimeter_m": 0.020995021853896387
+    },
+    {
+      "boundary_vertices": [
+        127,
+        129,
+        162
+      ],
+      "diameter_m": 0.010723075188204294,
+      "perimeter_m": 0.031182684067361428
+    },
+    {
+      "boundary_vertices": [
+        130,
+        132,
+        165
+      ],
+      "diameter_m": 0.020259544982199618,
+      "perimeter_m": 0.055312927569884915
+    },
+    {
+      "boundary_vertices": [
+        137,
+        139,
+        172
+      ],
+      "diameter_m": 0.006926519265755263,
+      "perimeter_m": 0.018085791890989973
+    },
+    {
+      "boundary_vertices": [
+        148,
+        150,
+        180
+      ],
+      "diameter_m": 0.0060127521923059,
+      "perimeter_m": 0.016415038721580393
+    },
+    {
+      "boundary_vertices": [
+        151,
+        153,
+        183
+      ],
+      "diameter_m": 0.019143084188474806,
+      "perimeter_m": 0.053506902749656166
+    },
+    {
+      "boundary_vertices": [
+        158,
+        160,
+        190
+      ],
+      "diameter_m": 0.004015627517040321,
+      "perimeter_m": 0.011203974846713653
+    },
+    {
+      "boundary_vertices": [
+        161,
+        163,
+        193
+      ],
+      "diameter_m": 0.013806972974311708,
+      "perimeter_m": 0.039762852369883535
+    },
+    {
+      "boundary_vertices": [
+        164,
+        166,
+        196
+      ],
+      "diameter_m": 0.02178332479751733,
+      "perimeter_m": 0.060039145455646155
+    },
+    {
+      "boundary_vertices": [
+        171,
+        173,
+        203
+      ],
+      "diameter_m": 0.0038152195693028144,
+      "perimeter_m": 0.010213412958284124
+    },
+    {
+      "boundary_vertices": [
+        179,
+        181,
+        209
+      ],
+      "diameter_m": 0.009025485560069758,
+      "perimeter_m": 0.025456957235649384
+    },
+    {
+      "boundary_vertices": [
+        182,
+        184,
+        212
+      ],
+      "diameter_m": 0.01909503651120874,
+      "perimeter_m": 0.05366894256556885
+    },
+    {
+      "boundary_vertices": [
+        189,
+        191,
+        219
+      ],
+      "diameter_m": 0.005178446332763899,
+      "perimeter_m": 0.014006471928531834
+    },
+    {
+      "boundary_vertices": [
+        192,
+        194,
+        222
+      ],
+      "diameter_m": 0.013586182721091574,
+      "perimeter_m": 0.03859638979025479
+    },
+    {
+      "boundary_vertices": [
+        202,
+        204,
+        232
+      ],
+      "diameter_m": 0.008600995746226761,
+      "perimeter_m": 0.02356895013474972
+    },
+    {
+      "boundary_vertices": [
+        208,
+        210,
+        237
+      ],
+      "diameter_m": 0.012283988837650377,
+      "perimeter_m": 0.0347178182298216
+    },
+    {
+      "boundary_vertices": [
+        218,
+        220,
+        246
+      ],
+      "diameter_m": 0.009453732710062182,
+      "perimeter_m": 0.02562615472832663
+    },
+    {
+      "boundary_vertices": [
+        231,
+        233,
+        259
+      ],
+      "diameter_m": 0.008101367006144167,
+      "perimeter_m": 0.021420116695017543
+    },
+    {
+      "boundary_vertices": [
+        245,
+        247,
+        270
+      ],
+      "diameter_m": 0.013706697444102368,
+      "perimeter_m": 0.0370843115092988
+    },
+    {
+      "boundary_vertices": [
+        300,
+        301,
+        319
+      ],
+      "diameter_m": 0.002923469486013746,
+      "perimeter_m": 0.008323621708175922
+    },
+    {
+      "boundary_vertices": [
+        318,
+        320,
+        336
+      ],
+      "diameter_m": 0.005153154083694283,
+      "perimeter_m": 0.014492532021744931
+    },
+    {
+      "boundary_vertices": [
+        325,
+        326,
+        344
+      ],
+      "diameter_m": 0.00015781104836176527,
+      "perimeter_m": 0.0004207521540085176
+    },
+    {
+      "boundary_vertices": [
+        395,
+        397,
+        401
+      ],
+      "diameter_m": 0.009763999687472656,
+      "perimeter_m": 0.025867835621905276
+    },
+    {
+      "boundary_vertices": [
+        398,
+        400,
+        402
+      ],
+      "diameter_m": 0.016085510859933632,
+      "perimeter_m": 0.04500374811759324
+    },
+    {
+      "boundary_vertices": [
+        578,
+        579,
+        63624
+      ],
+      "diameter_m": 0.004628089851427371,
+      "perimeter_m": 0.012191890871662527
+    },
+    {
+      "boundary_vertices": [
+        592,
+        606,
+        5050
+      ],
+      "diameter_m": 0.0008558569913707332,
+      "perimeter_m": 0.0023418138691188766
+    },
+    {
+      "boundary_vertices": [
+        607,
+        610,
+        616
+      ],
+      "diameter_m": 0.022957366137242807,
+      "perimeter_m": 0.06544171460200598
+    },
+    {
+      "boundary_vertices": [
+        611,
+        619,
+        63764
+      ],
+      "diameter_m": 0.03460587865191633,
+      "perimeter_m": 0.09598807204580062
+    },
+    {
+      "boundary_vertices": [
+        654,
+        658,
+        684
+      ],
+      "diameter_m": 0.029933510684518525,
+      "perimeter_m": 0.07180800268343172
+    },
+    {
+      "boundary_vertices": [
+        869,
+        871,
+        921
+      ],
+      "diameter_m": 0.03671791559614815,
+      "perimeter_m": 0.09885944041832008
+    },
+    {
+      "boundary_vertices": [
+        870,
+        919,
+        4700
+      ],
+      "diameter_m": 0.019560560255576995,
+      "perimeter_m": 0.05594206096282539
+    },
+    {
+      "boundary_vertices": [
+        920,
+        922,
+        966
+      ],
+      "diameter_m": 0.028333008671427105,
+      "perimeter_m": 0.07773431378891528
+    },
+    {
+      "boundary_vertices": [
+        925,
+        927,
+        973
+      ],
+      "diameter_m": 0.010777663700337241,
+      "perimeter_m": 0.03141957899403594
+    },
+    {
+      "boundary_vertices": [
+        928,
+        929,
+        976
+      ],
+      "diameter_m": 0.014898784524809867,
+      "perimeter_m": 0.04243966794049675
+    },
+    {
+      "boundary_vertices": [
+        930,
+        932,
+        979
+      ],
+      "diameter_m": 0.021022146944802828,
+      "perimeter_m": 0.057945328812776975
+    },
+    {
+      "boundary_vertices": [
+        972,
+        974,
+        1024
+      ],
+      "diameter_m": 0.010307916338882143,
+      "perimeter_m": 0.028635046094442604
+    },
+    {
+      "boundary_vertices": [
+        975,
+        977,
+        1027
+      ],
+      "diameter_m": 0.018304151297959453,
+      "perimeter_m": 0.05050339898291718
+    },
+    {
+      "boundary_vertices": [
+        985,
+        986,
+        1036
+      ],
+      "diameter_m": 0.01167534721016669,
+      "perimeter_m": 0.031745047748006426
+    },
+    {
+      "boundary_vertices": [
+        987,
+        989,
+        1039
+      ],
+      "diameter_m": 0.02906765510068199,
+      "perimeter_m": 0.07479738379451928
+    },
+    {
+      "boundary_vertices": [
+        1026,
+        1028,
+        1066
+      ],
+      "diameter_m": 0.014834751326448382,
+      "perimeter_m": 0.0403573540223498
+    },
+    {
+      "boundary_vertices": [
+        1033,
+        1034,
+        1073
+      ],
+      "diameter_m": 0.0056946189248144275,
+      "perimeter_m": 0.015386544262904155
+    },
+    {
+      "boundary_vertices": [
+        1035,
+        1037,
+        1076
+      ],
+      "diameter_m": 0.02047776744790881,
+      "perimeter_m": 0.05569183460852169
+    },
+    {
+      "boundary_vertices": [
+        1042,
+        1043,
+        1083
+      ],
+      "diameter_m": 0.012269593146072661,
+      "perimeter_m": 0.034011576076376275
+    },
+    {
+      "boundary_vertices": [
+        1044,
+        1045,
+        1086
+      ],
+      "diameter_m": 0.01703572869224543,
+      "perimeter_m": 0.04851184649161437
+    },
+    {
+      "boundary_vertices": [
+        1046,
+        1048,
+        1089
+      ],
+      "diameter_m": 0.011935514001505916,
+      "perimeter_m": 0.03391699786239136
+    },
+    {
+      "boundary_vertices": [
+        1063,
+        1064,
+        1100
+      ],
+      "diameter_m": 0.011111482705460697,
+      "perimeter_m": 0.029717704832098686
+    },
+    {
+      "boundary_vertices": [
+        1072,
+        1074,
+        1102
+      ],
+      "diameter_m": 0.00941774442710308,
+      "perimeter_m": 0.025494818813161582
+    },
+    {
+      "boundary_vertices": [
+        1082,
+        1084,
+        1105
+      ],
+      "diameter_m": 0.009068417417527978,
+      "perimeter_m": 0.024418216433906823
+    },
+    {
+      "boundary_vertices": [
+        1085,
+        1087,
+        1106
+      ],
+      "diameter_m": 0.02102198501454854,
+      "perimeter_m": 0.05928038556601016
+    },
+    {
+      "boundary_vertices": [
+        1088,
+        1090,
+        1107
+      ],
+      "diameter_m": 0.023593652271360562,
+      "perimeter_m": 0.06779356042170324
+    },
+    {
+      "boundary_vertices": [
+        1095,
+        1096,
+        1109
+      ],
+      "diameter_m": 0.003978224101045468,
+      "perimeter_m": 0.010625219052528745
+    },
+    {
+      "boundary_vertices": [
+        1097,
+        1098,
+        1110
+      ],
+      "diameter_m": 0.02793292933446553,
+      "perimeter_m": 0.07359146234196437
+    },
+    {
+      "boundary_vertices": [
+        1230,
+        1231,
+        57231
+      ],
+      "diameter_m": 0.029974570687364973,
+      "perimeter_m": 0.08816148900017612
+    },
+    {
+      "boundary_vertices": [
+        1232,
+        1233,
+        57234
+      ],
+      "diameter_m": 0.0252930151015097,
+      "perimeter_m": 0.07442553691228321
+    },
+    {
+      "boundary_vertices": [
+        1278,
+        1279,
+        1283,
+        1284
+      ],
+      "diameter_m": 0.04378210015356965,
+      "perimeter_m": 0.0945159016613129
+    },
+    {
+      "boundary_vertices": [
+        1492,
+        1493,
+        1496
+      ],
+      "diameter_m": 0.0031097418118706177,
+      "perimeter_m": 0.007444459995348833
+    },
+    {
+      "boundary_vertices": [
+        1634,
+        1635,
+        1637,
+        1678,
+        1676
+      ],
+      "diameter_m": 0.04425393728895403,
+      "perimeter_m": 0.10042421274303409
+    },
+    {
+      "boundary_vertices": [
+        1860,
+        1861,
+        1862
+      ],
+      "diameter_m": 0.003965652495431096,
+      "perimeter_m": 0.009962460538014688
+    },
+    {
+      "boundary_vertices": [
+        1925,
+        1926,
+        1935,
+        1943,
+        1934
+      ],
+      "diameter_m": 0.042337688953381615,
+      "perimeter_m": 0.10839027986983593
+    },
+    {
+      "boundary_vertices": [
+        1956,
+        2799,
+        1958,
+        3992
+      ],
+      "diameter_m": 0.04171641140815563,
+      "perimeter_m": 0.08933839384047192
+    },
+    {
+      "boundary_vertices": [
+        2282,
+        2303,
+        4740
+      ],
+      "diameter_m": 0.013004575580462172,
+      "perimeter_m": 0.03614471121364772
+    },
+    {
+      "boundary_vertices": [
+        2305,
+        2328,
+        4786
+      ],
+      "diameter_m": 0.013506376975004722,
+      "perimeter_m": 0.03723932037105203
+    },
+    {
+      "boundary_vertices": [
+        2330,
+        2362,
+        4833
+      ],
+      "diameter_m": 0.016484125359438936,
+      "perimeter_m": 0.04472079579443139
+    },
+    {
+      "boundary_vertices": [
+        2363,
+        2366,
+        2417
+      ],
+      "diameter_m": 0.037082277957723155,
+      "perimeter_m": 0.10141503455074788
+    },
+    {
+      "boundary_vertices": [
+        2364,
+        2414,
+        4868
+      ],
+      "diameter_m": 0.0206739026357741,
+      "perimeter_m": 0.05675747766524487
+    },
+    {
+      "boundary_vertices": [
+        2372,
+        2373,
+        2422
+      ],
+      "diameter_m": 0.0015724370963852447,
+      "perimeter_m": 0.00435882600623917
+    },
+    {
+      "boundary_vertices": [
+        2415,
+        2418,
+        3517
+      ],
+      "diameter_m": 0.03538026850083245,
+      "perimeter_m": 0.09819395205251161
+    },
+    {
+      "boundary_vertices": [
+        2416,
+        3514,
+        4898
+      ],
+      "diameter_m": 0.021067467051438485,
+      "perimeter_m": 0.058943151088168014
+    },
+    {
+      "boundary_vertices": [
+        2421,
+        2423,
+        3521
+      ],
+      "diameter_m": 0.011584080068886497,
+      "perimeter_m": 0.032447633515393245
+    },
+    {
+      "boundary_vertices": [
+        2426,
+        2427,
+        3524
+      ],
+      "diameter_m": 0.021732412531510988,
+      "perimeter_m": 0.059687890610469536
+    },
+    {
+      "boundary_vertices": [
+        3516,
+        3528,
+        45376
+      ],
+      "diameter_m": 0.018355159806565158,
+      "perimeter_m": 0.05055736191984204
+    },
+    {
+      "boundary_vertices": [
+        3520,
+        3522,
+        3535
+      ],
+      "diameter_m": 0.006233389455248856,
+      "perimeter_m": 0.017045435707085974
+    },
+    {
+      "boundary_vertices": [
+        3523,
+        3525,
+        3538
+      ],
+      "diameter_m": 0.02583510696808217,
+      "perimeter_m": 0.07155925743281384
+    },
+    {
+      "boundary_vertices": [
+        3530,
+        3543,
+        45399
+      ],
+      "diameter_m": 0.009795756219867445,
+      "perimeter_m": 0.0267966068499828
+    },
+    {
+      "boundary_vertices": [
+        3534,
+        3536,
+        3550
+      ],
+      "diameter_m": 0.005253435656466784,
+      "perimeter_m": 0.014446929163468392
+    },
+    {
+      "boundary_vertices": [
+        3537,
+        3539,
+        3553
+      ],
+      "diameter_m": 0.025235006089549303,
+      "perimeter_m": 0.06775650384680147
+    },
+    {
+      "boundary_vertices": [
+        3541,
+        3542,
+        3558
+      ],
+      "diameter_m": 0.00044774742792784574,
+      "perimeter_m": 0.0012423898452855661
+    },
+    {
+      "boundary_vertices": [
+        3545,
+        3562,
+        45420
+      ],
+      "diameter_m": 0.00624280326463521,
+      "perimeter_m": 0.016965890678016033
+    },
+    {
+      "boundary_vertices": [
+        3549,
+        3551,
+        3569
+      ],
+      "diameter_m": 0.003578229885151875,
+      "perimeter_m": 0.00969794678063237
+    },
+    {
+      "boundary_vertices": [
+        3560,
+        3561,
+        3579
+      ],
+      "diameter_m": 0.011155575970771965,
+      "perimeter_m": 0.03036916970185234
+    },
+    {
+      "boundary_vertices": [
+        3564,
+        3583,
+        45438
+      ],
+      "diameter_m": 0.005350899314071961,
+      "perimeter_m": 0.01469635582514734
+    },
+    {
+      "boundary_vertices": [
+        3568,
+        3570,
+        3590
+      ],
+      "diameter_m": 0.0008735471589383527,
+      "perimeter_m": 0.0023687370854237953
+    },
+    {
+      "boundary_vertices": [
+        3578,
+        3580,
+        3600
+      ],
+      "diameter_m": 0.010238586928864007,
+      "perimeter_m": 0.02797063737199538
+    },
+    {
+      "boundary_vertices": [
+        3585,
+        3607,
+        45453
+      ],
+      "diameter_m": 0.009604041222432644,
+      "perimeter_m": 0.02632271479491755
+    },
+    {
+      "boundary_vertices": [
+        3589,
+        3591,
+        3614
+      ],
+      "diameter_m": 0.006125934030784476,
+      "perimeter_m": 0.01651494302008212
+    },
+    {
+      "boundary_vertices": [
+        3613,
+        3615,
+        3640
+      ],
+      "diameter_m": 0.0010824783453719084,
+      "perimeter_m": 0.002901451620779668
+    },
+    {
+      "boundary_vertices": [
+        3620,
+        3621,
+        3647
+      ],
+      "diameter_m": 0.006159856527932789,
+      "perimeter_m": 0.016741846855233247
+    },
+    {
+      "boundary_vertices": [
+        3646,
+        3648,
+        3673
+      ],
+      "diameter_m": 0.002311954814903558,
+      "perimeter_m": 0.006098470490955292
+    },
+    {
+      "boundary_vertices": [
+        3656,
+        3657,
+        3682
+      ],
+      "diameter_m": 2.6015599752157664e-05,
+      "perimeter_m": 7.135955144180313e-05
+    },
+    {
+      "boundary_vertices": [
+        3658,
+        3659,
+        3685
+      ],
+      "diameter_m": 0.012545753978975631,
+      "perimeter_m": 0.03489968223859293
+    },
+    {
+      "boundary_vertices": [
+        3663,
+        3664,
+        3694
+      ],
+      "diameter_m": 0.002966593486373307,
+      "perimeter_m": 0.008129241826708558
+    },
+    {
+      "boundary_vertices": [
+        3679,
+        3680,
+        3710
+      ],
+      "diameter_m": 0.0016942261001190928,
+      "perimeter_m": 0.004781761326416685
+    },
+    {
+      "boundary_vertices": [
+        3681,
+        3683,
+        3713
+      ],
+      "diameter_m": 0.00316750992427009,
+      "perimeter_m": 0.008600603539963619
+    },
+    {
+      "boundary_vertices": [
+        3820,
+        3821,
+        3856
+      ],
+      "diameter_m": 0.0021114317578694703,
+      "perimeter_m": 0.0060242330256981644
+    },
+    {
+      "boundary_vertices": [
+        3873,
+        3874,
+        3910
+      ],
+      "diameter_m": 0.0021714819165633416,
+      "perimeter_m": 0.005992217026547694
+    },
+    {
+      "boundary_vertices": [
+        3925,
+        3927,
+        3958
+      ],
+      "diameter_m": 0.026899288883106012,
+      "perimeter_m": 0.07407383446477445
+    },
+    {
+      "boundary_vertices": [
+        3930,
+        3932,
+        3962
+      ],
+      "diameter_m": 0.007716567295173825,
+      "perimeter_m": 0.021483775944144773
+    },
+    {
+      "boundary_vertices": [
+        3977,
+        3979,
+        62363
+      ],
+      "diameter_m": 0.029166731260772384,
+      "perimeter_m": 0.07929198728973158
+    },
+    {
+      "boundary_vertices": [
+        4001,
+        4005,
+        17074
+      ],
+      "diameter_m": 0.036181790024601417,
+      "perimeter_m": 0.09928647585328922
+    },
+    {
+      "boundary_vertices": [
+        4214,
+        4215,
+        4216
+      ],
+      "diameter_m": 0.014112425994832227,
+      "perimeter_m": 0.03645846670345021
+    },
+    {
+      "boundary_vertices": [
+        4482,
+        4484,
+        4523,
+        4485
+      ],
+      "diameter_m": 0.026143699179438595,
+      "perimeter_m": 0.06677416011303484
+    },
+    {
+      "boundary_vertices": [
+        4499,
+        4503,
+        4505,
+        4544
+      ],
+      "diameter_m": 0.03732131463687072,
+      "perimeter_m": 0.07557326303965688
+    },
+    {
+      "boundary_vertices": [
+        4542,
+        4543,
+        4552,
+        4564,
+        4563
+      ],
+      "diameter_m": 0.054704991858833645,
+      "perimeter_m": 0.11659620962929657
+    },
+    {
+      "boundary_vertices": [
+        4589,
+        4591,
+        45352,
+        4871
+      ],
+      "diameter_m": 0.027271823041409557,
+      "perimeter_m": 0.0678734695585318
+    },
+    {
+      "boundary_vertices": [
+        4617,
+        4619,
+        4641
+      ],
+      "diameter_m": 0.03833406759979177,
+      "perimeter_m": 0.10662750277138378
+    },
+    {
+      "boundary_vertices": [
+        4622,
+        4623,
+        4644
+      ],
+      "diameter_m": 0.035428371278311874,
+      "perimeter_m": 0.10125139393324252
+    },
+    {
+      "boundary_vertices": [
+        4640,
+        4642,
+        4679
+      ],
+      "diameter_m": 0.03909557479061245,
+      "perimeter_m": 0.11219915192175503
+    },
+    {
+      "boundary_vertices": [
+        4650,
+        4651,
+        4685
+      ],
+      "diameter_m": 0.017613324556830918,
+      "perimeter_m": 0.04811729378020477
+    },
+    {
+      "boundary_vertices": [
+        4656,
+        4657,
+        4688
+      ],
+      "diameter_m": 0.041243228735356324,
+      "perimeter_m": 0.11042514088742726
+    },
+    {
+      "boundary_vertices": [
+        4677,
+        4680,
+        4723
+      ],
+      "diameter_m": 0.02903563055885996,
+      "perimeter_m": 0.0800056609629908
+    },
+    {
+      "boundary_vertices": [
+        4682,
+        4683,
+        4728
+      ],
+      "diameter_m": 0.0024253951581030674,
+      "perimeter_m": 0.006571693020105357
+    },
+    {
+      "boundary_vertices": [
+        4684,
+        4686,
+        4731
+      ],
+      "diameter_m": 0.02003394147742814,
+      "perimeter_m": 0.05447969771897705
+    },
+    {
+      "boundary_vertices": [
+        4687,
+        4689,
+        4734
+      ],
+      "diameter_m": 0.03651720788050159,
+      "perimeter_m": 0.09929086791969316
+    },
+    {
+      "boundary_vertices": [
+        4708,
+        4711,
+        4751
+      ],
+      "diameter_m": 0.03784949767541197,
+      "perimeter_m": 0.10466549726334624
+    },
+    {
+      "boundary_vertices": [
+        4721,
+        4724,
+        4763
+      ],
+      "diameter_m": 0.016581960038804806,
+      "perimeter_m": 0.0451804083578486
+    },
+    {
+      "boundary_vertices": [
+        4730,
+        4732,
+        4773
+      ],
+      "diameter_m": 0.016719414816212207,
+      "perimeter_m": 0.044970557260376576
+    },
+    {
+      "boundary_vertices": [
+        4733,
+        4735,
+        4776
+      ],
+      "diameter_m": 0.03147601792367916,
+      "perimeter_m": 0.0891112763226767
+    },
+    {
+      "boundary_vertices": [
+        4737,
+        4739,
+        4784
+      ],
+      "diameter_m": 0.002015295238669591,
+      "perimeter_m": 0.005532806872332291
+    },
+    {
+      "boundary_vertices": [
+        4743,
+        4747,
+        4791
+      ],
+      "diameter_m": 0.010551699992893881,
+      "perimeter_m": 0.029256151197824334
+    },
+    {
+      "boundary_vertices": [
+        4750,
+        4752,
+        4797
+      ],
+      "diameter_m": 0.03341515134224613,
+      "perimeter_m": 0.08969420068404528
+    },
+    {
+      "boundary_vertices": [
+        4757,
+        4759,
+        4803
+      ],
+      "diameter_m": 0.00763357610956488,
+      "perimeter_m": 0.0217269533303303
+    },
+    {
+      "boundary_vertices": [
+        4762,
+        4764,
+        4809
+      ],
+      "diameter_m": 0.006401100246165219,
+      "perimeter_m": 0.017450903215397943
+    },
+    {
+      "boundary_vertices": [
+        4768,
+        4770,
+        4812
+      ],
+      "diameter_m": 0.026823954035555146,
+      "perimeter_m": 0.07095711858955972
+    },
+    {
+      "boundary_vertices": [
+        4772,
+        4774,
+        4816
+      ],
+      "diameter_m": 0.014015155627296872,
+      "perimeter_m": 0.037233054596882226
+    },
+    {
+      "boundary_vertices": [
+        4775,
+        4777,
+        4824
+      ],
+      "diameter_m": 0.035476085650840594,
+      "perimeter_m": 0.09699506384723613
+    },
+    {
+      "boundary_vertices": [
+        4783,
+        4785,
+        4830
+      ],
+      "diameter_m": 0.000557069050639241,
+      "perimeter_m": 0.001550787621754091
+    },
+    {
+      "boundary_vertices": [
+        4796,
+        4798,
+        4838
+      ],
+      "diameter_m": 0.021345630630226757,
+      "perimeter_m": 0.058299478814337134
+    },
+    {
+      "boundary_vertices": [
+        4802,
+        4804,
+        4843
+      ],
+      "diameter_m": 0.002940858440952005,
+      "perimeter_m": 0.008089785461272883
+    },
+    {
+      "boundary_vertices": [
+        4808,
+        4810,
+        4846
+      ],
+      "diameter_m": 0.01721072479259779,
+      "perimeter_m": 0.048708833649119945
+    },
+    {
+      "boundary_vertices": [
+        4811,
+        4813,
+        4849
+      ],
+      "diameter_m": 0.025050150100037846,
+      "perimeter_m": 0.0693279954810678
+    },
+    {
+      "boundary_vertices": [
+        4815,
+        4817,
+        4853
+      ],
+      "diameter_m": 0.009374725300892657,
+      "perimeter_m": 0.024986339674966652
+    },
+    {
+      "boundary_vertices": [
+        4823,
+        4825,
+        4860
+      ],
+      "diameter_m": 0.03501169464733234,
+      "perimeter_m": 0.09462003711652789
+    },
+    {
+      "boundary_vertices": [
+        4829,
+        4831,
+        4866
+      ],
+      "diameter_m": 0.003735531787584181,
+      "perimeter_m": 0.010308019605068514
+    },
+    {
+      "boundary_vertices": [
+        4837,
+        4839,
+        4870
+      ],
+      "diameter_m": 0.016194944457959874,
+      "perimeter_m": 0.043323450091964116
+    },
+    {
+      "boundary_vertices": [
+        4845,
+        4847,
+        4878
+      ],
+      "diameter_m": 0.014549747707356923,
+      "perimeter_m": 0.04019979731486333
+    },
+    {
+      "boundary_vertices": [
+        4848,
+        4850,
+        4881
+      ],
+      "diameter_m": 0.030438914328259587,
+      "perimeter_m": 0.08408515635784701
+    },
+    {
+      "boundary_vertices": [
+        4852,
+        4854,
+        4885
+      ],
+      "diameter_m": 0.006341601972474279,
+      "perimeter_m": 0.017045553626866848
+    },
+    {
+      "boundary_vertices": [
+        4859,
+        4861,
+        4888
+      ],
+      "diameter_m": 0.028605723425163758,
+      "perimeter_m": 0.07839545822821381
+    },
+    {
+      "boundary_vertices": [
+        4865,
+        4867,
+        4896
+      ],
+      "diameter_m": 0.008772128424077399,
+      "perimeter_m": 0.02411435112030466
+    },
+    {
+      "boundary_vertices": [
+        4877,
+        4879,
+        45359
+      ],
+      "diameter_m": 0.01359867450149808,
+      "perimeter_m": 0.037785346744473605
+    },
+    {
+      "boundary_vertices": [
+        4880,
+        4882,
+        45362
+      ],
+      "diameter_m": 0.02772416048990654,
+      "perimeter_m": 0.07661594054103621
+    },
+    {
+      "boundary_vertices": [
+        4884,
+        4886,
+        45366
+      ],
+      "diameter_m": 0.005338296962114251,
+      "perimeter_m": 0.014599286504622486
+    },
+    {
+      "boundary_vertices": [
+        4887,
+        4889,
+        45369
+      ],
+      "diameter_m": 0.023816085950430582,
+      "perimeter_m": 0.0657214214711658
+    },
+    {
+      "boundary_vertices": [
+        4895,
+        4897,
+        45374
+      ],
+      "diameter_m": 0.0050046677637152525,
+      "perimeter_m": 0.013634613547742515
+    },
+    {
+      "boundary_vertices": [
+        5217,
+        5218,
+        5225
+      ],
+      "diameter_m": 0.013543633810337552,
+      "perimeter_m": 0.031225513797871446
+    },
+    {
+      "boundary_vertices": [
+        5223,
+        5224,
+        6733,
+        6740,
+        5276
+      ],
+      "diameter_m": 0.05086775396070744,
+      "perimeter_m": 0.121063771400171
+    },
+    {
+      "boundary_vertices": [
+        5300,
+        5301,
+        5303
+      ],
+      "diameter_m": 0.02063758764676199,
+      "perimeter_m": 0.04830843446245732
+    },
+    {
+      "boundary_vertices": [
+        5666,
+        5667,
+        5674
+      ],
+      "diameter_m": 0.008291159991207766,
+      "perimeter_m": 0.018098331499496988
+    },
+    {
+      "boundary_vertices": [
+        5721,
+        5726,
+        5840
+      ],
+      "diameter_m": 0.032284945839050644,
+      "perimeter_m": 0.07912803297860609
+    },
+    {
+      "boundary_vertices": [
+        5732,
+        5736,
+        5841
+      ],
+      "diameter_m": 0.03498064758433062,
+      "perimeter_m": 0.08580968242736343
+    },
+    {
+      "boundary_vertices": [
+        5747,
+        5749,
+        5843
+      ],
+      "diameter_m": 0.0024443473452327442,
+      "perimeter_m": 0.006054771119735675
+    },
+    {
+      "boundary_vertices": [
+        5794,
+        5797,
+        5853
+      ],
+      "diameter_m": 0.029129987032697882,
+      "perimeter_m": 0.0711286805887036
+    },
+    {
+      "boundary_vertices": [
+        5812,
+        5815,
+        5859
+      ],
+      "diameter_m": 0.0236114915706717,
+      "perimeter_m": 0.058129332850033674
+    },
+    {
+      "boundary_vertices": [
+        6242,
+        6243,
+        6250
+      ],
+      "diameter_m": 0.0039820901833415075,
+      "perimeter_m": 0.009831429433189999
+    },
+    {
+      "boundary_vertices": [
+        6245,
+        6248,
+        8102
+      ],
+      "diameter_m": 0.02202652807931185,
+      "perimeter_m": 0.05386552023039414
+    },
+    {
+      "boundary_vertices": [
+        6255,
+        6256,
+        6261
+      ],
+      "diameter_m": 0.02177147144591905,
+      "perimeter_m": 0.05326640473410442
+    },
+    {
+      "boundary_vertices": [
+        6263,
+        6265,
+        8109
+      ],
+      "diameter_m": 0.0021053970245618714,
+      "perimeter_m": 0.005174387624043386
+    },
+    {
+      "boundary_vertices": [
+        6312,
+        6315,
+        58716
+      ],
+      "diameter_m": 0.026206357305522104,
+      "perimeter_m": 0.06400852862268461
+    },
+    {
+      "boundary_vertices": [
+        6322,
+        6323,
+        6328
+      ],
+      "diameter_m": 0.020497360049878694,
+      "perimeter_m": 0.05080802011560607
+    },
+    {
+      "boundary_vertices": [
+        6326,
+        6327,
+        6331
+      ],
+      "diameter_m": 9.896696214855487e-05,
+      "perimeter_m": 0.00024264769190794389
+    },
+    {
+      "boundary_vertices": [
+        6358,
+        6360,
+        58758
+      ],
+      "diameter_m": 0.0009158378168596941,
+      "perimeter_m": 0.002263008140362739
+    },
+    {
+      "boundary_vertices": [
+        6463,
+        6465,
+        6484,
+        6494,
+        6483
+      ],
+      "diameter_m": 0.0309375727835758,
+      "perimeter_m": 0.06843393236994846
+    },
+    {
+      "boundary_vertices": [
+        6478,
+        6480,
+        6495,
+        6507,
+        6492
+      ],
+      "diameter_m": 0.04097261419330522,
+      "perimeter_m": 0.09871234239516383
+    },
+    {
+      "boundary_vertices": [
+        6512,
+        6513,
+        6521
+      ],
+      "diameter_m": 0.0025244353760531246,
+      "perimeter_m": 0.006391645238293256
+    },
+    {
+      "boundary_vertices": [
+        6772,
+        6777,
+        6850
+      ],
+      "diameter_m": 0.016166129785601096,
+      "perimeter_m": 0.03912615715709537
+    },
+    {
+      "boundary_vertices": [
+        6860,
+        6862,
+        6888,
+        6908,
+        6886
+      ],
+      "diameter_m": 0.04496353730084191,
+      "perimeter_m": 0.12054551182684518
+    },
+    {
+      "boundary_vertices": [
+        6887,
+        6889,
+        6911
+      ],
+      "diameter_m": 0.011927313817012895,
+      "perimeter_m": 0.032982536341781735
+    },
+    {
+      "boundary_vertices": [
+        6940,
+        6944,
+        6973
+      ],
+      "diameter_m": 0.02632765282530136,
+      "perimeter_m": 0.0696299942599164
+    },
+    {
+      "boundary_vertices": [
+        7021,
+        7022,
+        7027
+      ],
+      "diameter_m": 0.013817380296689274,
+      "perimeter_m": 0.03598496217829831
+    },
+    {
+      "boundary_vertices": [
+        7125,
+        7126,
+        7143
+      ],
+      "diameter_m": 0.009136571388031268,
+      "perimeter_m": 0.019321522157578437
+    },
+    {
+      "boundary_vertices": [
+        7332,
+        7333,
+        7360
+      ],
+      "diameter_m": 0.02762982080981456,
+      "perimeter_m": 0.07388460492298571
+    },
+    {
+      "boundary_vertices": [
+        7462,
+        7463,
+        7466
+      ],
+      "diameter_m": 0.022960902791452274,
+      "perimeter_m": 0.05386540651395419
+    },
+    {
+      "boundary_vertices": [
+        7525,
+        7527,
+        7565,
+        7529
+      ],
+      "diameter_m": 0.02037333726187418,
+      "perimeter_m": 0.043909639447348936
+    },
+    {
+      "boundary_vertices": [
+        7633,
+        7636,
+        7663
+      ],
+      "diameter_m": 0.013816608243864227,
+      "perimeter_m": 0.0388972070557042
+    },
+    {
+      "boundary_vertices": [
+        7639,
+        7642,
+        7669
+      ],
+      "diameter_m": 0.033278229969020856,
+      "perimeter_m": 0.08846753575048608
+    },
+    {
+      "boundary_vertices": [
+        7671,
+        7675,
+        7695
+      ],
+      "diameter_m": 0.03116240787573243,
+      "perimeter_m": 0.08844453820578968
+    },
+    {
+      "boundary_vertices": [
+        7683,
+        7685,
+        7702
+      ],
+      "diameter_m": 0.018044006984331302,
+      "perimeter_m": 0.04950148430011343
+    },
+    {
+      "boundary_vertices": [
+        8021,
+        8022,
+        8026
+      ],
+      "diameter_m": 0.0034100233331553612,
+      "perimeter_m": 0.008110225114107007
+    },
+    {
+      "boundary_vertices": [
+        8378,
+        8380,
+        27029
+      ],
+      "diameter_m": 0.034448917491460666,
+      "perimeter_m": 0.10035860810040961
+    },
+    {
+      "boundary_vertices": [
+        8382,
+        8383,
+        8385
+      ],
+      "diameter_m": 0.02276330032336633,
+      "perimeter_m": 0.05890851505851873
+    },
+    {
+      "boundary_vertices": [
+        8404,
+        8405,
+        20150
+      ],
+      "diameter_m": 0.011422805029358756,
+      "perimeter_m": 0.03145880104385712
+    },
+    {
+      "boundary_vertices": [
+        8737,
+        8738,
+        23947
+      ],
+      "diameter_m": 0.03017482945987862,
+      "perimeter_m": 0.08437880185062471
+    },
+    {
+      "boundary_vertices": [
+        8740,
+        8741,
+        8746
+      ],
+      "diameter_m": 0.016122412046225294,
+      "perimeter_m": 0.044722288713388667
+    },
+    {
+      "boundary_vertices": [
+        8749,
+        8750,
+        8752
+      ],
+      "diameter_m": 0.023843503295335237,
+      "perimeter_m": 0.05996047401726867
+    },
+    {
+      "boundary_vertices": [
+        9448,
+        9449,
+        9468,
+        9451
+      ],
+      "diameter_m": 0.013012780860474749,
+      "perimeter_m": 0.03119315031038919
+    },
+    {
+      "boundary_vertices": [
+        9489,
+        9490,
+        9493
+      ],
+      "diameter_m": 0.0005068087260349386,
+      "perimeter_m": 0.001028171524964943
+    },
+    {
+      "boundary_vertices": [
+        9663,
+        9674,
+        28692
+      ],
+      "diameter_m": 0.026389721502760848,
+      "perimeter_m": 0.06258841267052401
+    },
+    {
+      "boundary_vertices": [
+        9768,
+        9769,
+        9773
+      ],
+      "diameter_m": 0.0057154724626010045,
+      "perimeter_m": 0.016378701040049678
+    },
+    {
+      "boundary_vertices": [
+        10000,
+        10001,
+        11775
+      ],
+      "diameter_m": 0.01618214125894633,
+      "perimeter_m": 0.034758555834497516
+    },
+    {
+      "boundary_vertices": [
+        10002,
+        10003,
+        10060
+      ],
+      "diameter_m": 0.009523316314853272,
+      "perimeter_m": 0.026539536662391637
+    },
+    {
+      "boundary_vertices": [
+        10005,
+        10006,
+        10011
+      ],
+      "diameter_m": 0.005720761847490536,
+      "perimeter_m": 0.01604885846214498
+    },
+    {
+      "boundary_vertices": [
+        10012,
+        10013,
+        10017
+      ],
+      "diameter_m": 0.003425402704508982,
+      "perimeter_m": 0.009546868668057262
+    },
+    {
+      "boundary_vertices": [
+        10016,
+        10020,
+        10678
+      ],
+      "diameter_m": 0.00926587436057078,
+      "perimeter_m": 0.025326242261847088
+    },
+    {
+      "boundary_vertices": [
+        10026,
+        10027,
+        10031
+      ],
+      "diameter_m": 0.005512455518616953,
+      "perimeter_m": 0.0148645180540521
+    },
+    {
+      "boundary_vertices": [
+        10030,
+        10034,
+        10682
+      ],
+      "diameter_m": 0.007337278255672888,
+      "perimeter_m": 0.01957408354656425
+    },
+    {
+      "boundary_vertices": [
+        10033,
+        10035,
+        10039
+      ],
+      "diameter_m": 0.018983185970794157,
+      "perimeter_m": 0.052420966118266105
+    },
+    {
+      "boundary_vertices": [
+        10040,
+        10041,
+        10044
+      ],
+      "diameter_m": 0.004199128917685611,
+      "perimeter_m": 0.011903223420137821
+    },
+    {
+      "boundary_vertices": [
+        10057,
+        10058,
+        10113
+      ],
+      "diameter_m": 0.024924793614657565,
+      "perimeter_m": 0.06969912259023962
+    },
+    {
+      "boundary_vertices": [
+        10059,
+        10061,
+        10062
+      ],
+      "diameter_m": 0.01719861593411424,
+      "perimeter_m": 0.04890885908865991
+    },
+    {
+      "boundary_vertices": [
+        10063,
+        10064,
+        10065
+      ],
+      "diameter_m": 0.016993115925903583,
+      "perimeter_m": 0.04888228942737653
+    },
+    {
+      "boundary_vertices": [
+        10066,
+        10067,
+        10069
+      ],
+      "diameter_m": 0.011143507730258738,
+      "perimeter_m": 0.031368421683914745
+    },
+    {
+      "boundary_vertices": [
+        10074,
+        10075,
+        10077
+      ],
+      "diameter_m": 0.012593720716016872,
+      "perimeter_m": 0.033503267103428984
+    },
+    {
+      "boundary_vertices": [
+        10079,
+        10080,
+        10081
+      ],
+      "diameter_m": 0.024332709701669526,
+      "perimeter_m": 0.06634236835478041
+    },
+    {
+      "boundary_vertices": [
+        10082,
+        10083,
+        10085
+      ],
+      "diameter_m": 0.009268587400106745,
+      "perimeter_m": 0.025911599535561696
+    },
+    {
+      "boundary_vertices": [
+        10098,
+        10099,
+        10105
+      ],
+      "diameter_m": 0.02683316192207061,
+      "perimeter_m": 0.06765516288684292
+    },
+    {
+      "boundary_vertices": [
+        10103,
+        10104,
+        10108
+      ],
+      "diameter_m": 0.013949099783907572,
+      "perimeter_m": 0.03466715148548414
+    },
+    {
+      "boundary_vertices": [
+        10116,
+        10117,
+        10118
+      ],
+      "diameter_m": 0.01811266679442455,
+      "perimeter_m": 0.052920781984287166
+    },
+    {
+      "boundary_vertices": [
+        10119,
+        10120,
+        10121
+      ],
+      "diameter_m": 0.018114297719054994,
+      "perimeter_m": 0.053447615063591046
+    },
+    {
+      "boundary_vertices": [
+        10122,
+        10123,
+        10125
+      ],
+      "diameter_m": 0.009426085717110897,
+      "perimeter_m": 0.026935072594639967
+    },
+    {
+      "boundary_vertices": [
+        10130,
+        10131,
+        10137
+      ],
+      "diameter_m": 0.007681620148988248,
+      "perimeter_m": 0.020806771154711967
+    },
+    {
+      "boundary_vertices": [
+        10146,
+        10147,
+        10156
+      ],
+      "diameter_m": 0.006339203984113997,
+      "perimeter_m": 0.017974321372663506
+    },
+    {
+      "boundary_vertices": [
+        10178,
+        10179,
+        10185
+      ],
+      "diameter_m": 0.0019321292571716942,
+      "perimeter_m": 0.005227392268765285
+    },
+    {
+      "boundary_vertices": [
+        10187,
+        10188,
+        10193
+      ],
+      "diameter_m": 0.0012361332053854493,
+      "perimeter_m": 0.003124906615265187
+    },
+    {
+      "boundary_vertices": [
+        10208,
+        10209,
+        10211
+      ],
+      "diameter_m": 0.004334994617320865,
+      "perimeter_m": 0.011678974822248455
+    },
+    {
+      "boundary_vertices": [
+        10222,
+        10223,
+        10225
+      ],
+      "diameter_m": 0.007818203114384897,
+      "perimeter_m": 0.022107631100312764
+    },
+    {
+      "boundary_vertices": [
+        10232,
+        10233,
+        10236
+      ],
+      "diameter_m": 0.00703359629985294,
+      "perimeter_m": 0.01908077299843435
+    },
+    {
+      "boundary_vertices": [
+        10264,
+        10265,
+        10268
+      ],
+      "diameter_m": 0.019415962361432632,
+      "perimeter_m": 0.05277622299358624
+    },
+    {
+      "boundary_vertices": [
+        10269,
+        10270,
+        10274
+      ],
+      "diameter_m": 0.0017650546552387067,
+      "perimeter_m": 0.004922513077503675
+    },
+    {
+      "boundary_vertices": [
+        10377,
+        10378,
+        10383
+      ],
+      "diameter_m": 0.02050432056012754,
+      "perimeter_m": 0.05671664486216051
+    },
+    {
+      "boundary_vertices": [
+        10384,
+        10385,
+        10390
+      ],
+      "diameter_m": 0.0016689356697343267,
+      "perimeter_m": 0.004706778440672377
+    },
+    {
+      "boundary_vertices": [
+        10492,
+        10493,
+        10502
+      ],
+      "diameter_m": 0.022572870317412543,
+      "perimeter_m": 0.06434675798889312
+    },
+    {
+      "boundary_vertices": [
+        10503,
+        10504,
+        10510
+      ],
+      "diameter_m": 0.016898505590634414,
+      "perimeter_m": 0.047156944755571244
+    },
+    {
+      "boundary_vertices": [
+        10511,
+        10512,
+        10517
+      ],
+      "diameter_m": 0.005278476304586019,
+      "perimeter_m": 0.015241880899508512
+    },
+    {
+      "boundary_vertices": [
+        10525,
+        10526,
+        58322
+      ],
+      "diameter_m": 0.006949657354247294,
+      "perimeter_m": 0.018595767712708034
+    },
+    {
+      "boundary_vertices": [
+        10568,
+        10573,
+        61061
+      ],
+      "diameter_m": 0.018739935389130012,
+      "perimeter_m": 0.052262184548590634
+    },
+    {
+      "boundary_vertices": [
+        10574,
+        10575,
+        10580
+      ],
+      "diameter_m": 0.012488556632108534,
+      "perimeter_m": 0.03454176453055296
+    },
+    {
+      "boundary_vertices": [
+        10581,
+        10582,
+        10586
+      ],
+      "diameter_m": 0.0028548948597983737,
+      "perimeter_m": 0.007889065674889166
+    },
+    {
+      "boundary_vertices": [
+        10593,
+        10594,
+        58345
+      ],
+      "diameter_m": 0.01701960657525333,
+      "perimeter_m": 0.046487468718283596
+    },
+    {
+      "boundary_vertices": [
+        10596,
+        10597,
+        61100
+      ],
+      "diameter_m": 0.003432219308244422,
+      "perimeter_m": 0.009398474178076936
+    },
+    {
+      "boundary_vertices": [
+        10601,
+        10602,
+        10603
+      ],
+      "diameter_m": 0.03348927343764326,
+      "perimeter_m": 0.09253676290950487
+    },
+    {
+      "boundary_vertices": [
+        10604,
+        10605,
+        58371
+      ],
+      "diameter_m": 0.0249290910180992,
+      "perimeter_m": 0.06860736495998405
+    },
+    {
+      "boundary_vertices": [
+        10610,
+        10611,
+        10612
+      ],
+      "diameter_m": 0.024352234681894284,
+      "perimeter_m": 0.06580343833157737
+    },
+    {
+      "boundary_vertices": [
+        10613,
+        10614,
+        58397
+      ],
+      "diameter_m": 0.011429503266087724,
+      "perimeter_m": 0.0316801695032822
+    },
+    {
+      "boundary_vertices": [
+        10620,
+        10621,
+        58425
+      ],
+      "diameter_m": 0.0015044652766154462,
+      "perimeter_m": 0.004230373587520595
+    },
+    {
+      "boundary_vertices": [
+        10624,
+        10625,
+        58454
+      ],
+      "diameter_m": 0.004976647274672,
+      "perimeter_m": 0.01374674286431983
+    },
+    {
+      "boundary_vertices": [
+        10627,
+        10628,
+        10639
+      ],
+      "diameter_m": 0.01837266984350176,
+      "perimeter_m": 0.05056793788936603
+    },
+    {
+      "boundary_vertices": [
+        10630,
+        10632,
+        10648,
+        10633
+      ],
+      "diameter_m": 0.01874678076831615,
+      "perimeter_m": 0.039445251123906386
+    },
+    {
+      "boundary_vertices": [
+        10634,
+        10635,
+        10660
+      ],
+      "diameter_m": 0.006514259260465112,
+      "perimeter_m": 0.018183888060399295
+    },
+    {
+      "boundary_vertices": [
+        10638,
+        10640,
+        10646
+      ],
+      "diameter_m": 0.026377214914127662,
+      "perimeter_m": 0.07203959246534437
+    },
+    {
+      "boundary_vertices": [
+        10647,
+        10649,
+        10652
+      ],
+      "diameter_m": 0.007428904984097479,
+      "perimeter_m": 0.02152101021064105
+    },
+    {
+      "boundary_vertices": [
+        10654,
+        10655,
+        10673
+      ],
+      "diameter_m": 0.02662502633599739,
+      "perimeter_m": 0.0739665676882231
+    },
+    {
+      "boundary_vertices": [
+        10659,
+        10661,
+        10663
+      ],
+      "diameter_m": 0.002053322974330532,
+      "perimeter_m": 0.005538397416020993
+    },
+    {
+      "boundary_vertices": [
+        10943,
+        10944,
+        10946,
+        10979,
+        10954
+      ],
+      "diameter_m": 0.04128435533546765,
+      "perimeter_m": 0.09801397980415792
+    },
+    {
+      "boundary_vertices": [
+        11000,
+        11001,
+        11003
+      ],
+      "diameter_m": 0.008502679747108879,
+      "perimeter_m": 0.018244966449104755
+    },
+    {
+      "boundary_vertices": [
+        11123,
+        11124,
+        11149,
+        11125
+      ],
+      "diameter_m": 0.017585430142293745,
+      "perimeter_m": 0.04151720010074032
+    },
+    {
+      "boundary_vertices": [
+        11534,
+        11537,
+        11540
+      ],
+      "diameter_m": 0.029400012737495682,
+      "perimeter_m": 0.0628396098911113
+    },
+    {
+      "boundary_vertices": [
+        11834,
+        11836,
+        31750,
+        11839
+      ],
+      "diameter_m": 0.02854609202587788,
+      "perimeter_m": 0.07378326982988892
+    },
+    {
+      "boundary_vertices": [
+        12043,
+        12044,
+        12050,
+        12066
+      ],
+      "diameter_m": 0.02765528738006018,
+      "perimeter_m": 0.0692613783245585
+    },
+    {
+      "boundary_vertices": [
+        12178,
+        12179,
+        12180
+      ],
+      "diameter_m": 0.012511959573570796,
+      "perimeter_m": 0.030545364754562522
+    },
+    {
+      "boundary_vertices": [
+        12716,
+        12717,
+        12723
+      ],
+      "diameter_m": 0.038926413517562146,
+      "perimeter_m": 0.09553519398676202
+    },
+    {
+      "boundary_vertices": [
+        12816,
+        12821,
+        12831
+      ],
+      "diameter_m": 0.010915765625518605,
+      "perimeter_m": 0.029147149166672992
+    },
+    {
+      "boundary_vertices": [
+        12858,
+        12861,
+        12897
+      ],
+      "diameter_m": 0.020565053497491406,
+      "perimeter_m": 0.055609116475756615
+    },
+    {
+      "boundary_vertices": [
+        12933,
+        12960,
+        34271
+      ],
+      "diameter_m": 0.007711930619757878,
+      "perimeter_m": 0.018957732053049917
+    },
+    {
+      "boundary_vertices": [
+        13197,
+        13198,
+        38746
+      ],
+      "diameter_m": 0.02252879742160536,
+      "perimeter_m": 0.0557719020003221
+    },
+    {
+      "boundary_vertices": [
+        13235,
+        13250,
+        58264
+      ],
+      "diameter_m": 0.009122804486501107,
+      "perimeter_m": 0.023778976951987926
+    },
+    {
+      "boundary_vertices": [
+        13850,
+        13851,
+        13886,
+        38435
+      ],
+      "diameter_m": 0.027805632126009172,
+      "perimeter_m": 0.05665385371855439
+    },
+    {
+      "boundary_vertices": [
+        13965,
+        13971,
+        14004
+      ],
+      "diameter_m": 0.016761921137931422,
+      "perimeter_m": 0.044294641156261354
+    },
+    {
+      "boundary_vertices": [
+        14081,
+        14082,
+        14086
+      ],
+      "diameter_m": 0.009718278992025094,
+      "perimeter_m": 0.025182201755115
+    },
+    {
+      "boundary_vertices": [
+        14089,
+        14090,
+        14095
+      ],
+      "diameter_m": 0.036961137529093364,
+      "perimeter_m": 0.09372537327298194
+    },
+    {
+      "boundary_vertices": [
+        14093,
+        14094,
+        14108
+      ],
+      "diameter_m": 0.03259017543660499,
+      "perimeter_m": 0.0841330775395919
+    },
+    {
+      "boundary_vertices": [
+        14102,
+        14103,
+        14104
+      ],
+      "diameter_m": 0.027587440076226235,
+      "perimeter_m": 0.06329921009513717
+    },
+    {
+      "boundary_vertices": [
+        14750,
+        14752,
+        14788,
+        14757
+      ],
+      "diameter_m": 0.03454635410442031,
+      "perimeter_m": 0.08398312233958785
+    },
+    {
+      "boundary_vertices": [
+        15047,
+        15049,
+        15055
+      ],
+      "diameter_m": 0.023481564059693563,
+      "perimeter_m": 0.0625069543485645
+    },
+    {
+      "boundary_vertices": [
+        15738,
+        15742,
+        15863
+      ],
+      "diameter_m": 0.016800875207585688,
+      "perimeter_m": 0.041631031059471024
+    },
+    {
+      "boundary_vertices": [
+        16323,
+        16325,
+        16390
+      ],
+      "diameter_m": 0.015734860999820795,
+      "perimeter_m": 0.044291628625766466
+    },
+    {
+      "boundary_vertices": [
+        16790,
+        16795,
+        57262
+      ],
+      "diameter_m": 0.0058048001617911115,
+      "perimeter_m": 0.017128316216383895
+    },
+    {
+      "boundary_vertices": [
+        16792,
+        16793,
+        16800
+      ],
+      "diameter_m": 0.00029626737749317183,
+      "perimeter_m": 0.0008476426367279348
+    },
+    {
+      "boundary_vertices": [
+        16794,
+        16796,
+        16803
+      ],
+      "diameter_m": 0.0069832403753896455,
+      "perimeter_m": 0.020047582893526587
+    },
+    {
+      "boundary_vertices": [
+        16797,
+        16806,
+        57276
+      ],
+      "diameter_m": 0.010404070462382366,
+      "perimeter_m": 0.02882725070393676
+    },
+    {
+      "boundary_vertices": [
+        16799,
+        16801,
+        16811
+      ],
+      "diameter_m": 0.004342784398653514,
+      "perimeter_m": 0.012299359436557848
+    },
+    {
+      "boundary_vertices": [
+        16802,
+        16804,
+        16814
+      ],
+      "diameter_m": 0.011454494099804586,
+      "perimeter_m": 0.03276268468869324
+    },
+    {
+      "boundary_vertices": [
+        16805,
+        16807,
+        16817
+      ],
+      "diameter_m": 0.014237762205295117,
+      "perimeter_m": 0.04053814051674387
+    },
+    {
+      "boundary_vertices": [
+        16810,
+        16812,
+        16825
+      ],
+      "diameter_m": 0.005301542720712203,
+      "perimeter_m": 0.015188390123365854
+    },
+    {
+      "boundary_vertices": [
+        16813,
+        16815,
+        16828
+      ],
+      "diameter_m": 0.010582345504470403,
+      "perimeter_m": 0.029401858277993666
+    }
+  ],
+  "original_vertices": 63970,
+  "original_triangles": 115442,
+  "output_vertices": 64270,
+  "output_triangles": 116371,
+  "max_existing_vertex_displacement_m": 0.03999422953537975,
+  "boundary_loops_preserved": 932,
+  "new_inferred_vertices": 300,
+  "new_inferred_triangles": 929,
+  "scale_verified": false,
+  "complete_room_recovered": false,
+  "limitations": [
+    "Structural planes are geometric hypotheses, not semantic wall labels",
+    "Small filled gaps are inferred; large openings remain unchanged",
+    "No global camera bundle adjustment or semantic object completion in this stage"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "model_id": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+  "model_revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+  "active_backend": "DEPTH_ANYTHING_V2_METRIC",
+  "depth_type": "METRIC",
+  "depth_units": "meters",
+  "numerical_range_m": [
+    0.35,
+    5.0
+  ],
+  "optical_axis_depth": true,
+  "euclidean_ray_distance": false,
+  "invalid_handling": "clamp_or_mask_finite_positive",
+  "alignment_mode": "pixel_aligned_camera_coordinates"
+}

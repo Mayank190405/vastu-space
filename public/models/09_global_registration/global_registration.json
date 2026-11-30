@@ -1,10 +1,10 @@
 {
-  "total_raw_points": 921600,
-  "confidence_filtered_points": 891631,
-  "voxel_downsampled_points": 719345,
-  "consensus_surviving_points": 445156,
-  "statistical_clean_points": 437306,
-  "clutter_isolated_points": 98194,
-  "consensus_support_ratio": 0.619,
+  "total_raw_points": 1459200,
+  "confidence_filtered_points": 1443534,
+  "voxel_downsampled_points": 370644,
+  "consensus_surviving_points": 303962,
+  "statistical_clean_points": 298149,
+  "clutter_isolated_points": 178750,
+  "consensus_support_ratio": 0.82,
   "status": "PASS"
 }

@@ -32,9 +32,8 @@ public struct LiveRoomMapView: View {
             let baseScale = min(geo.size.width, geo.size.height) / 10.0
             
             ZStack {
-                // Background canvas with grid pattern
+                // Background canvas without distracting grid lines
                 Color(red: 0.05, green: 0.07, blue: 0.10)
-                    .overlay(gridLines(geo: geo))
                 
                 // Transformed Map Elements
                 ZStack {

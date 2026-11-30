@@ -1,17 +1,29 @@
 {
-  "video_path": "/Users/kradsagency/Desktop/vastu-namma-space/luxury-bedroom-look-like-a-five-star-hotel-trending-viral-video-interiordesign-interior-ytmp4.savetube.vip.mp4",
+  "video_path": "/app/uploads/clean/fdc5b7ec_capture.mp4",
   "resolution": [
-    360,
-    640
+    1920,
+    1440
   ],
-  "fps": 30.0,
-  "duration_sec": 7.3,
-  "total_frames": 219,
-  "mean_sharpness": 252.96,
-  "mean_exposure": 115.66,
+  "decoded_resolution": [
+    1920,
+    1440
+  ],
+  "processing_resolution": [
+    960,
+    720
+  ],
+  "aspect_ratio": 1.3333,
+  "aspect_ratio_verified": true,
+  "video_orientation_deg": 0.0,
+  "video_orientation_auto_rotated": true,
+  "fps": 4.91,
+  "duration_sec": 95.27,
+  "total_frames": 468,
+  "mean_sharpness": 357.75,
+  "mean_exposure": 126.39,
   "motion_blur_pct": 0.0,
-  "excessive_darkness_pct": 6.4,
-  "excessive_saturation_pct": 3.0,
+  "excessive_darkness_pct": 7.6,
+  "excessive_saturation_pct": 0.5,
   "frame_duplication_pct": 0.0,
   "usable_frame_pct": 100.0,
   "verdict": "PASS"

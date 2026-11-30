@@ -17,6 +17,8 @@ def transform_points(points, rotation, translation):
 
 
 def aligned_camera(pose, rotation, translation):
+    if pose is None or not isinstance(pose, dict) or 'R' not in pose or pose.get('R') is None:
+        return None
     # q=A*x+b, camera=R*x+t -> camera=(R*A.T)*q + t-(R*A.T)*b
     R = np.asarray(pose['R']) @ rotation.T
     t = np.asarray(pose['t']).reshape(3, 1) - R @ np.asarray(translation).reshape(3, 1)

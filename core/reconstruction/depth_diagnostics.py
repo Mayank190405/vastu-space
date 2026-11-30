@@ -207,7 +207,7 @@ def render_residual_heatmap(
 ) -> np.ndarray:
     """Renders a metric depth residual heatmap with colormap and colorbar legend."""
     h, w = signed_residuals.shape[:2]
-    abs_res = np.abs(signed_residuals)
+    abs_res = np.nan_to_num(np.abs(signed_residuals), nan=0.0, posinf=max_error_m, neginf=0.0)
 
     # Normalize absolute residual to [0, 255]
     norm_val = np.clip(abs_res / max(max_error_m, 1e-4), 0.0, 1.0) * 255.0
@@ -336,7 +336,7 @@ def export_all_depth_diagnostics(
         cv2.imwrite(os.path.join(heatmaps_dir, f"{pair_tag}_residual_heatmap.png"), heatmap_img)
 
         # Reprojection overlay
-        if src < len(frames) and dest < len(frames):
+        if src < len(frames) and dest < len(frames) and poses[src] is not None and poses[dest] is not None:
             pts_cam_src = backproject_depth(depths[src], K)
             overlay_img = render_reprojection_overlay(
                 frames[dest], pts_cam_src, poses[src], poses[dest], K, acc_mask, subsample=12

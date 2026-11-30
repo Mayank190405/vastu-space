@@ -60,7 +60,7 @@ public protocol SessionAPIClientProtocol: AnyObject {
 public final class SessionAPIClient: ObservableObject, SessionAPIClientProtocol {
     public static let shared = SessionAPIClient()
     
-    public var defaultBaseURL: String = "https://vastu.krads.co.in"
+    public var defaultBaseURL: String = "http://192.168.1.11:8080"
     private let urlSession: URLSession
     
     public init(urlSession: URLSession = .shared) {
@@ -162,7 +162,10 @@ public final class SessionAPIClient: ObservableObject, SessionAPIClientProtocol 
         
         let challenge = queryMap["challenge"] ?? queryMap["challenge_token"] ?? "chal_\(sessionId)"
         let nonce = queryMap["nonce"] ?? challenge
-        let endpoint = queryMap["endpoint"] ?? defaultBaseURL
+        var endpoint = queryMap["endpoint"] ?? defaultBaseURL
+        if endpoint.contains("localhost") || endpoint.contains("127.0.0.1") || endpoint.contains("192.168.1.15") || endpoint.contains("192.168.31.33") || endpoint.contains("192.168.1.11") {
+            endpoint = defaultBaseURL
+        }
         let projectId = queryMap["project_id"] ?? queryMap["projectId"] ?? "proj_\(sessionId.prefix(8))"
         let projectName = queryMap["project_name"] ?? "VĀSTU Residence"
         let roomId = queryMap["room_id"] ?? "room_\(sessionId.suffix(6))"
@@ -405,6 +408,60 @@ public final class SessionAPIClient: ObservableObject, SessionAPIClientProtocol 
 
 
 extension SessionAPIClient {
+    struct MatchedViewReport: Decodable {
+        struct View: Decodable, Identifiable {
+            let frameIndex: Int
+            var id: Int { frameIndex }
+        }
+
+        let status: String
+        let views: [View]?
+    }
+
+    func matchedViewReport(session: CaptureSession) async throws -> MatchedViewReport {
+        struct Response: Decodable {
+            let data: MatchedViewReport
+        }
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let data = try await matchedViewData(session: session)
+        return try decoder.decode(Response.self, from: data).data
+    }
+
+    func matchedViewData(session: CaptureSession, frameIndex: Int? = nil) async throws -> Data {
+        guard !session.grantToken.isEmpty else { throw SessionAuthError.missingCredentials }
+        guard var url = URLComponents(string: captureServerOrigin(for: session)),
+              let scheme = url.scheme, ["https", "http"].contains(scheme), url.host != nil else {
+            throw SessionAuthError.invalidQRFormat("Invalid capture server")
+        }
+        url.path = "/api/v1/capture-sessions/\(session.id)/matched-views"
+        url.queryItems = frameIndex.map { [URLQueryItem(name: "frame", value: String($0))] }
+        guard let endpoint = url.url else { throw SessionAuthError.invalidQRFormat("Invalid review endpoint") }
+        var request = URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        request.setValue("Bearer \(session.grantToken)", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await urlSession.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw SessionAuthError.networkUnavailable("Invalid review response")
+        }
+        if http.statusCode == 401 {
+            throw SessionAuthError.serverRejected("This capture session can no longer access the review.")
+        }
+        guard (200...299).contains(http.statusCode) else {
+            throw SessionAuthError.serverRejected("Could not load the reconstruction review. Try again.")
+        }
+        return data
+    }
+
+    private func captureServerOrigin(for session: CaptureSession) -> String {
+        guard let upload = session.uploadURL, let parts = URLComponents(string: upload),
+              let scheme = parts.scheme, let host = parts.host else { return defaultBaseURL }
+        var origin = URLComponents()
+        origin.scheme = scheme
+        origin.host = host
+        origin.port = parts.port
+        return origin.string ?? defaultBaseURL
+    }
+
     public func uploadVideo(session: CaptureSession, packageURL: URL, progress: @escaping (Double, String) -> Void) async throws -> String {
         let token = session.grantToken
         guard !token.isEmpty else { throw SessionAuthError.missingCredentials }
@@ -416,10 +473,7 @@ extension SessionAPIClient {
         var digest = SHA256()
         while let data = try hashReader.read(upToCount: 1 << 20), !data.isEmpty { digest.update(data: data) }
         let checksum = digest.finalize().map { String(format: "%02x", $0) }.joined()
-        var endpoint = defaultBaseURL
-        if let upload = session.uploadURL, let parts = URLComponents(string: upload), let scheme = parts.scheme, let host = parts.host {
-            endpoint = "\(scheme)://\(host)" + (parts.port.map { ":\($0)" } ?? "")
-        }
+        let endpoint = captureServerOrigin(for: session)
         let base = "\(endpoint)/api/v1/capture-sessions/\(session.id)"
         func call(_ suffix: String, method: String, body: Data? = nil, chunkHash: String? = nil) async throws -> [String: Any] {
             guard let url = URL(string: base + suffix) else { throw SessionAuthError.invalidQRFormat("Invalid upload endpoint") }
@@ -466,7 +520,31 @@ extension SessionAPIClient {
             completed += 1
             progress(Double(completed) / Double(total) * 0.95, "Uploaded \(completed) of \(total) video chunks")
         }
-        progress(0.95, "Verifying video bytes in object storage and submitting processing...")
+        progress(0.95, "Uploading ARKit poses & camera calibration...")
+        var sensorPayload: [String: Any] = [:]
+        let sensorFiles: [(String, String)] = [
+            ("calibration.json", "calibration"),
+            ("camera_poses.jsonl", "camera_poses"),
+            ("manifest.json", "manifest"),
+            ("tracking_events.jsonl", "tracking_events"),
+            ("boundary_observations.jsonl", "boundary_observations")
+        ]
+        for (filename, key) in sensorFiles {
+            let fileURL = packageURL.appendingPathComponent(filename)
+            if let text = try? String(contentsOf: fileURL, encoding: .utf8), !text.isEmpty {
+                sensorPayload[key] = text
+                if filename == "manifest.json",
+                   let mData = text.data(using: .utf8),
+                   let mJson = try? JSONSerialization.jsonObject(with: mData) as? [String: Any] {
+                    if let fc = mJson["frame_count"] as? Int { sensorPayload["frame_count"] = fc }
+                    if let dur = mJson["duration_seconds"] as? Double { sensorPayload["duration_seconds"] = dur }
+                }
+            }
+        }
+        if !sensorPayload.isEmpty, let sensorBody = try? JSONSerialization.data(withJSONObject: sensorPayload) {
+            _ = try await call("/sensor-data", method: "POST", body: sensorBody)
+        }
+        progress(0.97, "Verifying video bytes in object storage and submitting processing...")
         let result = try await call("/finalize", method: "POST", body: Data("{}".utf8))
         guard let job = result["job_id"] as? String, UUID(uuidString: job) != nil,
               result["upload_verified_at"] as? String != nil else { throw SessionAuthError.serverRejected("UPLOAD_NOT_VERIFIED: Missing storage confirmation or job ID") }

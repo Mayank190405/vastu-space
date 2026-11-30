@@ -15,6 +15,7 @@ public class ARKitRecordingEngineTests {
         testCapturePackageWriterHierarchy(report)
         testCaptureSessionManagerAuthorizationLock(report)
         testCaptureSessionManagerBaselineTracking(report)
+        testPoseIntegrityGateLifecycleAndAnomalies(report)
     }
     
     // 1. Keyframe Selector Spatial & Angular Thresholds
@@ -240,6 +241,49 @@ public class ARKitRecordingEngineTests {
         )
         report.check(audit.overallScore >= 0.90, "Audit score reaches 90%+ with active baseline (got \(Int(audit.overallScore * 100))%)")
         report.check(audit.isAcceptableForReconstruction, "Audit passes reconstruction acceptance criteria")
+    }
+
+    // 8. Pose Integrity Gate: Pre-reset, Degraded Tracking, VIO Runaway, and Recovery
+    private static func testPoseIntegrityGateLifecycleAndAnomalies(_ report: TestReport) {
+        print("\n[Phase 3 - Test 8/8] Pose Integrity Gate Lifecycle & Anomaly Protection")
+        let gate = PoseIntegrityGate()
+        gate.reset(resetTimestamp: 100.0)
+
+        func makeTransform(_ x: Float, _ y: Float, _ z: Float) -> simd_float4x4 {
+            var m = matrix_identity_float4x4
+            m.columns.3 = simd_make_float4(x, y, z, 1.0)
+            return m
+        }
+
+        // 1. Pre-reset frame must be rejected even if trackingStateText says NORMAL
+        let preReset = gate.evaluate(timestamp: 99.5, transform: makeTransform(-21, 20, 4), trackingStateText: "NORMAL", isNormal: true)
+        report.check(!preReset.acceptTrustedPose && preReset.eventType == "PRE_RESET_FRAME_REJECTED", "Pre-reset frame strictly rejected")
+
+        // 2. Post-reset non-normal frame must be rejected while awaiting first .normal
+        let initFrame = gate.evaluate(timestamp: 100.1, transform: makeTransform(0, 0, 0), trackingStateText: "INITIALIZING", isNormal: false)
+        report.check(!initFrame.acceptTrustedPose && !gate.hasObservedPostResetNormalFrame, "Post-reset INITIALIZING frame rejected")
+
+        // 3. First post-reset .normal frame establishes origin
+        let firstNormal = gate.evaluate(timestamp: 100.5, transform: makeTransform(0, 0, 0), trackingStateText: "NORMAL", isNormal: true)
+        report.check(firstNormal.acceptTrustedPose && firstNormal.eventType == "POST_RESET_ORIGIN_ESTABLISHED", "First post-reset NORMAL frame establishes origin")
+
+        // 4. Degraded tracking (.limited) is rejected for poses, but preserves throttled video continuity
+        let lost1 = gate.evaluate(timestamp: 100.6, transform: makeTransform(0.5, 0, 0), trackingStateText: "EXCESSIVE MOTION", isNormal: false)
+        report.check(!lost1.acceptTrustedPose && lost1.eventType == "POSE_TRACKING_LOST", "Degraded tracking frame rejected and flagged as POSE_TRACKING_LOST")
+        let lostVideo = gate.evaluate(timestamp: 101.0, transform: makeTransform(2.0, 0, 0), trackingStateText: "INSUFFICIENT FEATURES", isNormal: false)
+        report.check(!lostVideo.acceptTrustedPose && lostVideo.recordVideoOnly, "Throttled video-only frame allowed during tracking loss")
+
+        // 5. Genuine walk recovery (1.2m over 1.2s = 1.0 m/s) is accepted
+        let recovered = gate.evaluate(timestamp: 101.7, transform: makeTransform(1.2, 0, 0), trackingStateText: "NORMAL", isNormal: true)
+        report.check(recovered.acceptTrustedPose && recovered.eventType == "POSE_TRACKING_RECOVERED", "Plausible tracking recovery accepted")
+
+        // 6. VIO IMU runaway spike (2.5m in 0.083s = 30 m/s) is rejected
+        let spike = gate.evaluate(timestamp: 101.783, transform: makeTransform(3.7, 0, 0), trackingStateText: "NORMAL", isNormal: true)
+        report.check(!spike.acceptTrustedPose && spike.eventType == "POSE_ANOMALY_REJECTED", "VIO IMU runaway spike rejected")
+
+        // 7. Subsequent normal frame near last trusted pose (1.25m) is still accepted
+        let normalNext = gate.evaluate(timestamp: 101.866, transform: makeTransform(1.25, 0, 0), trackingStateText: "NORMAL", isNormal: true)
+        report.check(normalNext.acceptTrustedPose, "Trajectory continues cleanly from last trusted pose after spike rejection")
     }
 }
 

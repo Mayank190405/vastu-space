@@ -40,14 +40,14 @@ public struct ScanningHUD: View {
             .cornerRadius(14)
             .shadow(color: Color.black.opacity(0.3), radius: 6)
             
-            // 2. Parallax Baseline & Quality Meter Ribbon
+            // 2. Room Mapping & Quality Ribbon
             HStack(spacing: 8) {
-                // Baseline Progress
+                // Room Mapping Status
                 HStack(spacing: 5) {
-                    Image(systemName: "figure.walk")
+                    Image(systemName: "cube.transparent")
                         .font(.system(size: 11))
-                        .foregroundColor(parallax.isSufficient ? .green : .orange)
-                    Text(String(format: "Baseline: %.2fm", parallax.translationBaselineM))
+                        .foregroundColor(.green)
+                    Text("3D Room Mapping")
                         .font(.system(size: 11, weight: .bold, design: .monospaced))
                         .foregroundColor(.white)
                 }
@@ -55,22 +55,6 @@ public struct ScanningHUD: View {
                 .padding(.vertical, 4)
                 .background(Color.black.opacity(0.65))
                 .cornerRadius(8)
-                
-                // Rotational Warning if detected
-                if parallax.isRotationOnly {
-                    HStack(spacing: 4) {
-                        Image(systemName: "exclamationmark.arrow.triangle.2.circlepath")
-                            .font(.system(size: 11))
-                            .foregroundColor(.yellow)
-                        Text("ROTATION ONLY")
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundColor(.yellow)
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.yellow.opacity(0.2))
-                    .cornerRadius(8)
-                }
                 
                 Spacer()
                 

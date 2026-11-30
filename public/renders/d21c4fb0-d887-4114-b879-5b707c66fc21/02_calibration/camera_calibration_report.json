@@ -1,0 +1,19 @@
+{
+  "attempt_id": "output",
+  "fx_estimated": 729.271,
+  "fy_estimated": 729.271,
+  "cx_estimated": 480.0,
+  "cy_estimated": 360.0,
+  "distortion_coefficients": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "intrinsics_source": "self_calibrated",
+  "intrinsics_confidence": 0.929,
+  "calibration_verified": true,
+  "calibration_uncertainty": 0.0682,
+  "status": "PASS"
+}

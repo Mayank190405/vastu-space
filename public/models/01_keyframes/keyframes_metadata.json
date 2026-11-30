@@ -1,162 +1,194 @@
 [
   {
     "frame_id": 0,
-    "raw_frame_idx": 48,
-    "timestamp_sec": 0.8,
-    "sharpness": 546.31,
-    "feature_count": 780,
-    "motion_from_previous": 0.0,
-    "overlap_score": 1.0,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 1,
-    "raw_frame_idx": 96,
-    "timestamp_sec": 1.6,
-    "sharpness": 509.42,
-    "feature_count": 737,
-    "motion_from_previous": 6.55,
-    "overlap_score": 0.782,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 0,
+    "sharpness": 624.8687853951578,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 2,
-    "raw_frame_idx": 240,
-    "timestamp_sec": 4.0,
-    "sharpness": 521.71,
-    "feature_count": 694,
-    "motion_from_previous": 11.05,
-    "overlap_score": 0.632,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 3,
-    "raw_frame_idx": 288,
-    "timestamp_sec": 4.8,
-    "sharpness": 524.96,
-    "feature_count": 700,
-    "motion_from_previous": 7.81,
-    "overlap_score": 0.74,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 14,
+    "sharpness": 747.2874712025397,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 4,
-    "raw_frame_idx": 384,
-    "timestamp_sec": 6.4,
-    "sharpness": 460.81,
-    "feature_count": 661,
-    "motion_from_previous": 6.0,
-    "overlap_score": 0.8,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 5,
-    "raw_frame_idx": 480,
-    "timestamp_sec": 8.0,
-    "sharpness": 349.64,
-    "feature_count": 531,
-    "motion_from_previous": 10.07,
-    "overlap_score": 0.664,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 28,
+    "sharpness": 668.9765630682464,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 6,
-    "raw_frame_idx": 624,
-    "timestamp_sec": 10.4,
-    "sharpness": 304.37,
-    "feature_count": 588,
-    "motion_from_previous": 8.08,
-    "overlap_score": 0.731,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 7,
-    "raw_frame_idx": 672,
-    "timestamp_sec": 11.2,
-    "sharpness": 238.32,
-    "feature_count": 533,
-    "motion_from_previous": 7.21,
-    "overlap_score": 0.76,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 8,
-    "raw_frame_idx": 816,
-    "timestamp_sec": 13.6,
-    "sharpness": 127.78,
-    "feature_count": 238,
-    "motion_from_previous": 7.8,
-    "overlap_score": 0.74,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 42,
+    "sharpness": 637.8054972466342,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 9,
-    "raw_frame_idx": 864,
-    "timestamp_sec": 14.4,
-    "sharpness": 170.87,
-    "feature_count": 312,
-    "motion_from_previous": 4.45,
-    "overlap_score": 0.852,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 10,
-    "raw_frame_idx": 960,
-    "timestamp_sec": 16.0,
-    "sharpness": 105.68,
-    "feature_count": 393,
-    "motion_from_previous": 4.09,
-    "overlap_score": 0.864,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 63,
+    "sharpness": 413.6930900470665,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 11,
-    "raw_frame_idx": 1104,
-    "timestamp_sec": 18.4,
-    "sharpness": 126.84,
-    "feature_count": 334,
-    "motion_from_previous": 5.31,
-    "overlap_score": 0.823,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 12,
-    "raw_frame_idx": 1152,
-    "timestamp_sec": 19.2,
-    "sharpness": 139.42,
-    "feature_count": 570,
-    "motion_from_previous": 7.11,
-    "overlap_score": 0.763,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 77,
+    "sharpness": 277.38999028440026,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 13,
-    "raw_frame_idx": 1248,
-    "timestamp_sec": 20.8,
-    "sharpness": 163.63,
-    "feature_count": 730,
-    "motion_from_previous": 9.73,
-    "overlap_score": 0.676,
-    "selection_reason": "Optimal sharpness & motion baseline"
-  },
-  {
-    "frame_id": 14,
-    "raw_frame_idx": 1344,
-    "timestamp_sec": 22.4,
-    "sharpness": 223.51,
-    "feature_count": 523,
-    "motion_from_previous": 10.49,
-    "overlap_score": 0.65,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 91,
+    "sharpness": 233.6752432516195,
+    "selection_reason": "candidate_pending_geometry"
   },
   {
     "frame_id": 15,
-    "raw_frame_idx": 1488,
-    "timestamp_sec": 24.8,
-    "sharpness": 141.39,
-    "feature_count": 704,
-    "motion_from_previous": 8.08,
-    "overlap_score": 0.731,
-    "selection_reason": "Optimal sharpness & motion baseline"
+    "raw_frame_idx": 105,
+    "sharpness": 650.2812050534767,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 17,
+    "raw_frame_idx": 119,
+    "sharpness": 695.3066489871934,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 19,
+    "raw_frame_idx": 133,
+    "sharpness": 724.6927145385722,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 21,
+    "raw_frame_idx": 147,
+    "sharpness": 531.2236801828055,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 23,
+    "raw_frame_idx": 161,
+    "sharpness": 145.10225284829886,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 26,
+    "raw_frame_idx": 182,
+    "sharpness": 16.839244167676384,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 28,
+    "raw_frame_idx": 196,
+    "sharpness": 176.4819353475353,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 30,
+    "raw_frame_idx": 210,
+    "sharpness": 173.6643508404579,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 32,
+    "raw_frame_idx": 224,
+    "sharpness": 307.33654356853344,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 34,
+    "raw_frame_idx": 238,
+    "sharpness": 159.24737649588658,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 36,
+    "raw_frame_idx": 252,
+    "sharpness": 87.75912024709442,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 38,
+    "raw_frame_idx": 266,
+    "sharpness": 47.31269814903353,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 40,
+    "raw_frame_idx": 280,
+    "sharpness": 19.317258387685186,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 43,
+    "raw_frame_idx": 301,
+    "sharpness": 363.4420694471048,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 45,
+    "raw_frame_idx": 315,
+    "sharpness": 728.3542721709074,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 47,
+    "raw_frame_idx": 329,
+    "sharpness": 575.6044438250171,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 49,
+    "raw_frame_idx": 343,
+    "sharpness": 237.57595745763996,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 51,
+    "raw_frame_idx": 357,
+    "sharpness": 324.3173732879493,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 53,
+    "raw_frame_idx": 371,
+    "sharpness": 127.63030921903805,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 55,
+    "raw_frame_idx": 385,
+    "sharpness": 455.26074467394795,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 57,
+    "raw_frame_idx": 399,
+    "sharpness": 150.5639108216839,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 60,
+    "raw_frame_idx": 420,
+    "sharpness": 817.1502444989659,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 62,
+    "raw_frame_idx": 434,
+    "sharpness": 573.1449013890813,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 64,
+    "raw_frame_idx": 448,
+    "sharpness": 358.7844639555669,
+    "selection_reason": "candidate_pending_geometry"
+  },
+  {
+    "frame_id": 66,
+    "raw_frame_idx": 462,
+    "sharpness": 289.92121698572385,
+    "selection_reason": "candidate_pending_geometry"
   }
 ]

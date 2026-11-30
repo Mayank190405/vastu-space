@@ -1,0 +1,905 @@
+{
+  "algorithm": "RIGID_OPTICAL_AXIS_MULTIVIEW_DEPTH_CONSISTENCY",
+  "multiview_status": "FAILED",
+  "fallback": "MONOCULAR_PRIOR",
+  "geometry_status": "DEGRADED",
+  "metric_verification": "NOT_ESTABLISHED",
+  "quality_gate": "FAIL",
+  "total_keyframes": 32,
+  "total_pairs_evaluated": 122,
+  "eligible_pairs_count": 70,
+  "pose_coverage_fraction": 0.5738,
+  "eligible_pair_accepted_fraction": 0.235222,
+  "overall_accepted_fraction": 0.134964,
+  "passed_pairs_count": 33,
+  "mean_accepted_fraction": 0.134964,
+  "median_global_depth_scale": 1.0011,
+  "median_residual_m": 0.0592,
+  "total_pixels_evaluated": 84326400,
+  "rejection_breakdown_total": {
+    "ACCEPTED": 11381003,
+    "INVALID_SOURCE_DEPTH": 0,
+    "INVALID_DESTINATION_DEPTH": 0,
+    "INVALID_POSE": 35942400,
+    "BEHIND_CAMERA": 5307810,
+    "OUT_OF_IMAGE": 15612688,
+    "OCCLUDED": 726666,
+    "INSUFFICIENT_OVERLAP": 31192,
+    "INSUFFICIENT_PARALLAX": 2182208,
+    "DEPTH_RESIDUAL_TOO_LARGE": 12637862,
+    "UNCERTAINTY_TOO_HIGH": 504571,
+    "OTHER": 0
+  },
+  "rejection_fractions_total": {
+    "ACCEPTED": 0.134964,
+    "INVALID_SOURCE_DEPTH": 0.0,
+    "INVALID_DESTINATION_DEPTH": 0.0,
+    "INVALID_POSE": 0.42623,
+    "BEHIND_CAMERA": 0.062944,
+    "OUT_OF_IMAGE": 0.185146,
+    "OCCLUDED": 0.008617,
+    "INSUFFICIENT_OVERLAP": 0.00037,
+    "INSUFFICIENT_PARALLAX": 0.025878,
+    "DEPTH_RESIDUAL_TOO_LARGE": 0.149868,
+    "UNCERTAINTY_TOO_HIGH": 0.005984,
+    "OTHER": 0.0
+  },
+  "pairwise_consistency_matrix": {
+    "00_01": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.038388,
+      "baseline_m": 0.1341,
+      "median_residual_m": 0.1739,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "01_00": {
+      "status": "PASS",
+      "accepted_fraction": 0.168728,
+      "baseline_m": 0.1341,
+      "median_residual_m": 0.1958,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "00_02": {
+      "status": "PASS",
+      "accepted_fraction": 0.246529,
+      "baseline_m": 0.3704,
+      "median_residual_m": 0.1214,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "02_00": {
+      "status": "PASS",
+      "accepted_fraction": 0.646735,
+      "baseline_m": 0.3704,
+      "median_residual_m": 0.1654,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "01_02": {
+      "status": "PASS",
+      "accepted_fraction": 0.718422,
+      "baseline_m": 0.2385,
+      "median_residual_m": 0.0468,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "02_01": {
+      "status": "PASS",
+      "accepted_fraction": 0.901227,
+      "baseline_m": 0.2385,
+      "median_residual_m": 0.0504,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "01_03": {
+      "status": "PASS",
+      "accepted_fraction": 0.560732,
+      "baseline_m": 0.5661,
+      "median_residual_m": 0.1052,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "03_01": {
+      "status": "PASS",
+      "accepted_fraction": 0.979708,
+      "baseline_m": 0.5661,
+      "median_residual_m": 0.113,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "02_03": {
+      "status": "PASS",
+      "accepted_fraction": 0.459387,
+      "baseline_m": 0.3462,
+      "median_residual_m": 0.1224,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "03_02": {
+      "status": "PASS",
+      "accepted_fraction": 0.765942,
+      "baseline_m": 0.3462,
+      "median_residual_m": 0.1372,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "02_04": {
+      "status": "PASS",
+      "accepted_fraction": 0.184385,
+      "baseline_m": 0.9956,
+      "median_residual_m": 0.0637,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "04_02": {
+      "status": "PASS",
+      "accepted_fraction": 0.697318,
+      "baseline_m": 0.9956,
+      "median_residual_m": 0.0868,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "03_04": {
+      "status": "PASS",
+      "accepted_fraction": 0.337569,
+      "baseline_m": 0.6888,
+      "median_residual_m": 0.0531,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "04_03": {
+      "status": "PASS",
+      "accepted_fraction": 0.691808,
+      "baseline_m": 0.6888,
+      "median_residual_m": 0.0599,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "03_05": {
+      "status": "PASS",
+      "accepted_fraction": 0.289035,
+      "baseline_m": 0.7712,
+      "median_residual_m": 0.0568,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "05_03": {
+      "status": "PASS",
+      "accepted_fraction": 0.679413,
+      "baseline_m": 0.7712,
+      "median_residual_m": 0.0651,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "04_05": {
+      "status": "PASS",
+      "accepted_fraction": 0.647759,
+      "baseline_m": 0.1806,
+      "median_residual_m": 0.061,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "05_04": {
+      "status": "PASS",
+      "accepted_fraction": 0.713359,
+      "baseline_m": 0.1806,
+      "median_residual_m": 0.0635,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "04_06": {
+      "status": "PASS",
+      "accepted_fraction": 0.34395,
+      "baseline_m": 0.6681,
+      "median_residual_m": 0.0509,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "06_04": {
+      "status": "PASS",
+      "accepted_fraction": 0.623317,
+      "baseline_m": 0.6681,
+      "median_residual_m": 0.064,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "05_06": {
+      "status": "PASS",
+      "accepted_fraction": 0.287274,
+      "baseline_m": 0.7018,
+      "median_residual_m": 0.0584,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "06_05": {
+      "status": "PASS",
+      "accepted_fraction": 0.520524,
+      "baseline_m": 0.7018,
+      "median_residual_m": 0.0667,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "05_07": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.020856,
+      "baseline_m": 0.8384,
+      "median_residual_m": 0.0427,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "07_05": {
+      "status": "PASS",
+      "accepted_fraction": 0.176981,
+      "baseline_m": 0.8384,
+      "median_residual_m": 0.0856,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "06_07": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.067205,
+      "baseline_m": 0.3112,
+      "median_residual_m": 0.0381,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "07_06": {
+      "status": "PASS",
+      "accepted_fraction": 0.176552,
+      "baseline_m": 0.3112,
+      "median_residual_m": 0.0508,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "06_08": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.03582,
+      "baseline_m": 0.3026,
+      "median_residual_m": 0.0479,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "08_06": {
+      "status": "PASS",
+      "accepted_fraction": 0.095312,
+      "baseline_m": 0.3026,
+      "median_residual_m": 0.0553,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "07_08": {
+      "status": "PASS",
+      "accepted_fraction": 0.60663,
+      "baseline_m": 0.0475,
+      "median_residual_m": 0.0202,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "08_07": {
+      "status": "PASS",
+      "accepted_fraction": 0.548743,
+      "baseline_m": 0.0475,
+      "median_residual_m": 0.0207,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "07_09": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.7116,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "09_07": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.7116,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "08_09": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.6677,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "09_08": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.6677,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "08_10": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.7465,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "10_08": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.7465,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "09_10": {
+      "status": "PASS",
+      "accepted_fraction": 0.722982,
+      "baseline_m": 0.1591,
+      "median_residual_m": 0.0477,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "10_09": {
+      "status": "PASS",
+      "accepted_fraction": 0.561234,
+      "baseline_m": 0.1591,
+      "median_residual_m": 0.0481,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "09_11": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.030951,
+      "baseline_m": 0.1269,
+      "median_residual_m": 0.0821,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "11_09": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.023443,
+      "baseline_m": 0.1269,
+      "median_residual_m": 0.0789,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "10_11": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.001224,
+      "baseline_m": 0.1531,
+      "median_residual_m": 0.0795,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "11_10": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.003545,
+      "baseline_m": 0.1531,
+      "median_residual_m": 0.084,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "10_12": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.1272,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "12_10": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.1272,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "11_12": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0821,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "12_11": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0821,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "11_13": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0604,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "13_11": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0604,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "12_13": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.026,
+      "median_residual_m": null,
+      "rejection_top_reason": "INSUFFICIENT_PARALLAX"
+    },
+    "13_12": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.026,
+      "median_residual_m": null,
+      "rejection_top_reason": "INSUFFICIENT_PARALLAX"
+    },
+    "12_14": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0583,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "14_12": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0583,
+      "median_residual_m": null,
+      "rejection_top_reason": "BEHIND_CAMERA"
+    },
+    "13_14": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0805,
+      "median_residual_m": null,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "14_13": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0805,
+      "median_residual_m": null,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "13_15": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.01809,
+      "baseline_m": 0.7481,
+      "median_residual_m": 0.0973,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "15_13": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.074909,
+      "baseline_m": 0.7481,
+      "median_residual_m": 0.1223,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "14_15": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.013242,
+      "baseline_m": 0.6734,
+      "median_residual_m": 0.0466,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "15_14": {
+      "status": "PASS",
+      "accepted_fraction": 0.169967,
+      "baseline_m": 0.6734,
+      "median_residual_m": 0.0971,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "14_16": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.018604,
+      "baseline_m": 0.8702,
+      "median_residual_m": 0.031,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "16_14": {
+      "status": "PASS",
+      "accepted_fraction": 0.313109,
+      "baseline_m": 0.8702,
+      "median_residual_m": 0.0492,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "15_16": {
+      "status": "PASS",
+      "accepted_fraction": 0.332509,
+      "baseline_m": 0.2392,
+      "median_residual_m": 0.0365,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "16_15": {
+      "status": "PASS",
+      "accepted_fraction": 0.553009,
+      "baseline_m": 0.2392,
+      "median_residual_m": 0.0404,
+      "rejection_top_reason": "ACCEPTED"
+    },
+    "15_17": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.07134,
+      "baseline_m": 0.4619,
+      "median_residual_m": 0.0101,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "17_15": {
+      "status": "PASS",
+      "accepted_fraction": 0.308505,
+      "baseline_m": 0.4619,
+      "median_residual_m": 0.0108,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "16_17": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.007208,
+      "baseline_m": 0.2284,
+      "median_residual_m": 0.0403,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "17_16": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.012092,
+      "baseline_m": 0.2284,
+      "median_residual_m": 0.0464,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "16_18": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.5327,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "18_16": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.5327,
+      "median_residual_m": null,
+      "rejection_top_reason": "OCCLUDED"
+    },
+    "17_18": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.324,
+      "median_residual_m": null,
+      "rejection_top_reason": "OUT_OF_IMAGE"
+    },
+    "18_17": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.324,
+      "median_residual_m": null,
+      "rejection_top_reason": "DEPTH_RESIDUAL_TOO_LARGE"
+    },
+    "17_19": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "19_17": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "18_19": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "19_18": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "18_20": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "20_18": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "19_20": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "20_19": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "19_21": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "21_19": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "20_21": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "21_20": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "20_22": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "22_20": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "21_22": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "22_21": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "21_23": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "23_21": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "22_23": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "23_22": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "22_24": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "24_22": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "23_24": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "24_23": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "23_25": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "25_23": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "24_25": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "25_24": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "24_26": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "26_24": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "25_26": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "26_25": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "25_27": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "27_25": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "26_27": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "27_26": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "26_28": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "28_26": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "27_28": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "28_27": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "27_29": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "29_27": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "28_29": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "29_28": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "28_30": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "30_28": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "29_30": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "30_29": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "29_31": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "31_29": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "30_31": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    },
+    "31_30": {
+      "status": "REJECTED",
+      "accepted_fraction": 0.0,
+      "baseline_m": 0.0,
+      "median_residual_m": null,
+      "rejection_top_reason": "INVALID_POSE"
+    }
+  },
+  "verified_multi_view_geometry": false,
+  "semantics_notice": "Multi-view verification FAILED. Degraded to MONOCULAR_PRIOR. Metric verification NOT ESTABLISHED."
+}

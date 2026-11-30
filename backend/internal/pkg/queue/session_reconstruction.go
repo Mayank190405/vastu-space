@@ -49,7 +49,8 @@ func (h *StageHandlers) runSessionReconstruction(ctx context.Context, p *Reconst
 	message := "Starting isolated reconstruction attempt: " + attemptName
 	log.Printf("[CapturePipeline] session=%s job=%s %s", p.SessionID, p.JobID, message)
 	_ = h.jobRepo.AddLog(ctx, &domain.JobLog{JobID: p.JobID, Stage: "RECONSTRUCTION_00", LogLevel: "info", Message: message})
-	command := exec.CommandContext(ctx, "python3", "-u", "/app/scripts/capture_reconstruct.py", p.VideoURL, output)
+	videoInput := prepareSessionInputWithSensorSidecars(p.VideoURL, p.SessionID, output)
+	command := exec.CommandContext(ctx, "python3", "-u", "/app/scripts/capture_reconstruct.py", videoInput, output)
 	reader, writer := io.Pipe()
 	command.Stdout = writer
 	command.Stderr = writer
@@ -91,7 +92,7 @@ func (h *StageHandlers) runSessionReconstruction(ctx context.Context, p *Reconst
 			return fmt.Errorf("%s: %w", rejection, asynq.SkipRetry)
 		}
 		if isReconstructionSafetyExit(err) {
-			message := "RECONSTRUCTION_EVIDENCE_REJECTED: inspect the failed stage's persisted logs; changed capture or processing is required"
+			message := reconstructionSafetyMessage(output)
 			_ = recorder.RecordSessionStage(ctx, p.SessionID, p.JobID, current, "FAILED", &message)
 			return fmt.Errorf("%s: %w", message, asynq.SkipRetry)
 		}
@@ -200,7 +201,66 @@ func reconstructionQualityRejection(output string) string {
 	return message
 }
 
+func reconstructionSafetyMessage(output string) string {
+	const prefix = "RECONSTRUCTION_EVIDENCE_REJECTED: "
+	var status struct {
+		Accepted bool   `json:"accepted"`
+		Quality  string `json:"quality_status"`
+		Error    string `json:"error"`
+	}
+	data, err := os.ReadFile(filepath.Join(output, "run_status.json"))
+	if err == nil && json.Unmarshal(data, &status) == nil && !status.Accepted {
+		if status.Error != "" {
+			return prefix + status.Error
+		}
+		if status.Quality == "NEEDS_RESCAN" {
+			return prefix + "NEEDS_RESCAN: the video did not establish verified camera geometry and scale; inspect capture guidance"
+		}
+	}
+	return prefix + "inspect the failed stage's persisted logs; changed capture or processing is required"
+}
+
 func isReconstructionSafetyExit(err error) bool {
 	var exitErr *exec.ExitError
 	return errors.As(err, &exitErr) && exitErr.ExitCode() == 42
+}
+
+func prepareSessionInputWithSensorSidecars(videoPath, sessionID, outputDir string) string {
+	if sessionID == "" || filepath.Base(sessionID) != sessionID {
+		return videoPath
+	}
+	uploadsRoot := filepath.Dir(filepath.Dir(videoPath))
+	sessionDir := filepath.Join(uploadsRoot, "sessions", sessionID)
+	calibSrc := filepath.Join(sessionDir, "calibration.json")
+	posesSrc := filepath.Join(sessionDir, "camera_poses.jsonl")
+	if _, err := os.Stat(posesSrc); err != nil {
+		if _, err2 := os.Stat(calibSrc); err2 != nil {
+			return videoPath
+		}
+	}
+	inputDir := filepath.Join(filepath.Dir(outputDir), "input")
+	if err := os.MkdirAll(inputDir, 0755); err != nil {
+		return videoPath
+	}
+	for _, name := range []string{"calibration.json", "camera_poses.jsonl", "manifest.json", "tracking_events.jsonl", "boundary_observations.jsonl"} {
+		src := filepath.Join(sessionDir, name)
+		if data, err := os.ReadFile(src); err == nil && len(data) > 0 {
+			_ = os.WriteFile(filepath.Join(inputDir, name), data, 0644)
+		}
+	}
+	videoDst := filepath.Join(inputDir, "capture.mp4")
+	_ = os.Remove(videoDst)
+	if err := os.Symlink(videoPath, videoDst); err == nil {
+		return videoDst
+	}
+	if srcFile, err := os.Open(videoPath); err == nil {
+		defer srcFile.Close()
+		if dstFile, err := os.Create(videoDst); err == nil {
+			defer dstFile.Close()
+			if _, err := io.Copy(dstFile, srcFile); err == nil {
+				return videoDst
+			}
+		}
+	}
+	return videoPath
 }

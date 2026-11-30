@@ -2,14 +2,14 @@
   "source": "self_calibrated",
   "metric_verified": false,
   "resolution": [
-    540,
-    960
+    960,
+    720
   ],
   "intrinsics": {
-    "fx": 645.4023800450349,
-    "fy": 645.4023800450349,
-    "cx": 270.0,
-    "cy": 480.0
+    "fx": 729.271481215079,
+    "fy": 729.271481215079,
+    "cx": 480.0,
+    "cy": 360.0
   },
   "distortion_coefficients": [
     0.0,
@@ -18,5 +18,11 @@
     0.0,
     0.0
   ],
-  "distortion_status": "assumed_negligible_not_measured"
+  "distortion_status": "assumed_negligible_not_measured",
+  "calibration_confidence": 0.929,
+  "uncertainty": {
+    "focal_uncertainty_px": 49.77,
+    "focal_uncertainty_pct": 6.82,
+    "principal_point_uncertainty_px": 14.4
+  }
 }

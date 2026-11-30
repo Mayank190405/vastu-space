@@ -72,6 +72,26 @@ export const GuidedCaptureStudioPage: React.FC = () => {
   const [sopError, setSOPError] = useState<string | null>(null);
   const [copiedSessionId, setCopiedSessionId] = useState(false);
 
+  const vectorPlan = selectedFloor?.floor_plan;
+  const canExportCapturePlan = vectorPlan?.drawing_data?.objects.some(
+    object => object.type === 'room' || object.type === 'polygon',
+  );
+
+  const exportCapturePlan = () => {
+    if (!vectorPlan?.drawing_data) return;
+
+    const file = new Blob([JSON.stringify({
+      objects: vectorPlan.drawing_data.objects,
+      planRevision: `${vectorPlan.id}:${vectorPlan.updated_at}`,
+    })], { type: 'application/json' });
+    const url = URL.createObjectURL(file);
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'vastu-capture-plan.json';
+    download.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   // Check if project has a real floor plan
   const hasFloorPlan = Boolean(
     selectedFloor?.floor_plan?.file_url ||
@@ -519,6 +539,15 @@ export const GuidedCaptureStudioPage: React.FC = () => {
                     : 'No 2D blueprint uploaded — displaying freeform spatial SLAM grid'}
                 </p>
               </div>
+
+              {canExportCapturePlan && (
+                <button
+                  onClick={exportCapturePlan}
+                  className="rounded-lg border border-[#dfb873]/40 px-2.5 py-1 text-xs font-semibold text-[#dfb873]"
+                >
+                  Export capture plan
+                </button>
+              )}
 
               {!hasFloorPlan && (
                 <button

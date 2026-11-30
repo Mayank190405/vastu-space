@@ -147,8 +147,9 @@ class CalibrationReasoner:
             gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) if f.ndim == 3 else f
             det_lines, _, _, _ = lsd.detect(gray)
             if det_lines is not None:
-                for l in det_lines:
-                    x1, y1, x2, y2 = l[0]
+                flat_lines = np.asarray(det_lines).reshape(-1, 4)
+                for l in flat_lines:
+                    x1, y1, x2, y2 = l
                     length = math.hypot(x2 - x1, y2 - y1)
                     if length >= 40.0:
                         all_lines.append((float(x1), float(y1), float(x2), float(y2), length))

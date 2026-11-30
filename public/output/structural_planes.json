@@ -1,0 +1,1370 @@
+{
+  "planes": [
+    {
+      "plane_equation": [
+        -0.13054611875600167,
+        -0.09496463267658652,
+        0.9868836959937808,
+        -2.7637769126537517
+      ],
+      "normalized_normal": [
+        -0.13054611875600167,
+        -0.09496463267658652,
+        0.9868836959937808
+      ],
+      "centroid": [
+        -0.39729886680262644,
+        -0.38994409676097114,
+        2.710431027031638
+      ],
+      "inlier_count": 25235,
+      "inlier_ratio": 0.08463888860938658,
+      "spatial_extent_input_units": [
+        5.575453679306918,
+        3.0818740886929286
+      ],
+      "area_input_units_squared": 17.182846226963644,
+      "connected_support_fraction": 0.983594214384783,
+      "normal_uncertainty_deg_approx": 0.0016417703154862331,
+      "height_distribution": {
+        "p05": -0.5864551239742108,
+        "p50": 0.17560941726193763,
+        "p95": 1.8354029711824673
+      },
+      "residual_distribution": {
+        "median": 0.011765139547696535,
+        "p95": 0.02363720721663416,
+        "rmse": 0.01402834095382982
+      },
+      "gravity_or_prior_alignment_deg": 84.55071578898217,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        -0.07263143852032868,
+        -0.24718097521335333,
+        0.9662433645987141,
+        -2.5392434786003064
+      ],
+      "normalized_normal": [
+        -0.07263143852032868,
+        -0.24718097521335333,
+        0.9662433645987141
+      ],
+      "centroid": [
+        -0.2015439846497688,
+        -0.32228051437709754,
+        2.5303598728975283
+      ],
+      "inlier_count": 18783,
+      "inlier_ratio": 0.06299870199128624,
+      "spatial_extent_input_units": [
+        4.0077897085891925,
+        3.230729104515946
+      ],
+      "area_input_units_squared": 12.948082856318585,
+      "connected_support_fraction": 1.0,
+      "normal_uncertainty_deg_approx": 0.0018793905185532777,
+      "height_distribution": {
+        "p05": -0.5583256453355385,
+        "p50": 0.27442972545662375,
+        "p95": 1.493276658080444
+      },
+      "residual_distribution": {
+        "median": 0.012742405021849201,
+        "p95": 0.02368661348793841,
+        "rmse": 0.0145237051179758
+      },
+      "gravity_or_prior_alignment_deg": 75.68924069858919,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        0.18932578025710822,
+        -0.08460564839498473,
+        -0.9782625584114427,
+        2.801431390781118
+      ],
+      "normalized_normal": [
+        0.18932578025710822,
+        -0.08460564839498473,
+        -0.9782625584114427
+      ],
+      "centroid": [
+        -0.3267699384616309,
+        -0.17633543869179757,
+        2.815690294654353
+      ],
+      "inlier_count": 16398,
+      "inlier_ratio": 0.05499934596460159,
+      "spatial_extent_input_units": [
+        4.84875316255915,
+        2.833554624411373
+      ],
+      "area_input_units_squared": 13.739206946398749,
+      "connected_support_fraction": 0.9325527503354067,
+      "normal_uncertainty_deg_approx": 0.0022400332465471137,
+      "height_distribution": {
+        "p05": -0.5647869268304326,
+        "p50": 0.13045916656969903,
+        "p95": 1.269970572429402
+      },
+      "residual_distribution": {
+        "median": 0.01210964319669694,
+        "p95": 0.023588510971418494,
+        "rmse": 0.014185964290250168
+      },
+      "gravity_or_prior_alignment_deg": 85.14665149904363,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        -0.16511017792041663,
+        -0.029584679819438145,
+        0.9858313120747737,
+        -2.5002659617185543
+      ],
+      "normalized_normal": [
+        -0.16511017792041663,
+        -0.029584679819438145,
+        0.9858313120747737
+      ],
+      "centroid": [
+        -0.30416768199139077,
+        -0.34506727226950434,
+        2.474902193688891
+      ],
+      "inlier_count": 14049,
+      "inlier_ratio": 0.04712073493454615,
+      "spatial_extent_input_units": [
+        5.433096450977844,
+        3.4899750600262127
+      ],
+      "area_input_units_squared": 18.961371112629607,
+      "connected_support_fraction": 0.9947327211901202,
+      "normal_uncertainty_deg_approx": 0.00202180425264542,
+      "height_distribution": {
+        "p05": -0.6844482530155189,
+        "p50": 0.19532922151131332,
+        "p95": 1.769339269032921
+      },
+      "residual_distribution": {
+        "median": 0.012764855149054455,
+        "p95": 0.023780281266052937,
+        "rmse": 0.014596929253584138
+      },
+      "gravity_or_prior_alignment_deg": 88.30467534033208,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        0.1875358576191172,
+        -0.07417385791393587,
+        -0.9794531846439755,
+        2.754346183708869
+      ],
+      "normalized_normal": [
+        0.1875358576191172,
+        -0.07417385791393587,
+        -0.9794531846439755
+      ],
+      "centroid": [
+        -0.442850099614096,
+        -0.2345396659892026,
+        2.745095594659396
+      ],
+      "inlier_count": 15297,
+      "inlier_ratio": 0.05130656148435849,
+      "spatial_extent_input_units": [
+        5.171229067328795,
+        2.6306643993459766
+      ],
+      "area_input_units_squared": 13.60376820828496,
+      "connected_support_fraction": 0.9884291037458325,
+      "normal_uncertainty_deg_approx": 0.002399926072732827,
+      "height_distribution": {
+        "p05": -0.6046244239927082,
+        "p50": 0.14510242663914885,
+        "p95": 1.4267544421055787
+      },
+      "residual_distribution": {
+        "median": 0.01159391220292516,
+        "p95": 0.02293225113537778,
+        "rmse": 0.013628366762620478
+      },
+      "gravity_or_prior_alignment_deg": 85.74624436919741,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        -0.19302516332296393,
+        -0.1424509281719892,
+        0.9707981352408348,
+        -2.8084413939223896
+      ],
+      "normalized_normal": [
+        -0.19302516332296393,
+        -0.1424509281719892,
+        0.9707981352408348
+      ],
+      "centroid": [
+        -0.4690881140823582,
+        -0.46068195543213075,
+        2.73205202571533
+      ],
+      "inlier_count": 12374,
+      "inlier_ratio": 0.041502738563604105,
+      "spatial_extent_input_units": [
+        4.121708642903395,
+        3.118137914568816
+      ],
+      "area_input_units_squared": 12.85205599224306,
+      "connected_support_fraction": 0.997979634717957,
+      "normal_uncertainty_deg_approx": 0.002355375932122908,
+      "height_distribution": {
+        "p05": -0.5712249548402121,
+        "p50": 0.5099086810134699,
+        "p95": 1.86050595622657
+      },
+      "residual_distribution": {
+        "median": 0.012286229494147483,
+        "p95": 0.023629554424463062,
+        "rmse": 0.014258964136804051
+      },
+      "gravity_or_prior_alignment_deg": 81.81030418127128,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        -0.12465096144625082,
+        -0.24301104625213688,
+        0.9619811688437394,
+        -2.5400844883869795
+      ],
+      "normalized_normal": [
+        -0.12465096144625082,
+        -0.24301104625213688,
+        0.9619811688437394
+      ],
+      "centroid": [
+        -0.19164244615504616,
+        -0.44025045630849013,
+        2.5044256865392733
+      ],
+      "inlier_count": 10005,
+      "inlier_ratio": 0.03355704697986577,
+      "spatial_extent_input_units": [
+        4.008699705121152,
+        3.1501345433710872
+      ],
+      "area_input_units_squared": 12.627943415103632,
+      "connected_support_fraction": 0.9991004497751125,
+      "normal_uncertainty_deg_approx": 0.0025922997000235133,
+      "height_distribution": {
+        "p05": -0.6036089384911874,
+        "p50": 0.41896365294794075,
+        "p95": 1.735962948910021
+      },
+      "residual_distribution": {
+        "median": 0.012336663092860078,
+        "p95": 0.023571122209337235,
+        "rmse": 0.014256083388488262
+      },
+      "gravity_or_prior_alignment_deg": 75.93567684372346,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        -0.1444228553848226,
+        -0.021893443740917253,
+        0.9892738326488061,
+        -2.59135215666488
+      ],
+      "normalized_normal": [
+        -0.1444228553848226,
+        -0.021893443740917253,
+        0.9892738326488061
+      ],
+      "centroid": [
+        -0.2268797216596897,
+        -0.38634707968626697,
+        2.5777767360451294
+      ],
+      "inlier_count": 10874,
+      "inlier_ratio": 0.03647169703738735,
+      "spatial_extent_input_units": [
+        5.366298417611777,
+        3.2147395440556803
+      ],
+      "area_input_units_squared": 17.2512517283,
+      "connected_support_fraction": 0.9846422659554902,
+      "normal_uncertainty_deg_approx": 0.002444170203477309,
+      "height_distribution": {
+        "p05": -0.6831429679237624,
+        "p50": 0.36879505256476075,
+        "p95": 1.9898173761365268
+      },
+      "residual_distribution": {
+        "median": 0.012239822142573686,
+        "p95": 0.02369335220072839,
+        "rmse": 0.01430043571429817
+      },
+      "gravity_or_prior_alignment_deg": 88.74549784242687,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    },
+    {
+      "plane_equation": [
+        0.20503177270584613,
+        -0.978242510708683,
+        -0.03167905338659155,
+        -0.9134842920067733
+      ],
+      "normalized_normal": [
+        0.20503177270584613,
+        -0.978242510708683,
+        -0.03167905338659155
+      ],
+      "centroid": [
+        -0.09230863896592455,
+        -1.0017709115091502,
+        1.5014462445948054
+      ],
+      "inlier_count": 9889,
+      "inlier_ratio": 0.03316797976850501,
+      "spatial_extent_input_units": [
+        3.7496789946527134,
+        2.945693037273126
+      ],
+      "area_input_units_squared": 11.045403306557793,
+      "connected_support_fraction": 0.8028112043684903,
+      "normal_uncertainty_deg_approx": 0.0025675797217972226,
+      "height_distribution": {
+        "p05": 0.7640033033403838,
+        "p50": 0.9535131275229007,
+        "p95": 1.415429695821591
+      },
+      "residual_distribution": {
+        "median": 0.010094413321889761,
+        "p95": 0.023325865636699496,
+        "rmse": 0.01312698477671445
+      },
+      "gravity_or_prior_alignment_deg": 11.973816801423018,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "OTHER"
+    },
+    {
+      "plane_equation": [
+        0.012307558600484022,
+        -0.01922186016572231,
+        0.999739488113311,
+        -2.427876148855488
+      ],
+      "normalized_normal": [
+        0.012307558600484022,
+        -0.01922186016572231,
+        0.999739488113311
+      ],
+      "centroid": [
+        0.04416279829171636,
+        -0.3065034386606286,
+        2.4220720249422176
+      ],
+      "inlier_count": 7918,
+      "inlier_ratio": 0.02655719120305619,
+      "spatial_extent_input_units": [
+        5.468308094335051,
+        2.999231601055153
+      ],
+      "area_input_units_squared": 16.40072244083537,
+      "connected_support_fraction": 0.8091689820661784,
+      "normal_uncertainty_deg_approx": 0.00310494163946624,
+      "height_distribution": {
+        "p05": -0.6936509589979905,
+        "p50": 0.19834421427892768,
+        "p95": 2.3089610444232465
+      },
+      "residual_distribution": {
+        "median": 0.012789334427477872,
+        "p95": 0.02360257036502573,
+        "rmse": 0.014462672823220751
+      },
+      "gravity_or_prior_alignment_deg": 88.89860070686026,
+      "support_view_ids": [],
+      "multi_view_support_established": false,
+      "rejection_reasons": [],
+      "confidence": "GEOMETRIC_CANDIDATE",
+      "classification": "WALL",
+      "floor_rejection_reason": "NORMAL_NOT_PARALLEL_TO_GRAVITY_OR_PRIOR"
+    }
+  ],
+  "relations": [
+    {
+      "plane_i": 0,
+      "plane_j": 1,
+      "normal_angle_deg": 9.41652115147734,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 9.41652115147734,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9301358495588511,
+        0.33286715187186183,
+        0.15507017949995763
+      ],
+      "intersection_origin": [
+        -0.75370685418818,
+        0.811511965996744,
+        2.7788972044589424
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 2,
+      "normal_angle_deg": 10.85328220640042,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 10.85328220640042,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9368095269631073,
+        0.3140510171755861,
+        0.15414236537091
+      ],
+      "intersection_origin": [
+        -0.51092261282295,
+        0.174462406138937,
+        2.749711762283484
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 3,
+      "normal_angle_deg": 4.238654659735173,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 4.238654659735173,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.8716219925929509,
+        -0.46336921383122853,
+        -0.15988769090121627
+      ],
+      "intersection_origin": [
+        1.2753666729575566,
+        -3.3135524287942704,
+        2.650363769471514
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 4,
+      "normal_angle_deg": 10.248754976921601,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 10.248754976921601,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.934197182852044,
+        0.32155785285711613,
+        0.15451916003274818
+      ],
+      "intersection_origin": [
+        -0.42549030828648293,
+        -0.07889824253189433,
+        2.7366327690702943
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 5,
+      "normal_angle_deg": 4.591090223582751,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 4.591090223582751,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.6045557311951101,
+        -0.7965559218687484,
+        0.0033213272910463405
+      ],
+      "intersection_origin": [
+        -0.8863299746164017,
+        -0.6617681864566282,
+        2.6195846706974693
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 6,
+      "normal_angle_deg": 8.616343819932647,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 8.616343819932647,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9910028305030547,
+        0.017133568261042634,
+        0.13273971061283016
+      ],
+      "intersection_origin": [
+        -0.3987232683138715,
+        1.0164373233368962,
+        2.8455741501933036
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 7,
+      "normal_angle_deg": 4.264681789177677,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 4.264681789177677,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.97277870401154,
+        -0.17996203680995004,
+        -0.14599746000819042
+      ],
+      "intersection_origin": [
+        0.06344141347704246,
+        -2.4318577732526707,
+        2.5748915227888682
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 8,
+      "normal_angle_deg": 88.00176001982145,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 88.00176001982145,
+      "orthogonal_evidence": true,
+      "intersection_direction": [
+        0.9690092300888686,
+        0.19832753943395207,
+        0.14726608266893038
+      ],
+      "intersection_origin": [
+        -0.1893379059333946,
+        -1.0600614446871222,
+        2.6734571144521775
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 0,
+      "plane_j": 9,
+      "normal_angle_deg": 9.303694501815924,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 9.303694501815924,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.46991618149209985,
+        0.8824177962388072,
+        0.022751159375530176
+      ],
+      "intersection_origin": [
+        -1.9783385098772048,
+        -1.1162178545159174,
+        2.4314022916817146
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 2,
+      "normal_angle_deg": 20.268785750346822,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 20.268785750346822,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9339911090777397,
+        0.3229624775859384,
+        0.15282619616834675
+      ],
+      "intersection_origin": [
+        -0.6079826457608868,
+        0.47841647646983837,
+        2.704639815809323
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 3,
+      "normal_angle_deg": 13.625093472374225,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 13.625093472374225,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9130822129118416,
+        -0.3732864896843446,
+        -0.16412820928516295
+      ],
+      "intersection_origin": [
+        -0.23975731759979535,
+        -0.5043555480019002,
+        2.480909625199276
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 4,
+      "normal_angle_deg": 19.66491755006337,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 19.66491755006337,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9324063254139884,
+        0.32707298242711375,
+        0.15375860461846153
+      ],
+      "intersection_origin": [
+        -0.5665370943813253,
+        0.3567621317362646,
+        2.6766340456848834
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 5,
+      "normal_angle_deg": 9.156231434452158,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 9.156231434452158,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.643011718129776,
+        -0.7289697715144218,
+        -0.23481695544829184
+      ],
+      "intersection_origin": [
+        -1.629218426538689,
+        0.5820688671414719,
+        2.6543906481608843
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 6,
+      "normal_angle_deg": 3.0003584578392246,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 3.0003584578392246,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.056849583367080236,
+        -0.9662009709438655,
+        -0.251443450139631
+      ],
+      "intersection_origin": [
+        -0.26664485190884246,
+        -0.6216092674035354,
+        2.4488930855389324
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 7,
+      "normal_angle_deg": 13.643897675937993,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 13.643897675937993,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9469599447395785,
+        -0.2869820054548669,
+        -0.1445966514270543
+      ],
+      "intersection_origin": [
+        -0.34867219014571393,
+        -0.14206473967539526,
+        2.5654025743204514
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 8,
+      "normal_angle_deg": 78.67923577888556,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 78.67923577888556,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9719616866378307,
+        0.19969504485967773,
+        0.12414656163839045
+      ],
+      "intersection_origin": [
+        -0.08977027652321246,
+        -1.0289764846649712,
+        2.3579773034458924
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 1,
+      "plane_j": 9,
+      "normal_angle_deg": 14.105409787553992,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 14.105409787553992,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9377817472901055,
+        0.3467473565248539,
+        0.018211677367622685
+      ],
+      "intersection_origin": [
+        -0.23292319306124343,
+        -0.7568782589775953,
+        2.4168238679926035
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 3,
+      "normal_angle_deg": 6.7059914650773536,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 6.7059914650773536,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.962096967760396,
+        -0.21513393128274713,
+        -0.16759121766095617
+      ],
+      "intersection_origin": [
+        -1.004376193349879,
+        2.5865066037401636,
+        2.4456052165597812
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 4,
+      "normal_angle_deg": 0.6102598704848405,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 0.6102598704848405,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.967600788792515,
+        0.18556565003004755,
+        0.17121361819968858
+      ],
+      "intersection_origin": [
+        -1.2663686164905892,
+        4.550294802930567,
+        2.225061670269063
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 5,
+      "normal_angle_deg": 13.046303186263486,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 13.046303186263486,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9811773457412712,
+        0.022292066541595143,
+        -0.19181783017597448
+      ],
+      "intersection_origin": [
+        -0.5437485228314598,
+        -0.11301874124305437,
+        2.7682218623531245
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 6,
+      "normal_angle_deg": 19.2464070963496,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 19.2464070963496,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9681043949156224,
+        -0.1825871538269064,
+        -0.1715686795497543
+      ],
+      "intersection_origin": [
+        -0.5825435046571994,
+        0.5483665947883797,
+        2.7035134414350366
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 7,
+      "normal_angle_deg": 6.655872509415098,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 6.655872509415098,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9069062746807822,
+        -0.3969738468331213,
+        -0.14118347592809527
+      ],
+      "intersection_origin": [
+        -1.1512921270292114,
+        1.7446227244104273,
+        2.489983034492865
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 8,
+      "normal_angle_deg": 81.2239304695937,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 81.2239304695937,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.96560288748369,
+        -0.19688230522065475,
+        -0.16984823100097704
+      ],
+      "intersection_origin": [
+        -0.2885587339917337,
+        -1.0882568782134996,
+        2.901953506970161
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 2,
+      "plane_j": 9,
+      "normal_angle_deg": 13.080944517782067,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 13.080944517782067,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.45680570640942747,
+        -0.8894924339316985,
+        -0.01147852647542209
+      ],
+      "intersection_origin": [
+        -1.6858103651898668,
+        0.8339473096847059,
+        2.4652966163594816
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 4,
+      "normal_angle_deg": 6.0960395088461405,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 6.0960395088461405,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9614331630466533,
+        0.2180983765057787,
+        0.16756900417335782
+      ],
+      "intersection_origin": [
+        -0.9683886345956259,
+        2.38980452709607,
+        2.4457295220773703
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 5,
+      "normal_angle_deg": 6.720920292897794,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 6.720920292897794,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9545298013840937,
+        -0.2563508065941965,
+        0.15217464384103982
+      ],
+      "intersection_origin": [
+        -1.102871194127287,
+        -2.7598511656526314,
+        2.268665401630217
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 6,
+      "normal_angle_deg": 12.546057854711524,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 12.546057854711524,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9718431349941288,
+        0.16548817386966663,
+        0.16773367364386535
+      ],
+      "intersection_origin": [
+        -0.33580225578127143,
+        -0.525595879839212,
+        2.464186292265708
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 7,
+      "normal_angle_deg": 1.2798806625207244,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 1.2798806625207244,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.3440192068087945,
+        0.9385005580797531,
+        -0.029453146362310736
+      ],
+      "intersection_origin": [
+        3.3823728951607754,
+        1.3384843674286593,
+        3.1428589716477195
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 8,
+      "normal_angle_deg": 87.92876233716018,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 87.92876233716018,
+      "orthogonal_evidence": true,
+      "intersection_direction": [
+        0.9659504037352458,
+        0.19702493105745952,
+        0.1676931544980867
+      ],
+      "intersection_origin": [
+        -0.21272743336737632,
+        -1.0583365406888618,
+        2.4688117732099584
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 3,
+      "plane_j": 9,
+      "normal_angle_deg": 10.227319081915715,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 10.227319081915715,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.05985481309038334,
+        0.9980082056402597,
+        0.019925431604471792
+      ],
+      "intersection_origin": [
+        -0.5939223618078184,
+        -0.08421936851469819,
+        2.434201168541738
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 4,
+      "plane_j": 5,
+      "normal_angle_deg": 12.450049085980188,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 12.450049085980188,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.981183907802203,
+        0.03246765788909634,
+        -0.19032601046939043
+      ],
+      "intersection_origin": [
+        -0.5418556143303501,
+        -0.34524316642406877,
+        2.7345225743641297
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 4,
+      "plane_j": 6,
+      "normal_angle_deg": 18.636150137595727,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 18.636150137595727,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9681264226952332,
+        -0.18249057422301082,
+        -0.1715471363768176
+      ],
+      "intersection_origin": [
+        -0.5528235722978874,
+        0.4185797170400646,
+        2.6745783357279604
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 4,
+      "plane_j": 7,
+      "normal_angle_deg": 6.062137648095564,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 6.062137648095564,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.8978750408722594,
+        -0.41729151207198384,
+        -0.14031466399245593
+      ],
+      "intersection_origin": [
+        -1.0731986947377505,
+        1.4701231033714643,
+        2.4953088950325184
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 4,
+      "plane_j": 8,
+      "normal_angle_deg": 81.83414954183192,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 81.83414954183192,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.965582967740658,
+        -0.19687415856727497,
+        -0.16997087426253635
+      ],
+      "intersection_origin": [
+        -0.2789934742496163,
+        -1.0842723302530641,
+        2.8408193557724086
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 4,
+      "plane_j": 9,
+      "normal_angle_deg": 12.7183309668011,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 12.7183309668011,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.42233904551735874,
+        -0.9063554653758603,
+        -0.012227060758582453
+      ],
+      "intersection_origin": [
+        -1.559380048454294,
+        0.6934319239067366,
+        2.461038491438666
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 5,
+      "plane_j": 6,
+      "normal_angle_deg": 6.989981450228071,
+      "intersection_supported_by_observed_extents": false,
+      "dihedral_acute_deg": 6.989981450228071,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.8125142341107523,
+        0.5314534894637502,
+        0.2395366525277944
+      ],
+      "intersection_origin": [
+        -1.6607054126964433,
+        1.298056399946949,
+        2.7531911139634593
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 5,
+      "plane_j": 7,
+      "normal_angle_deg": 7.527902582224096,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 7.527902582224096,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9134399862241045,
+        0.38737265002133653,
+        -0.12477909112649874
+      ],
+      "intersection_origin": [
+        -1.069601856459478,
+        -1.7411061454831749,
+        2.424766847986119
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 5,
+      "plane_j": 8,
+      "normal_angle_deg": 86.04222434184904,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 86.04222434184904,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9564697175057073,
+        0.19339080913479664,
+        0.21855359625670978
+      ],
+      "intersection_origin": [
+        -0.3842105225105237,
+        -1.100309802778304,
+        2.6550719957269537
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 5,
+      "plane_j": 9,
+      "normal_angle_deg": 13.854311552369088,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 13.854311552369088,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.516814594531674,
+        0.855793244469298,
+        0.022816607981335682
+      ],
+      "intersection_origin": [
+        -1.5830772585241988,
+        -1.0207659842169137,
+        2.428371563630949
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 6,
+      "plane_j": 7,
+      "normal_angle_deg": 12.84228214274839,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 12.84228214274839,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.9868416880440631,
+        -0.07026710355167723,
+        -0.145622858428208
+      ],
+      "intersection_origin": [
+        -0.3698172787146121,
+        -0.11754626429461701,
+        2.562858243191843
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 6,
+      "plane_j": 8,
+      "normal_angle_deg": 79.53168934823103,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 79.53168934823103,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        0.9648079324903632,
+        0.19655950501888594,
+        0.17467116072895714
+      ],
+      "intersection_origin": [
+        -0.210205997147495,
+        -1.053863755561585,
+        2.3470122368489887
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 6,
+      "plane_j": 9,
+      "normal_angle_deg": 15.232517551950442,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 15.232517551950442,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.8543023062460433,
+        0.5193719246000865,
+        0.020503011483521138
+      ],
+      "intersection_origin": [
+        -0.36073773240316953,
+        -0.6888903502931573,
+        2.4197045574530875
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 7,
+      "plane_j": 8,
+      "normal_angle_deg": 87.73431057781053,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 87.73431057781053,
+      "orthogonal_evidence": true,
+      "intersection_direction": [
+        0.9692009560122431,
+        0.19841249758442062,
+        0.14588347290651604
+      ],
+      "intersection_origin": [
+        -0.17143618705181662,
+        -1.05299525559551,
+        2.571117396096836
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 7,
+      "plane_j": 9,
+      "normal_angle_deg": 9.010573490025367,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 9.010573490025367,
+      "orthogonal_evidence": false,
+      "intersection_direction": [
+        -0.01833812335814573,
+        0.9996427240788958,
+        0.019445756036372677
+      ],
+      "intersection_origin": [
+        -1.2049174934348925,
+        -0.06960740731922717,
+        2.4420039287154687
+      ],
+      "regularization_applied": false
+    },
+    {
+      "plane_i": 8,
+      "plane_j": 9,
+      "normal_angle_deg": 89.4073379703425,
+      "intersection_supported_by_observed_extents": true,
+      "dihedral_acute_deg": 89.4073379703425,
+      "orthogonal_evidence": true,
+      "intersection_direction": [
+        -0.9786489527047144,
+        -0.20537923861385743,
+        0.008099118245712213
+      ],
+      "intersection_origin": [
+        0.22246364376671712,
+        -0.9651292164627748,
+        2.4072136934636004
+      ],
+      "regularization_applied": false
+    }
+  ],
+  "aligned_planes": [
+    [
+      -0.13054611875600167,
+      -0.09496463267658652,
+      0.9868836959937808,
+      -2.7637769126537517
+    ],
+    [
+      -0.07263143852032868,
+      -0.24718097521335333,
+      0.9662433645987141,
+      -2.5392434786003064
+    ],
+    [
+      0.18932578025710822,
+      -0.08460564839498473,
+      -0.9782625584114427,
+      2.801431390781118
+    ],
+    [
+      -0.16511017792041663,
+      -0.029584679819438145,
+      0.9858313120747737,
+      -2.5002659617185543
+    ],
+    [
+      0.1875358576191172,
+      -0.07417385791393587,
+      -0.9794531846439755,
+      2.754346183708869
+    ],
+    [
+      -0.19302516332296393,
+      -0.1424509281719892,
+      0.9707981352408348,
+      -2.8084413939223896
+    ],
+    [
+      -0.12465096144625082,
+      -0.24301104625213688,
+      0.9619811688437394,
+      -2.5400844883869795
+    ],
+    [
+      -0.1444228553848226,
+      -0.021893443740917253,
+      0.9892738326488061,
+      -2.59135215666488
+    ],
+    [
+      0.20503177270584613,
+      -0.978242510708683,
+      -0.03167905338659155,
+      -0.9134842920067733
+    ],
+    [
+      0.012307558600484022,
+      -0.01922186016572231,
+      0.999739488113311,
+      -2.427876148855488
+    ]
+  ],
+  "status": "DEGRADED",
+  "rejection_reasons": [
+    "UPSTREAM_GEOMETRY_UNVERIFIED",
+    "GRAVITY_UNAVAILABLE_OR_UNTRUSTED",
+    "FLOOR_NOT_ESTABLISHED",
+    "STRUCTURAL_VIEW_COVERAGE_UNKNOWN",
+    "LARGE_OR_REPEATED_LEVELING_REQUIRES_REVIEW"
+  ]
+}

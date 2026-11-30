@@ -1,0 +1,14 @@
+{
+  "status": "METRIC_ESTABLISHED",
+  "source": "DEPTH_ANYTHING_V2_METRIC",
+  "evidence": {
+    "source": "DEPTH_ANYTHING_V2_METRIC",
+    "validated": true,
+    "reference": "Depth-Anything-V2-Metric-Indoor-Small-hf",
+    "tracking_valid": true,
+    "meters_per_unit": 1.0,
+    "relative_uncertainty": 0.05
+  },
+  "meters_per_unit": 1.0,
+  "reason": "Validated independent metric reference"
+}

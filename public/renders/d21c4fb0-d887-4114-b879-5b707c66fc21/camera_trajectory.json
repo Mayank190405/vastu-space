@@ -1,227 +1,546 @@
 [
   {
+    "frame_a": -1,
+    "frame_b": 0,
+    "pair": "00_00",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 1.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 1.0,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
     "frame_a": 0,
     "frame_b": 1,
     "pair": "00_01",
-    "good_matches": 470,
-    "inliers": 254,
-    "inlier_ratio": 0.54,
+    "good_matches": 1185,
+    "inliers": 657,
+    "inlier_ratio": 0.693,
     "camera_position": [
-      -0.0035,
-      -0.004,
-      0.0056
+      0.0053,
+      0.0221,
+      0.1322
     ],
-    "translation_mag_m": 0.0077,
-    "confidence": 0.54
+    "translation_mag_m": 0.1341,
+    "confidence": 0.693,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 1,
     "frame_b": 2,
     "pair": "01_02",
-    "good_matches": 398,
-    "inliers": 163,
-    "inlier_ratio": 0.41,
+    "good_matches": 835,
+    "inliers": 324,
+    "inlier_ratio": 0.485,
     "camera_position": [
-      -0.0133,
-      -0.0147,
-      0.0401
+      -0.0152,
+      0.0167,
+      0.3697
     ],
-    "translation_mag_m": 0.0374,
-    "confidence": 0.41
+    "translation_mag_m": 0.2385,
+    "confidence": 0.485,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
-    "frame_a": 2,
+    "frame_a": 1,
     "frame_b": 3,
-    "pair": "02_03",
-    "good_matches": 444,
-    "inliers": 171,
-    "inlier_ratio": 0.385,
+    "pair": "01_03",
+    "good_matches": 609,
+    "inliers": 227,
+    "inlier_ratio": 0.466,
     "camera_position": [
-      -0.0297,
-      -0.0016,
-      0.1015
+      -0.0551,
+      -0.1598,
+      0.6649
     ],
-    "translation_mag_m": 0.0648,
-    "confidence": 0.385
+    "translation_mag_m": 0.5661,
+    "confidence": 0.466,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
-    "frame_a": 3,
+    "frame_a": 1,
     "frame_b": 4,
-    "pair": "03_04",
-    "good_matches": 558,
-    "inliers": 298,
-    "inlier_ratio": 0.534,
+    "pair": "01_04",
+    "good_matches": 157,
+    "inliers": 53,
+    "inlier_ratio": 0.424,
     "camera_position": [
-      -0.0421,
-      0.0015,
-      0.1212
+      0.1653,
+      -0.2543,
+      1.3106
     ],
-    "translation_mag_m": 0.0235,
-    "confidence": 0.534
+    "translation_mag_m": 1.2209,
+    "confidence": 0.424,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
+    "frame_a": 1,
+    "frame_b": 5,
+    "pair": "01_05",
+    "good_matches": 59,
+    "inliers": 15,
+    "inlier_ratio": 0.319,
+    "camera_position": [
+      0.3457,
+      -0.2482,
+      1.3177
+    ],
+    "translation_mag_m": 1.2627,
+    "confidence": 0.319,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 4,
-    "frame_b": 5,
-    "pair": "04_05",
-    "good_matches": 366,
-    "inliers": 132,
-    "inlier_ratio": 0.361,
-    "camera_position": [
-      -0.0756,
-      0.0118,
-      0.1889
-    ],
-    "translation_mag_m": 0.0762,
-    "confidence": 0.361
-  },
-  {
-    "frame_a": 5,
     "frame_b": 6,
-    "pair": "05_06",
-    "good_matches": 246,
-    "inliers": 101,
-    "inlier_ratio": 0.411,
+    "pair": "04_06",
+    "good_matches": 72,
+    "inliers": 30,
+    "inlier_ratio": 0.526,
     "camera_position": [
-      -0.0873,
-      0.0062,
-      0.2342
+      0.0931,
+      0.1741,
+      1.8182
     ],
-    "translation_mag_m": 0.0471,
-    "confidence": 0.411
+    "translation_mag_m": 0.6681,
+    "confidence": 0.526,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 6,
     "frame_b": 7,
     "pair": "06_07",
-    "good_matches": 290,
-    "inliers": 127,
-    "inlier_ratio": 0.438,
+    "good_matches": 120,
+    "inliers": 100,
+    "inlier_ratio": 0.85,
     "camera_position": [
-      -0.1026,
-      0.0164,
-      0.3342
+      0.17,
+      0.0366,
+      2.0865
     ],
-    "translation_mag_m": 0.1017,
-    "confidence": 0.438
+    "translation_mag_m": 0.3112,
+    "confidence": 0.85,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 7,
     "frame_b": 8,
     "pair": "07_08",
-    "good_matches": 315,
-    "inliers": 128,
-    "inlier_ratio": 0.406,
+    "good_matches": 224,
+    "inliers": 109,
+    "inlier_ratio": 0.609,
     "camera_position": [
-      -0.0992,
-      0.0709,
-      0.469
+      0.138,
+      0.0075,
+      2.0668
     ],
-    "translation_mag_m": 0.1454,
-    "confidence": 0.406
+    "translation_mag_m": 0.0475,
+    "confidence": 0.609,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
-    "frame_a": 8,
+    "frame_a": 3,
     "frame_b": 9,
-    "pair": "08_09",
-    "good_matches": 233,
-    "inliers": 64,
-    "inlier_ratio": 0.275,
+    "pair": "03_09",
+    "good_matches": 24,
+    "inliers": 12,
+    "inlier_ratio": 0.632,
     "camera_position": [
-      -0.1463,
-      0.0771,
-      0.5483
+      -0.4074,
+      -0.1604,
+      1.7202
     ],
-    "translation_mag_m": 0.0925,
-    "confidence": 0.275
+    "translation_mag_m": 1.1125,
+    "confidence": 0.6,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 9,
     "frame_b": 10,
     "pair": "09_10",
-    "good_matches": 282,
-    "inliers": 106,
-    "inlier_ratio": 0.376,
+    "good_matches": 229,
+    "inliers": 131,
+    "inlier_ratio": 0.716,
     "camera_position": [
-      -0.1748,
-      0.0866,
-      0.5869
+      -0.3866,
+      -0.2852,
+      1.6238
     ],
-    "translation_mag_m": 0.0489,
-    "confidence": 0.376
+    "translation_mag_m": 0.1591,
+    "confidence": 0.716,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 10,
     "frame_b": 11,
     "pair": "10_11",
-    "good_matches": 326,
-    "inliers": 149,
-    "inlier_ratio": 0.457,
+    "good_matches": 29,
+    "inliers": 15,
+    "inlier_ratio": 0.652,
     "camera_position": [
-      -0.1426,
-      0.0682,
-      0.5278
+      -0.3548,
+      -0.2636,
+      1.772
     ],
-    "translation_mag_m": 0.0698,
-    "confidence": 0.457
+    "translation_mag_m": 0.1531,
+    "confidence": 0.652,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 11,
     "frame_b": 12,
     "pair": "11_12",
-    "good_matches": 443,
-    "inliers": 287,
-    "inlier_ratio": 0.648,
+    "good_matches": 210,
+    "inliers": 175,
+    "inlier_ratio": 0.85,
     "camera_position": [
-      -0.145,
-      0.0637,
-      0.521
+      -0.4284,
+      -0.2869,
+      1.744
     ],
-    "translation_mag_m": 0.0085,
-    "confidence": 0.648
+    "translation_mag_m": 0.0821,
+    "confidence": 0.85,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 12,
     "frame_b": 13,
     "pair": "12_13",
-    "good_matches": 422,
-    "inliers": 221,
-    "inlier_ratio": 0.524,
+    "good_matches": 120,
+    "inliers": 100,
+    "inlier_ratio": 0.85,
     "camera_position": [
-      -0.1512,
-      0.0557,
-      0.5064
+      -0.4048,
+      -0.2766,
+      1.7408
     ],
-    "translation_mag_m": 0.0177,
-    "confidence": 0.524
+    "translation_mag_m": 0.026,
+    "confidence": 0.85,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
     "frame_a": 13,
     "frame_b": 14,
     "pair": "13_14",
-    "good_matches": 408,
-    "inliers": 241,
-    "inlier_ratio": 0.591,
+    "good_matches": 413,
+    "inliers": 277,
+    "inlier_ratio": 0.839,
     "camera_position": [
-      -0.163,
-      0.0529,
-      0.4951
+      -0.4579,
+      -0.3261,
+      1.7756
     ],
-    "translation_mag_m": 0.0166,
-    "confidence": 0.591
+    "translation_mag_m": 0.0805,
+    "confidence": 0.839,
+    "is_tracked": true,
+    "rejection_reason": null
   },
   {
-    "frame_a": 14,
+    "frame_a": 13,
     "frame_b": 15,
-    "pair": "14_15",
-    "good_matches": 312,
-    "inliers": 139,
-    "inlier_ratio": 0.446,
+    "pair": "13_15",
+    "good_matches": 97,
+    "inliers": 36,
+    "inlier_ratio": 0.468,
     "camera_position": [
-      -0.2012,
-      0.0577,
-      0.5094
+      -1.0631,
+      -0.5386,
+      1.9806
     ],
-    "translation_mag_m": 0.0411,
-    "confidence": 0.446
+    "translation_mag_m": 0.7481,
+    "confidence": 0.468,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
+    "frame_a": 15,
+    "frame_b": 16,
+    "pair": "15_16",
+    "good_matches": 128,
+    "inliers": 51,
+    "inlier_ratio": 0.5,
+    "camera_position": [
+      -1.1619,
+      -0.717,
+      2.1057
+    ],
+    "translation_mag_m": 0.2392,
+    "confidence": 0.5,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
+    "frame_a": 16,
+    "frame_b": 17,
+    "pair": "16_17",
+    "good_matches": 66,
+    "inliers": 26,
+    "inlier_ratio": 0.5,
+    "camera_position": [
+      -1.3072,
+      -0.8385,
+      2.2331
+    ],
+    "translation_mag_m": 0.2284,
+    "confidence": 0.357,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
+    "frame_a": 17,
+    "frame_b": 18,
+    "pair": "17_18",
+    "good_matches": 26,
+    "inliers": 13,
+    "inlier_ratio": 0.65,
+    "camera_position": [
+      -1.3672,
+      -1.1051,
+      2.4072
+    ],
+    "translation_mag_m": 0.324,
+    "confidence": 0.5,
+    "is_tracked": true,
+    "rejection_reason": null
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 19,
+    "pair": "18_19",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:tracking_or_heldout_gate_failed; anchor_16:tracking_or_heldout_gate_failed; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 20,
+    "pair": "18_20",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:tracking_or_heldout_gate_failed; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 21,
+    "pair": "18_21",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_geometric_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 22,
+    "pair": "18_22",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_geometric_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 23,
+    "pair": "18_23",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:trajectory_discontinuity_detected (step=1.10m > 1.5m, rot=45.7deg > 45deg); anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 24,
+    "pair": "18_24",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 25,
+    "pair": "18_25",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 26,
+    "pair": "18_26",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 27,
+    "pair": "18_27",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 28,
+    "pair": "18_28",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 29,
+    "pair": "18_29",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 30,
+    "pair": "18_30",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
+  },
+  {
+    "frame_a": 18,
+    "frame_b": 31,
+    "pair": "18_31",
+    "good_matches": 0,
+    "inliers": 0,
+    "inlier_ratio": 0.0,
+    "camera_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "translation_mag_m": 0.0,
+    "confidence": 0.0,
+    "is_tracked": false,
+    "rejection_reason": "anchor_18:insufficient_mutual_matches; anchor_17:insufficient_mutual_matches; anchor_16:insufficient_mutual_matches; anchor_15:insufficient_mutual_matches; anchor_14:insufficient_mutual_matches; anchor_13:insufficient_mutual_matches"
   }
 ]

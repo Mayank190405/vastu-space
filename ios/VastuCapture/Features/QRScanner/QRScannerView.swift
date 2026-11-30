@@ -10,6 +10,7 @@ public struct QRScannerView: View {
     @State private var isProcessing: Bool = false
     @State private var manualInputText: String = ""
     @State private var showManualInputSheet: Bool = false
+    @State private var showRecordingsDashboard: Bool = false
     @State private var scanLineOffset: CGFloat = -110
 
     public init(onAuthorized: @escaping (CaptureSession) -> Void) {
@@ -50,6 +51,9 @@ public struct QRScannerView: View {
         .sheet(isPresented: $showManualInputSheet) {
             manualInputSheet
         }
+        .sheet(isPresented: $showRecordingsDashboard) {
+            RecordingsDashboardView()
+        }
     }
     
     // MARK: - Top Navigation Bar
@@ -69,6 +73,16 @@ public struct QRScannerView: View {
                 Image(systemName: isTorchOn ? "bolt.fill" : "bolt.slash.fill")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundColor(isTorchOn ? VastuColors.brandGold : .white)
+                    .padding(8)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Circle())
+            }
+            
+            // Recordings dashboard button
+            Button(action: { showRecordingsDashboard = true }) {
+                Image(systemName: "folder.badge.gearshape")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.white)
                     .padding(8)
                     .background(.ultraThinMaterial)
                     .clipShape(Circle())
@@ -138,7 +152,7 @@ public struct QRScannerView: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(.white)
             } else if let err = authManager.errorMessage {
-                VStack(spacing: 8) {
+                VStack(spacing: 10) {
                     HStack(spacing: 8) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundColor(VastuColors.brandError)
@@ -148,13 +162,26 @@ public struct QRScannerView: View {
                             .multilineTextAlignment(.leading)
                     }
                     
-                    Button("Scan Again") {
-                        authManager.resetToScanner()
-                        isProcessing = false
+                    HStack(spacing: 14) {
+                        Button("Scan Again") {
+                            authManager.resetToScanner()
+                            isProcessing = false
+                        }
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(VastuColors.brandGold)
+
+                        Button("Start Offline Scan") {
+                            let session = authManager.startDirectCaptureSession()
+                            onAuthorized(session)
+                        }
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(VastuColors.brandIvory)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(VastuColors.brandBronze)
+                        .cornerRadius(6)
                     }
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(VastuColors.brandGold)
-                    .padding(.top, 4)
+                    .padding(.top, 2)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -164,10 +191,27 @@ public struct QRScannerView: View {
                 Text("Scan Session Authorization QR")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(.white)
-                Text("Each room capture requires a valid single-use QR challenge. Unrestricted recording is disabled.")
+                Text("Scan the QR code from the VĀSTU Web Dashboard or start a direct local room scan below.")
                     .font(.system(size: 12))
                     .foregroundColor(.white.opacity(0.65))
                     .multilineTextAlignment(.center)
+
+                Button(action: {
+                    let session = authManager.startDirectCaptureSession()
+                    onAuthorized(session)
+                }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "camera.viewfinder")
+                        Text("Start Direct Room Scan (Offline)")
+                            .font(.system(size: 13, weight: .bold))
+                    }
+                    .foregroundColor(VastuColors.brandIvory)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(VastuColors.brandBronze)
+                    .cornerRadius(20)
+                }
+                .padding(.top, 4)
             }
         }
         .padding(20)
@@ -281,14 +325,13 @@ public struct QRScannerView: View {
                 .disabled(manualInputText.trimmingCharacters(in: .whitespaces).isEmpty)
                 .padding(.horizontal, 24)
                 
-                // Sample QR challenge generator for testing
-                Button("Generate Test Session QR") {
+                // Sample direct session for offline testing
+                Button("Start Direct Session (Offline)") {
                     showManualInputSheet = false
-                    let nonce = UUID().uuidString.prefix(8)
-                    let testURI = "vastu://capture-session?endpoint=https%3A%2F%2Fvastu.krads.co.in&challenge=chal_\(nonce)&session_id=sess_\(nonce)&project_name=Grand%20Terrace&room_name=Master%20Suite&nonce=\(nonce)"
-                    handleScannedCode(testURI)
+                    let session = authManager.startDirectCaptureSession()
+                    onAuthorized(session)
                 }
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 13, weight: .bold))
                 .foregroundColor(VastuColors.brandBronze)
                 
                 Spacer()

@@ -1,12 +1,22 @@
 [
   {
-    "stage": "STAGE_01b",
-    "failure_reason": "insufficient_translation_baseline",
-    "detected_metric": 0.0303,
-    "threshold": 0.1,
-    "recovery_action": "flag_metric_uncertainty_and_apply_planar_prior",
+    "stage": "STAGE_05b",
+    "failure_reason": "insufficient_multiview_depth_evidence",
+    "detected_metric": 0.0,
+    "threshold": 0.15,
+    "recovery_action": "MONOCULAR_PRIOR",
     "retry_count": 1,
-    "result": "ADAPTED",
-    "timestamp": "2026-09-22 00:26:48"
+    "result": "DEGRADED",
+    "timestamp": "2026-11-25 18:30:52"
+  },
+  {
+    "stage": "STAGE_07",
+    "failure_reason": "two_view_overlap_low",
+    "detected_metric": 0.298,
+    "threshold": 0.4,
+    "recovery_action": "provisional_continuation",
+    "retry_count": 1,
+    "result": "PROVISIONAL",
+    "timestamp": "2026-11-25 18:30:52"
   }
 ]

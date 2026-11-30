@@ -23,25 +23,7 @@ public struct LiveFloorplanView: View {
                 let center = CGPoint(x: geo.size.width / 2.0, y: geo.size.height / 2.0)
                 let scale: CGFloat = isExpanded ? 36.0 : 20.0 // pixels per meter
                 
-                // 1. Grid Lines (0.5 meter minor grid, 1 meter major grid)
-                Path { path in
-                    let step = scale
-                    let w = geo.size.width
-                    let h = geo.size.height
-                    
-                    var x = center.x
-                    while x < w { path.move(to: CGPoint(x: x, y: 0)); path.addLine(to: CGPoint(x: x, y: h)); x += step }
-                    x = center.x - step
-                    while x > 0 { path.move(to: CGPoint(x: x, y: 0)); path.addLine(to: CGPoint(x: x, y: h)); x -= step }
-                    
-                    var y = center.y
-                    while y < h { path.move(to: CGPoint(x: 0, y: y)); path.addLine(to: CGPoint(x: w, y: y)); y += step }
-                    y = center.y - step
-                    while y > 0 { path.move(to: CGPoint(x: 0, y: y)); path.addLine(to: CGPoint(x: w, y: y)); y -= step }
-                }
-                .stroke(Color.white.opacity(0.07), lineWidth: 0.5)
-                
-                // 2. Estimated / Provisional Walls (dashed cyan)
+                // 1. Estimated / Provisional Walls (dashed cyan)
                 ForEach(floorplanMap.estimatedWalls) { wall in
                     Path { path in
                         path.move(to: CGPoint(x: center.x + CGFloat(wall.start.x) * scale, y: center.y - CGFloat(wall.start.z) * scale))

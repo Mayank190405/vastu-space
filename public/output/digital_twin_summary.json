@@ -1,0 +1,40 @@
+{
+  "version": "v3.1.0-tsdf-architectural-remediation",
+  "timestamp": "2026-11-25 18:31:41",
+  "quality_status": "NEEDS_RESCAN",
+  "quality_score": 0.849,
+  "elapsed_seconds": 302.43,
+  "stages_executed": 25,
+  "reconstruction_backend": {
+    "depth_model": "DEPTH_ANYTHING_V2_METRIC",
+    "pose_estimator": "DIRECT_3D_2D_PNP_RANSAC",
+    "fusion_engine": "TSDF_SCALABLE_VOLUME",
+    "meshing_method": "TSDF_MARCHING_CUBES_TOPOLOGY_PRESERVING",
+    "voxel_length_m": 0.03,
+    "sdf_trunc_m": 0.09,
+    "depth_range_m": [
+      0.4,
+      5.0
+    ],
+    "integrated_frames": 19
+  },
+  "statistics": {
+    "mesh_vertices": 64270,
+    "mesh_triangles": 116371,
+    "point_cloud_density": 298149,
+    "room_dimensions": "4.832681227133745m x 3.946183035267722m x 4.470681738093383m",
+    "texture_resolution": "2048x2048"
+  },
+  "assets": {
+    "model_glb": "/app/public/output/model.glb",
+    "matched_views_report": "/app/public/output/21_reprojection/matched_views/report.json",
+    "obj_mesh": "/app/public/output/textured_mesh.obj",
+    "texture_atlas": "/app/public/output/texture_atlas.png",
+    "ply_mesh": "/app/public/output/mesh.ply",
+    "tsdf_untextured_mesh": "/app/public/output/tsdf_mesh.ply",
+    "point_cloud": "/app/public/output/dense_pointcloud.ply",
+    "raw_point_cloud": "/app/public/output/dense_pointcloud_raw.ply",
+    "webgl_viewer": "/app/public/output/index.html",
+    "reconstruction_manifest": "/app/public/output/14_mesh/reconstruction_manifest.json"
+  }
+}

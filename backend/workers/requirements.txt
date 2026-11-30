@@ -10,3 +10,6 @@ Pillow>=10.0.0
 pydantic==2.13.5
 networkx==3.2.1
 PyYAML==6.0.3
+timm
+transformers==4.46.3
+accelerate

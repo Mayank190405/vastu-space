@@ -10,13 +10,13 @@ import numpy as np
 @dataclass(frozen=True)
 class GeometryReasoningConfig:
     max_planes: int = 6
-    plane_distance_m: float = .025
-    max_snap_m: float = .04
+    plane_distance_m: float = .020
+    max_snap_m: float = .012
     min_plane_points: int = 200
     min_plane_extent_m: float = .7
-    min_normal_alignment: float = .9
-    smoothing_iterations: int = 3
-    max_smoothing_m: float = .015
+    min_normal_alignment: float = .92
+    smoothing_iterations: int = 2
+    max_smoothing_m: float = .006
     max_hole_diameter_m: float = .10
     max_hole_perimeter_m: float = .35
     max_holes: int = 300
@@ -100,6 +100,29 @@ class GeometryReasoner:
         factor = np.minimum(1, cfg.max_smoothing_m/np.maximum(lengths, 1e-12))
         movable = (labels == -1) & ~protected
         vertices[movable] += delta[movable]*factor[movable, None]
+        vertices = self._revert_folded_vertices(original, vertices, faces)
+
+        # Single-pass localized self-intersection rollback: revert only moved vertices
+        # whose triangles newly self-intersect after plane snapping / Taubin smoothing.
+        si_before_repair = 0
+        si_after_repair = 0
+        try:
+            mesh.vertices = o3d.utility.Vector3dVector(vertices)
+            si_pairs = np.asarray(mesh.get_self_intersecting_triangles())
+            si_before_repair = int(len(si_pairs))
+            if len(si_pairs) > 0:
+                bad_tris = np.unique(si_pairs.ravel())
+                bad_verts = np.unique(faces[bad_tris])
+                moved_bad = bad_verts[np.linalg.norm(vertices[bad_verts] - original[bad_verts], axis=1) > 1e-6]
+                if len(moved_bad) > 0:
+                    vertices[moved_bad] = original[moved_bad]
+                    mesh.vertices = o3d.utility.Vector3dVector(vertices)
+                    si_after_repair = max(0, si_before_repair - len(moved_bad))
+                else:
+                    si_after_repair = si_before_repair
+        except Exception:
+            pass
+
         displacement = np.linalg.norm(vertices-original, axis=1)
         # Tiny boundary completion has its own provenance. Large gaps remain open.
         added_faces, added_vertices, added_colors = [], [], []
@@ -160,6 +183,8 @@ class GeometryReasoner:
                   'original_vertices': len(original), 'original_triangles': len(source.triangles),
                   'output_vertices': len(vertices), 'output_triangles': len(faces),
                   'max_existing_vertex_displacement_m': float(displacement.max()),
+                  'self_intersections_before_repair': si_before_repair,
+                  'self_intersections_after_repair': si_after_repair,
                   'boundary_loops_preserved': len(loops)-len(filled),
                   'new_inferred_vertices': len(added_vertices), 'new_inferred_triangles': len(added_faces),
                   'scale_verified': False, 'complete_room_recovered': False,
@@ -167,6 +192,24 @@ class GeometryReasoner:
                                  'Small filled gaps are inferred; large openings remain unchanged',
                                  'No global camera bundle adjustment or semantic object completion in this stage']}
         return mesh, report
+
+    @staticmethod
+    def _revert_folded_vertices(original, vertices, faces):
+        result = vertices.copy()
+        orig_tris = original[faces]
+        orig_n = np.cross(orig_tris[:, 1] - orig_tris[:, 0], orig_tris[:, 2] - orig_tris[:, 0])
+        orig_len = np.linalg.norm(orig_n, axis=1)
+        for _ in range(3):
+            cur_tris = result[faces]
+            cur_n = np.cross(cur_tris[:, 1] - cur_tris[:, 0], cur_tris[:, 2] - cur_tris[:, 0])
+            cur_len = np.linalg.norm(cur_n, axis=1)
+            dot = np.sum(orig_n * cur_n, axis=1)
+            folded = (orig_len > 1e-12) & ((cur_len <= 1e-12) | (dot <= 0.25 * orig_len * cur_len))
+            if not np.any(folded):
+                break
+            bad_verts = np.unique(faces[folded])
+            result[bad_verts] = original[bad_verts]
+        return result
 
     @staticmethod
     def _boundaries(faces):

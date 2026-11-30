@@ -126,14 +126,14 @@ public final class ScanGuidanceEngine {
         }
         
         // -------------------------------------------------------------
-        // PRIORITY 4: Insufficient Viewpoint Diversity (Parallax / Baseline)
+        // PRIORITY 4: Room Mapping Progress
         // -------------------------------------------------------------
-        if parallax.isRotationOnly || parallax.translationBaselineM < 0.80 {
+        if coverage.perimeterCoveragePct < 40.0 {
             return GuidanceInstruction(
-                text: "Move sideways to capture this wall from another angle.",
-                severity: .warning,
-                directionalCue: .stepSideways,
-                missingAreaSummary: "Pure rotation detected • multi-view baseline required"
+                text: "Walk around the room to map all walls and furniture.",
+                severity: .info,
+                directionalCue: .forward,
+                missingAreaSummary: "Mapping room boundaries"
             )
         }
         

@@ -1,0 +1,206 @@
+{
+  "stages": [
+    {
+      "stage": "before_leveling",
+      "point_subset": "same_observed_points",
+      "coordinate_frame": "input_world",
+      "point_count": 298149,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.182589489867505,
+        -3.1305999099936974,
+        -0.7780715748804278
+      ],
+      "bounds_max": [
+        1.6500917372662396,
+        0.8155831252740247,
+        3.692610163212955
+      ],
+      "extent_input_units": [
+        4.832681227133745,
+        3.946183035267722,
+        4.470681738093383
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "after_leveling",
+      "point_subset": "same_observed_points",
+      "coordinate_frame": "aligned_world",
+      "point_count": 298149,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.182589489867505,
+        -3.1305999099936974,
+        -0.7780715748804278
+      ],
+      "bounds_max": [
+        1.6500917372662396,
+        0.8155831252740247,
+        3.692610163212955
+      ],
+      "extent_input_units": [
+        4.832681227133745,
+        3.946183035267722,
+        4.470681738093383
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "after_floor_grounding",
+      "point_subset": "same_observed_points",
+      "coordinate_frame": "aligned_world",
+      "point_count": 298149,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.182589489867505,
+        -3.1305999099936974,
+        -0.7780715748804278
+      ],
+      "bounds_max": [
+        1.6500917372662396,
+        0.8155831252740247,
+        3.692610163212955
+      ],
+      "extent_input_units": [
+        4.832681227133745,
+        3.946183035267722,
+        4.470681738093383
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "after_structural_regularization",
+      "point_subset": "same_observed_points",
+      "coordinate_frame": "aligned_world",
+      "point_count": 298149,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.182589489867505,
+        -3.1305999099936974,
+        -0.7780715748804278
+      ],
+      "bounds_max": [
+        1.6500917372662396,
+        0.8155831252740247,
+        3.692610163212955
+      ],
+      "extent_input_units": [
+        4.832681227133745,
+        3.946183035267722,
+        4.470681738093383
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "after_mesh_generation",
+      "point_subset": "TSDF_vertices",
+      "coordinate_frame": "aligned_world",
+      "point_count": 63970,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.1913312876362316,
+        -3.105,
+        -0.6749999999999999
+      ],
+      "bounds_max": [
+        1.635,
+        0.8043057023070249,
+        4.060719163225251
+      ],
+      "extent_input_units": [
+        4.826331287636232,
+        3.909305702307025,
+        4.735719163225251
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "after_mesh_regularization",
+      "point_subset": "TSDF_vertices",
+      "coordinate_frame": "aligned_world",
+      "point_count": 64270,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.1913312876362316,
+        -3.105,
+        -0.6749999999999999
+      ],
+      "bounds_max": [
+        1.635,
+        0.8043057023070249,
+        4.060719163225251
+      ],
+      "extent_input_units": [
+        4.826331287636232,
+        3.909305702307025,
+        4.735719163225251
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    },
+    {
+      "stage": "final_export_bounding_box",
+      "point_subset": "decimated_mesh_vertices",
+      "coordinate_frame": "aligned_world",
+      "point_count": 19611,
+      "bounding_box_definition": "axis_aligned_min_max",
+      "bounds_min": [
+        -3.1913312876362316,
+        -3.105,
+        -0.6374329173713422
+      ],
+      "bounds_max": [
+        1.635,
+        0.802806852522495,
+        4.060719163225251
+      ],
+      "extent_input_units": [
+        4.826331287636232,
+        3.907806852522495,
+        4.698152080596593
+      ],
+      "height_axis": "+Y",
+      "ceiling_height_m": null
+    }
+  ],
+  "changes": [
+    {
+      "before": "before_leveling",
+      "after": "after_leveling",
+      "height_change_input_units": 0.0,
+      "explanation": "AABB orientation changed",
+      "unexplained_change": false
+    },
+    {
+      "before": "after_leveling",
+      "after": "after_floor_grounding",
+      "height_change_input_units": 0.0,
+      "explanation": "Translation must preserve extent",
+      "unexplained_change": false
+    },
+    {
+      "before": "after_floor_grounding",
+      "after": "after_structural_regularization",
+      "height_change_input_units": 0.0,
+      "explanation": "Translation must preserve extent",
+      "unexplained_change": false
+    },
+    {
+      "before": "after_mesh_generation",
+      "after": "after_mesh_regularization",
+      "height_change_input_units": 0.0,
+      "explanation": "Different point subset; not directly comparable",
+      "unexplained_change": false
+    }
+  ],
+  "structural_regularization": "NONE; nonorthogonal geometry preserved",
+  "room_ceiling_height_m": null,
+  "ceiling_status": "UNKNOWN",
+  "units": "meters"
+}

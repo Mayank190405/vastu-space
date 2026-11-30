@@ -73,9 +73,15 @@ class KeyframeDepthReasoner:
         for frame, depth, confidence, pose in zip(frames, depths, confidences, poses):
             if frame.shape != (*shape, 3) or frame.dtype != np.uint8 or depth.shape != shape or confidence.shape != shape:
                 raise ValueError('Expected equal-sized uint8 BGR images, depths and confidence maps')
-            R = np.asarray(pose['R'], dtype=np.float64)
-            t = np.asarray(pose['t'], dtype=np.float64).reshape(3)
-            if (R.shape != (3, 3) or not np.isfinite(R).all() or not np.isfinite(t).all()
+            if pose is None or not isinstance(pose, dict) or 'R' not in pose or not pose.get('is_tracked', True):
+                R = np.eye(3, dtype=np.float64)
+                t = np.zeros(3, dtype=np.float64)
+                is_valid_pose = False
+            else:
+                R = np.asarray(pose['R'], dtype=np.float64)
+                t = np.asarray(pose['t'], dtype=np.float64).reshape(3)
+                is_valid_pose = True
+            if is_valid_pose and (R.shape != (3, 3) or not np.isfinite(R).all() or not np.isfinite(t).all()
                     or not np.allclose(R.T @ R, np.eye(3), atol=1e-5) or not np.isclose(np.linalg.det(R), 1, atol=1e-5)):
                 raise ValueError('Camera poses must be finite rigid world-to-camera transforms')
             rotations.append(R)
@@ -85,7 +91,10 @@ class KeyframeDepthReasoner:
             mean = self._box(gray)
             textures.append(np.sqrt(np.maximum(self._box(gray * gray) - mean * mean, 0)))
             grays.append(gray - mean)  # Local mean removal tolerates moderate exposure changes.
-            valid_masks.append(np.isfinite(depth) & (depth > 0) & np.isfinite(confidence) & (confidence > 0.25))
+            if is_valid_pose:
+                valid_masks.append(np.isfinite(depth) & (depth > 0) & np.isfinite(confidence) & (confidence > 0.25))
+            else:
+                valid_masks.append(np.zeros(shape, dtype=bool))
         h, w = shape
         v, u = np.indices(shape, dtype=np.float32)
         rays = (np.linalg.inv(K) @ np.stack([u.ravel(), v.ravel(), np.ones(h*w)])).reshape(3, h, w)

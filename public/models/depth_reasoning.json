@@ -1,7 +1,7 @@
 {
   "algorithm": "BOUNDED_MULTIVIEW_PLANE_SWEEP",
   "status": "REJECTED",
-  "accepted_fraction": 0.03212323977623457,
+  "accepted_fraction": 0.020837266710069444,
   "config": {
     "hypothesis_count": 13,
     "relative_search_radius": 0.15,
@@ -15,7 +15,7 @@
     "min_texture_std": 0.015,
     "max_photometric_error": 0.06,
     "min_uniqueness_margin": 0.002,
-    "min_accepted_fraction": 0.05
+    "min_accepted_fraction": 0.01
   },
   "frames": [
     {
@@ -26,18 +26,18 @@
         3,
         4
       ],
-      "accepted_fraction": 0.008915895061728395,
+      "accepted_fraction": 0.049991319444444446,
       "reason_counts": {
-        "accepted": 4622,
-        "invalid_or_low_confidence_prior": 79987,
-        "insufficient_texture": 326134,
+        "accepted": 34554,
+        "invalid_or_low_confidence_prior": 2134,
+        "insufficient_texture": 453560,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 80105,
-        "photometric_mismatch": 13899,
-        "ambiguous_depth_hypotheses": 13653,
-        "search_boundary_reached": 0
+        "insufficient_depth_consensus": 90419,
+        "photometric_mismatch": 59481,
+        "ambiguous_depth_hypotheses": 46363,
+        "search_boundary_reached": 4689
       },
-      "median_depth_change_m": 0.2374119758605957
+      "median_depth_change_m": 0.1855766773223877
     },
     {
       "frame_id": 1,
@@ -47,18 +47,18 @@
         3,
         4
       ],
-      "accepted_fraction": 0.009677854938271604,
+      "accepted_fraction": 0.040943287037037035,
       "reason_counts": {
-        "accepted": 5017,
-        "invalid_or_low_confidence_prior": 11375,
-        "insufficient_texture": 378891,
+        "accepted": 28300,
+        "invalid_or_low_confidence_prior": 2478,
+        "insufficient_texture": 421300,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 77168,
-        "photometric_mismatch": 15318,
-        "ambiguous_depth_hypotheses": 30631,
+        "insufficient_depth_consensus": 150570,
+        "photometric_mismatch": 46391,
+        "ambiguous_depth_hypotheses": 42161,
         "search_boundary_reached": 0
       },
-      "median_depth_change_m": 0.1135873794555664
+      "median_depth_change_m": 0.12084817886352539
     },
     {
       "frame_id": 2,
@@ -68,18 +68,18 @@
         0,
         4
       ],
-      "accepted_fraction": 0.03229938271604938,
+      "accepted_fraction": 0.05853298611111111,
       "reason_counts": {
-        "accepted": 16744,
-        "invalid_or_low_confidence_prior": 7043,
-        "insufficient_texture": 378906,
+        "accepted": 40458,
+        "invalid_or_low_confidence_prior": 2566,
+        "insufficient_texture": 415840,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 18348,
-        "photometric_mismatch": 23385,
-        "ambiguous_depth_hypotheses": 73974,
-        "search_boundary_reached": 0
+        "insufficient_depth_consensus": 109700,
+        "photometric_mismatch": 61567,
+        "ambiguous_depth_hypotheses": 60960,
+        "search_boundary_reached": 109
       },
-      "median_depth_change_m": 0.09749984741210938
+      "median_depth_change_m": 0.12396633625030518
     },
     {
       "frame_id": 3,
@@ -89,18 +89,18 @@
         1,
         5
       ],
-      "accepted_fraction": 0.05856481481481481,
+      "accepted_fraction": 0.11850549768518519,
       "reason_counts": {
-        "accepted": 30360,
-        "invalid_or_low_confidence_prior": 10742,
-        "insufficient_texture": 377081,
+        "accepted": 81911,
+        "invalid_or_low_confidence_prior": 2958,
+        "insufficient_texture": 408929,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 18471,
-        "photometric_mismatch": 17848,
-        "ambiguous_depth_hypotheses": 63898,
-        "search_boundary_reached": 0
+        "insufficient_depth_consensus": 9358,
+        "photometric_mismatch": 86513,
+        "ambiguous_depth_hypotheses": 101414,
+        "search_boundary_reached": 117
       },
-      "median_depth_change_m": 0.0
+      "median_depth_change_m": 0.11153888702392578
     },
     {
       "frame_id": 4,
@@ -110,18 +110,18 @@
         2,
         6
       ],
-      "accepted_fraction": 0.08093557098765432,
+      "accepted_fraction": 0.07698784722222222,
       "reason_counts": {
-        "accepted": 41957,
-        "invalid_or_low_confidence_prior": 6248,
-        "insufficient_texture": 382362,
+        "accepted": 53214,
+        "invalid_or_low_confidence_prior": 10405,
+        "insufficient_texture": 419477,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 20506,
-        "photometric_mismatch": 20475,
-        "ambiguous_depth_hypotheses": 46852,
-        "search_boundary_reached": 0
+        "insufficient_depth_consensus": 102993,
+        "photometric_mismatch": 46918,
+        "ambiguous_depth_hypotheses": 55952,
+        "search_boundary_reached": 2241
       },
-      "median_depth_change_m": 0.09370207786560059
+      "median_depth_change_m": 0.07160919904708862
     },
     {
       "frame_id": 5,
@@ -131,18 +131,18 @@
         3,
         7
       ],
-      "accepted_fraction": 0.05892554012345679,
+      "accepted_fraction": 0.08228732638888889,
       "reason_counts": {
-        "accepted": 30547,
-        "invalid_or_low_confidence_prior": 4450,
-        "insufficient_texture": 400334,
+        "accepted": 56877,
+        "invalid_or_low_confidence_prior": 7892,
+        "insufficient_texture": 450381,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 6925,
-        "photometric_mismatch": 23092,
-        "ambiguous_depth_hypotheses": 53052,
-        "search_boundary_reached": 0
+        "insufficient_depth_consensus": 80752,
+        "photometric_mismatch": 33058,
+        "ambiguous_depth_hypotheses": 57708,
+        "search_boundary_reached": 4532
       },
-      "median_depth_change_m": 0.1623392105102539
+      "median_depth_change_m": 0.07808411121368408
     },
     {
       "frame_id": 6,
@@ -150,143 +150,143 @@
         5,
         7,
         4,
-        3
+        8
       ],
-      "accepted_fraction": 0.10494212962962964,
+      "accepted_fraction": 0.09487702546296296,
       "reason_counts": {
-        "accepted": 54402,
-        "invalid_or_low_confidence_prior": 2829,
-        "insufficient_texture": 403555,
+        "accepted": 65579,
+        "invalid_or_low_confidence_prior": 6173,
+        "insufficient_texture": 449995,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 4179,
-        "photometric_mismatch": 22332,
-        "ambiguous_depth_hypotheses": 29577,
-        "search_boundary_reached": 1526
+        "insufficient_depth_consensus": 56477,
+        "photometric_mismatch": 31198,
+        "ambiguous_depth_hypotheses": 76554,
+        "search_boundary_reached": 5224
       },
-      "median_depth_change_m": 0.13783621788024902
+      "median_depth_change_m": 0.07462805509567261
     },
     {
       "frame_id": 7,
       "neighbor_frame_ids": [
         6,
+        8,
         5,
-        9,
-        4
+        9
       ],
-      "accepted_fraction": 0.09334297839506173,
+      "accepted_fraction": 0.05662471064814815,
       "reason_counts": {
-        "accepted": 48389,
-        "invalid_or_low_confidence_prior": 1142,
-        "insufficient_texture": 409261,
+        "accepted": 39139,
+        "invalid_or_low_confidence_prior": 15073,
+        "insufficient_texture": 300558,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 14028,
-        "photometric_mismatch": 19673,
-        "ambiguous_depth_hypotheses": 25872,
-        "search_boundary_reached": 35
+        "insufficient_depth_consensus": 256655,
+        "photometric_mismatch": 32594,
+        "ambiguous_depth_hypotheses": 44032,
+        "search_boundary_reached": 3149
       },
-      "median_depth_change_m": 0.0
+      "median_depth_change_m": 0.018047988414764404
     },
     {
       "frame_id": 8,
       "neighbor_frame_ids": [
+        7,
         9,
         6,
-        10,
-        5
+        10
       ],
-      "accepted_fraction": 0.00812692901234568,
+      "accepted_fraction": 0.04936776620370371,
       "reason_counts": {
-        "accepted": 4213,
-        "invalid_or_low_confidence_prior": 2324,
-        "insufficient_texture": 444324,
+        "accepted": 34123,
+        "invalid_or_low_confidence_prior": 9549,
+        "insufficient_texture": 287814,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 26262,
-        "photometric_mismatch": 2730,
-        "ambiguous_depth_hypotheses": 38418,
-        "search_boundary_reached": 129
+        "insufficient_depth_consensus": 303554,
+        "photometric_mismatch": 28904,
+        "ambiguous_depth_hypotheses": 26179,
+        "search_boundary_reached": 1077
       },
-      "median_depth_change_m": 0.046657443046569824
+      "median_depth_change_m": 0.032501816749572754
     },
     {
       "frame_id": 9,
       "neighbor_frame_ids": [
         8,
         10,
-        6,
-        12
+        7,
+        11
       ],
-      "accepted_fraction": 0.032916666666666664,
+      "accepted_fraction": 0.00031394675925925926,
       "reason_counts": {
-        "accepted": 17064,
-        "invalid_or_low_confidence_prior": 3250,
-        "insufficient_texture": 433573,
+        "accepted": 217,
+        "invalid_or_low_confidence_prior": 13719,
+        "insufficient_texture": 305599,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 39551,
-        "photometric_mismatch": 1693,
-        "ambiguous_depth_hypotheses": 23267,
-        "search_boundary_reached": 2
+        "insufficient_depth_consensus": 350742,
+        "photometric_mismatch": 4028,
+        "ambiguous_depth_hypotheses": 16895,
+        "search_boundary_reached": 0
       },
-      "median_depth_change_m": 0.05526995658874512
+      "median_depth_change_m": 0.024638712406158447
     },
     {
       "frame_id": 10,
       "neighbor_frame_ids": [
         9,
+        11,
         8,
-        12,
-        13
+        12
       ],
-      "accepted_fraction": 0.008630401234567901,
+      "accepted_fraction": 0.0015711805555555555,
       "reason_counts": {
-        "accepted": 4474,
-        "invalid_or_low_confidence_prior": 3436,
-        "insufficient_texture": 435593,
+        "accepted": 1086,
+        "invalid_or_low_confidence_prior": 6691,
+        "insufficient_texture": 330203,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 47394,
-        "photometric_mismatch": 795,
-        "ambiguous_depth_hypotheses": 26708,
+        "insufficient_depth_consensus": 320065,
+        "photometric_mismatch": 13590,
+        "ambiguous_depth_hypotheses": 19565,
         "search_boundary_reached": 0
       },
-      "median_depth_change_m": 0.05148637294769287
+      "median_depth_change_m": 0.03319549560546875
     },
     {
       "frame_id": 11,
       "neighbor_frame_ids": [
+        10,
         12,
         9,
-        13,
         8
       ],
-      "accepted_fraction": 0.016693672839506173,
+      "accepted_fraction": 0.027184606481481483,
       "reason_counts": {
-        "accepted": 8654,
-        "invalid_or_low_confidence_prior": 2483,
-        "insufficient_texture": 448552,
+        "accepted": 18790,
+        "invalid_or_low_confidence_prior": 0,
+        "insufficient_texture": 528869,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 35943,
-        "photometric_mismatch": 14638,
-        "ambiguous_depth_hypotheses": 8123,
-        "search_boundary_reached": 7
+        "insufficient_depth_consensus": 114021,
+        "photometric_mismatch": 8814,
+        "ambiguous_depth_hypotheses": 8376,
+        "search_boundary_reached": 12330
       },
-      "median_depth_change_m": 0.18449759483337402
+      "median_depth_change_m": 0.1019408106803894
     },
     {
       "frame_id": 12,
       "neighbor_frame_ids": [
         11,
-        13,
+        10,
         14,
         9
       ],
       "accepted_fraction": 0.0,
       "reason_counts": {
         "accepted": 0,
-        "invalid_or_low_confidence_prior": 1761,
-        "insufficient_texture": 433428,
+        "invalid_or_low_confidence_prior": 1976,
+        "insufficient_texture": 651785,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 79354,
-        "photometric_mismatch": 1014,
-        "ambiguous_depth_hypotheses": 2843,
+        "insufficient_depth_consensus": 37439,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
         "search_boundary_reached": 0
       },
       "median_depth_change_m": null
@@ -294,20 +294,20 @@
     {
       "frame_id": 13,
       "neighbor_frame_ids": [
-        12,
         14,
         11,
-        9
+        15,
+        10
       ],
       "accepted_fraction": 0.0,
       "reason_counts": {
         "accepted": 0,
-        "invalid_or_low_confidence_prior": 3874,
-        "insufficient_texture": 417991,
+        "invalid_or_low_confidence_prior": 4313,
+        "insufficient_texture": 541941,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 91186,
-        "photometric_mismatch": 1425,
-        "ambiguous_depth_hypotheses": 3924,
+        "insufficient_depth_consensus": 144946,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
         "search_boundary_reached": 0
       },
       "median_depth_change_m": null
@@ -316,17 +316,101 @@
       "frame_id": 14,
       "neighbor_frame_ids": [
         13,
-        12,
-        11,
-        9
+        15,
+        16,
+        11
+      ],
+      "accepted_fraction": 0.0004398148148148148,
+      "reason_counts": {
+        "accepted": 304,
+        "invalid_or_low_confidence_prior": 4054,
+        "insufficient_texture": 495959,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 184963,
+        "photometric_mismatch": 901,
+        "ambiguous_depth_hypotheses": 4945,
+        "search_boundary_reached": 74
+      },
+      "median_depth_change_m": 0.1567615270614624
+    },
+    {
+      "frame_id": 15,
+      "neighbor_frame_ids": [
+        14,
+        16,
+        13,
+        17
+      ],
+      "accepted_fraction": 0.006578414351851852,
+      "reason_counts": {
+        "accepted": 4547,
+        "invalid_or_low_confidence_prior": 12466,
+        "insufficient_texture": 456391,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 195049,
+        "photometric_mismatch": 6808,
+        "ambiguous_depth_hypotheses": 14722,
+        "search_boundary_reached": 1217
+      },
+      "median_depth_change_m": 0.12604880332946777
+    },
+    {
+      "frame_id": 16,
+      "neighbor_frame_ids": [
+        15,
+        17,
+        14,
+        18
+      ],
+      "accepted_fraction": 0.0015538194444444445,
+      "reason_counts": {
+        "accepted": 1074,
+        "invalid_or_low_confidence_prior": 11305,
+        "insufficient_texture": 538184,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 131724,
+        "photometric_mismatch": 3083,
+        "ambiguous_depth_hypotheses": 5827,
+        "search_boundary_reached": 3
+      },
+      "median_depth_change_m": 0.06790754199028015
+    },
+    {
+      "frame_id": 17,
+      "neighbor_frame_ids": [
+        16,
+        18,
+        15,
+        19
+      ],
+      "accepted_fraction": 0.001032986111111111,
+      "reason_counts": {
+        "accepted": 714,
+        "invalid_or_low_confidence_prior": 9360,
+        "insufficient_texture": 598874,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 76596,
+        "photometric_mismatch": 714,
+        "ambiguous_depth_hypotheses": 4178,
+        "search_boundary_reached": 764
+      },
+      "median_depth_change_m": 0.10106688737869263
+    },
+    {
+      "frame_id": 18,
+      "neighbor_frame_ids": [
+        17,
+        19,
+        16,
+        15
       ],
       "accepted_fraction": 0.0,
       "reason_counts": {
         "accepted": 0,
-        "invalid_or_low_confidence_prior": 4959,
-        "insufficient_texture": 440912,
+        "invalid_or_low_confidence_prior": 17259,
+        "insufficient_texture": 598557,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 72529,
+        "insufficient_depth_consensus": 75384,
         "photometric_mismatch": 0,
         "ambiguous_depth_hypotheses": 0,
         "search_boundary_reached": 0
@@ -334,20 +418,272 @@
       "median_depth_change_m": null
     },
     {
-      "frame_id": 15,
+      "frame_id": 19,
       "neighbor_frame_ids": [
-        13,
-        12,
-        11,
-        9
+        18,
+        17,
+        16,
+        15
       ],
       "accepted_fraction": 0.0,
       "reason_counts": {
         "accepted": 0,
-        "invalid_or_low_confidence_prior": 123596,
-        "insufficient_texture": 364145,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
         "insufficient_independent_baseline": 0,
-        "insufficient_depth_consensus": 30659,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 20,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 21,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 22,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 23,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 24,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 25,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 26,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 27,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 28,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 29,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 30,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
+        "photometric_mismatch": 0,
+        "ambiguous_depth_hypotheses": 0,
+        "search_boundary_reached": 0
+      },
+      "median_depth_change_m": null
+    },
+    {
+      "frame_id": 31,
+      "neighbor_frame_ids": [
+        18,
+        17,
+        16,
+        15
+      ],
+      "accepted_fraction": 0.0,
+      "reason_counts": {
+        "accepted": 0,
+        "invalid_or_low_confidence_prior": 691200,
+        "insufficient_texture": 0,
+        "insufficient_independent_baseline": 0,
+        "insufficient_depth_consensus": 0,
         "photometric_mismatch": 0,
         "ambiguous_depth_hypotheses": 0,
         "search_boundary_reached": 0

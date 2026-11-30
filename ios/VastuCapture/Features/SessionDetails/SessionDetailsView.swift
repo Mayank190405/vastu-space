@@ -59,6 +59,16 @@ public struct SessionDetailsView: View {
                         .cornerRadius(14)
                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(VastuColors.brandBorder, lineWidth: 1))
                         
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Capture the room from several angles")
+                                .font(.headline)
+                                .foregroundColor(VastuColors.brandText)
+                            Text("Walk slowly around the room. Keep a corner, doorway, or piece of furniture in view as you move sideways so the camera sees it from overlapping positions.")
+                                .font(.subheadline)
+                                .foregroundColor(VastuColors.brandTextMuted)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
                         // Hardware & Local Readiness Checklist
                         VStack(alignment: .leading, spacing: 14) {
                             Text("SYSTEM & LOCAL AI READINESS")

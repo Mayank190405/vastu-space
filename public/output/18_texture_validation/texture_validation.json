@@ -1,0 +1,11 @@
+{
+  "atlas_resolution": "2048x2048",
+  "material_file": "textured_mesh.mtl",
+  "mesh_file": "textured_mesh.obj",
+  "non_background_ratio": 99.96,
+  "surface_coverage_pct": 99.99,
+  "texture_sharpness": 1823.94,
+  "color_variance": 383.84,
+  "synthetic_projection_test": "PASSED",
+  "validation_verdict": "PASS"
+}

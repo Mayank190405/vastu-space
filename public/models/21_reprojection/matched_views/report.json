@@ -1,0 +1,47 @@
+{
+  "status": "ready",
+  "model": "model.glb",
+  "panels": [
+    "source frame",
+    "GLB geometry with headlight shading"
+  ],
+  "frame_selection": "Up to five evenly spaced tracked reconstruction keyframes",
+  "mesh_pixel_fraction_semantics": "Fraction of camera rays hitting the mesh, independent of accuracy",
+  "views": [
+    {
+      "frame_index": 0,
+      "image": "matched_frame_0000.png",
+      "width_per_panel": 960,
+      "height": 720,
+      "mesh_pixel_fraction": 0.9271
+    },
+    {
+      "frame_index": 4,
+      "image": "matched_frame_0004.png",
+      "width_per_panel": 960,
+      "height": 720,
+      "mesh_pixel_fraction": 0.964
+    },
+    {
+      "frame_index": 9,
+      "image": "matched_frame_0009.png",
+      "width_per_panel": 960,
+      "height": 720,
+      "mesh_pixel_fraction": 0.9672
+    },
+    {
+      "frame_index": 13,
+      "image": "matched_frame_0013.png",
+      "width_per_panel": 960,
+      "height": 720,
+      "mesh_pixel_fraction": 0.9188
+    },
+    {
+      "frame_index": 18,
+      "image": "matched_frame_0018.png",
+      "width_per_panel": 960,
+      "height": 720,
+      "mesh_pixel_fraction": 0.8217
+    }
+  ]
+}

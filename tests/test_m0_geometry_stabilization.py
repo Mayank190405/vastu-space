@@ -141,9 +141,11 @@ def test_quality_gate_fails_on_engine_mismatch():
     """Validates P0-A.5: Quality gate must fail if configured reconstruction backend is not TSDF."""
     from scripts.generate_video_twin import VastuDigitalTwinPipeline
     pipe = VastuDigitalTwinPipeline("IMG_3966.MOV", "scratch/test_qg")
+    # This test isolates backend selection; all other evidence is supplied.
+    pipe.verified_multi_view_geometry = True
 
     capture_report = {"usable_frame_pct": 100.0}
-    trajectory_metrics = [{"confidence": 0.95}]
+    trajectory_metrics = [{"confidence": 0.95, "is_tracked": True} for _ in range(2)]
     depth_stats = {"frame_statistics": [{"confidence_ratio": 0.95}]}
     reg_metrics = {"consensus_support_ratio": 0.95}
     pcd_metrics = {"total_points": 50000, "dimensions_m": {"width_x": 3.0}}
@@ -184,6 +186,15 @@ def test_quality_gate_fails_on_engine_mismatch():
     assert qg_pass["final_verdict"] == "PASS"
     assert qg_pass["backend_verification"]["verified"] is True
     assert qg_pass["category_gates"]["BACKEND_VERIFIED"] is True
+
+    # A valid backend must still reject missing multi-view evidence.
+    pipe.verified_multi_view_geometry = False
+    no_evidence = pipe._stage_22_quality_gate(
+        capture_report, trajectory_metrics, depth_stats, reg_metrics,
+        pcd_metrics, mesh_val_tsdf, tex_val, reproj_report, parallax_report
+    )
+    assert no_evidence["final_verdict"] == "FAIL"
+    assert no_evidence["category_gates"]["MULTIVIEW_DEPTH"] is False
 
 
 def test_multi_plane_detection_and_no_folded_triangles():

@@ -2,68 +2,80 @@
   "per_frame_contributions": [
     {
       "frame_id": 0,
-      "contributed_points": 48687
+      "contributed_points": 76563
     },
     {
       "frame_id": 1,
-      "contributed_points": 56386
+      "contributed_points": 76515
     },
     {
       "frame_id": 2,
-      "contributed_points": 56841
+      "contributed_points": 76498
     },
     {
       "frame_id": 3,
-      "contributed_points": 56357
+      "contributed_points": 76478
     },
     {
       "frame_id": 4,
-      "contributed_points": 56834
+      "contributed_points": 75635
     },
     {
       "frame_id": 5,
-      "contributed_points": 57171
+      "contributed_points": 75928
     },
     {
       "frame_id": 6,
-      "contributed_points": 57306
+      "contributed_points": 76115
     },
     {
       "frame_id": 7,
-      "contributed_points": 57470
+      "contributed_points": 75129
     },
     {
       "frame_id": 8,
-      "contributed_points": 57342
+      "contributed_points": 75733
     },
     {
       "frame_id": 9,
-      "contributed_points": 57237
+      "contributed_points": 75289
     },
     {
       "frame_id": 10,
-      "contributed_points": 57220
+      "contributed_points": 76029
     },
     {
       "frame_id": 11,
-      "contributed_points": 57320
+      "contributed_points": 76800
     },
     {
       "frame_id": 12,
-      "contributed_points": 57404
+      "contributed_points": 76571
     },
     {
       "frame_id": 13,
-      "contributed_points": 57178
+      "contributed_points": 76336
     },
     {
       "frame_id": 14,
-      "contributed_points": 57054
+      "contributed_points": 76367
     },
     {
       "frame_id": 15,
-      "contributed_points": 43824
+      "contributed_points": 75410
+    },
+    {
+      "frame_id": 16,
+      "contributed_points": 75515
+    },
+    {
+      "frame_id": 17,
+      "contributed_points": 75746
+    },
+    {
+      "frame_id": 18,
+      "contributed_points": 74877
     }
   ],
-  "total_verified_points": 437306
+  "total_verified_points": 298149
 }

@@ -27,18 +27,30 @@ import {
 
 export const getApiBaseUrl = (): string => {
   const metaEnv = (import.meta as any).env;
-  if (metaEnv?.VITE_API_BASE_URL) {
+  if (metaEnv?.VITE_API_BASE_URL && !metaEnv.VITE_API_BASE_URL.includes('vastu.krads.co.in')) {
     return metaEnv.VITE_API_BASE_URL;
   }
-  return 'https://vastu.krads.co.in/api/v1';
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `http://${window.location.hostname}:8080/api/v1`;
+    }
+    return '/api/v1';
+  }
+  return 'http://localhost:8080/api/v1';
 };
 
 export const getPythonApiBaseUrl = (): string => {
   const metaEnv = (import.meta as any).env;
-  if (metaEnv?.VITE_PYTHON_API_BASE_URL) {
+  if (metaEnv?.VITE_PYTHON_API_BASE_URL && !metaEnv.VITE_PYTHON_API_BASE_URL.includes('vastu.krads.co.in')) {
     return metaEnv.VITE_PYTHON_API_BASE_URL;
   }
-  return 'https://vastu.krads.co.in/py';
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `http://${window.location.hostname}:8000`;
+    }
+    return '/py';
+  }
+  return 'http://localhost:8000';
 };
 
 const API_BASE = getApiBaseUrl();

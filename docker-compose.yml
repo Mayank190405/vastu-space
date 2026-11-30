@@ -63,18 +63,17 @@ services:
       start_period: 15s
 
   vastu-minio-init:
-    image: alpine/minio:latest-release
+    image: alpine:latest
     container_name: vastu_minio_init
     depends_on:
       vastu-minio:
         condition: service_healthy
+    volumes:
+      - vastu_minio_data:/data
     entrypoint: >
       /bin/sh -c "
-      /usr/bin/mc alias set local http://vastu-minio:9000 minioadmin minioadminpassword2026;
-      /usr/bin/mc mb --ignore-existing local/vastu-artifacts;
-      /usr/bin/mc mb --ignore-existing local/vastu-raw-captures;
-      /usr/bin/mc mb --ignore-existing local/vastu-exports;
-      /usr/bin/mc anonymous set download local/vastu-artifacts;
+      mkdir -p /data/vastu-artifacts /data/vastu-raw-captures /data/vastu-exports;
+      chmod -R 777 /data/vastu-artifacts /data/vastu-raw-captures /data/vastu-exports;
       exit 0;
       "
 
@@ -89,6 +88,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://vastu_user:vastu_secure_password_2026@vastu-postgres:5432/vastu_db?sslmode=disable
       - PORT=8080
+      - NEXT_PUBLIC_APP_URL=http://192.168.1.11:8080
       - SMTP_HOST=${SMTP_HOST:-smtp.hostinger.com}
       - SMTP_PORT=${SMTP_PORT:-465}
       - SMTP_USER=${SMTP_USER}
@@ -97,6 +97,13 @@ services:
       - SMTP_FROM_EMAIL=${SMTP_FROM_EMAIL}
       - JWT_SECRET=${JWT_SECRET:-vastu_production_secure_jwt_signing_key_994829384729103847291028347}
       - UPLOAD_DIR=/app/uploads
+      - S3_ENDPOINT=http://vastu-minio:9000
+      - S3_ENDPOINT_URL=http://vastu-minio:9000
+      - AWS_ACCESS_KEY_ID=minioadmin
+      - AWS_SECRET_ACCESS_KEY=minioadminpassword2026
+      - S3_BUCKET_UPLOADS=vastu-raw-captures
+      - S3_BUCKET=vastu-artifacts
+      - REDIS_URL=redis://vastu-redis:6379/0
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
     depends_on:
@@ -111,7 +118,7 @@ services:
       dockerfile: Dockerfile
     container_name: vastu_worker
     restart: unless-stopped
-    command: tail -f /dev/null
+    command: /app/backend/vastu-worker
     environment:
       - PYTHONPATH=/app:/app/backend/workers
       - S3_ENDPOINT_URL=http://vastu-minio:9000
@@ -191,7 +198,7 @@ services:
     container_name: vastu_frontend
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3000:80"
     environment:
       - VITE_API_BASE_URL=http://localhost:8080/api/v1
     depends_on:

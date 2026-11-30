@@ -30,10 +30,19 @@
 	<string>Camera access is required to scan session QR codes and record spatial 3D keyframes.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Motion sensors are required for Zero-LiDAR 6-DoF Visual-Inertial Odometry.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Local network access is required to connect to the VĀSTU backend server on your LAN.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
+	</dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
 	</dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>

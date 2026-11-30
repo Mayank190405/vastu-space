@@ -1,6 +1,7 @@
 import SwiftUI
 import ARKit
 import Combine
+import UniformTypeIdentifiers
 
 public final class CaptureCoordinator: NSObject, ObservableObject, CaptureSessionManagerDelegate, InferenceSchedulerDelegate {
     public let manager = CaptureSessionManager()
@@ -14,11 +15,15 @@ public final class CaptureCoordinator: NSObject, ObservableObject, CaptureSessio
     @Published public var latestBoundaries: BoundaryExtractionResult?
     @Published public var latestQualityAssessment: ComprehensiveQualityAssessment?
     
+    private var managerUpdates: AnyCancellable?
     private var timer: Timer?
     private var initialHeadingDeg: Double = 0.0
     
     public override init() {
         super.init()
+        managerUpdates = manager.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
         manager.delegate = self
         InferenceScheduler.shared.delegate = self
         LocalModelManager.shared.loadSegmentationModel()
@@ -40,8 +45,8 @@ public final class CaptureCoordinator: NSObject, ObservableObject, CaptureSessio
         sceneManager.reset()
         AIConfidenceEvaluator.shared.reset()
         InferenceScheduler.shared.reset()
-        startTimer()
         try manager.startRecording(session: session)
+        startTimer()
     }
     
     public func togglePause() {
@@ -75,7 +80,7 @@ public final class CaptureCoordinator: NSObject, ObservableObject, CaptureSessio
                 isOverexposed: quality.isOverexposed,
                 isUnderexposed: quality.isUnderexposed
             )
-            
+
             let readiness = AIConfidenceEvaluator.shared.evaluateFrame(
                 segmentation: segmentation,
                 boundaries: boundaries,
@@ -146,7 +151,7 @@ public final class CaptureCoordinator: NSObject, ObservableObject, CaptureSessio
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self = self else { return }
-                if !self.manager.isPaused {
+                if self.manager.isRecording && !self.manager.isPaused {
                     self.elapsedSeconds += 1
                 }
             }
@@ -165,10 +170,21 @@ public struct CaptureView: View {
     public let onCancel: () -> Void
     
     @StateObject private var coordinator = CaptureCoordinator()
-    @State private var showAIOverlay: Bool = true
+    @State private var showAIOverlay: Bool = false
     @State private var showDepthHeatmap: Bool = false
     @State private var isFloorplanExpanded: Bool = false
     @State private var showPrematureFinishAlert: Bool = false
+
+    @State private var importingPlan = false
+    @State private var planError: String?
+    @State private var guidedPlan: GuidedFloorPlan?
+    @State private var guidedSteps: [GuidedFloorPlan.Step] = []
+    @State private var stepIndex = 0
+    @State private var stepStartFrame = 0
+
+    private var currentStep: GuidedFloorPlan.Step? {
+        guidedSteps.indices.contains(stepIndex) ? guidedSteps[stepIndex] : nil
+    }
 
     public init(
         session: CaptureSession,
@@ -223,7 +239,11 @@ public struct CaptureView: View {
                 }
                 
                 Spacer()
-                
+
+                if coordinator.manager.isRecording, let step = currentStep {
+                    guidedStepPanel(step)
+                }
+
                 bottomControls
             }
             
@@ -262,6 +282,15 @@ public struct CaptureView: View {
             let warnings = audit.preFinishWarnings
             let text = warnings.isEmpty ? "Additional room observations required." : warnings.joined(separator: "\n• ")
             Text("Current Quality Score: \(Int(audit.overallScore))% (Mandatory Gate: 90%)\n\n• \(text)\n\nFinal submission is locked until the score reaches 90% and all critical checks pass.")
+        }
+        .fileImporter(isPresented: $importingPlan, allowedContentTypes: [.json], onCompletion: importPlan)
+        .alert("Could not import floor plan", isPresented: Binding(
+            get: { planError != nil },
+            set: { if !$0 { planError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(planError ?? "")
         }
         .onAppear {
             coordinator.startLiveCamera()
@@ -315,6 +344,21 @@ public struct CaptureView: View {
                     .clipShape(Circle())
             }
             
+            // Restart / Retry Recording Button
+            Button(action: {
+                coordinator.floorplanEngine.reset()
+                coordinator.guidance.reset()
+                coordinator.sceneManager.reset()
+                try? coordinator.startRecording(session: session)
+            }) {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundColor(VastuColors.brandBronze)
+                    .frame(width: 34, height: 34)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Circle())
+            }
+            
             // Depth Heatmap Toggle Button
             Button(action: { showDepthHeatmap.toggle() }) {
                 Image(systemName: showDepthHeatmap ? "square.3.layers.3d.down.right.slash" : "square.3.layers.3d.down.right")
@@ -357,12 +401,24 @@ public struct CaptureView: View {
     // MARK: - Bottom Controls
     private var bottomControls: some View {
         VStack(spacing: 16) {
-            // Live Stats (Keyframes, Baseline, Timer)
-            if coordinator.manager.isRecording {
+            if let msg = coordinator.manager.batchStatusMessage {
+                Text(msg)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(Color.black.opacity(0.75))
+                    .clipShape(Capsule())
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
+            }
+
+            // Live Stats (Keyframes, Room Mapped %, Timer)
+            if coordinator.manager.isRecording || coordinator.manager.isAwaitingBatchRelocalization {
                 HStack(spacing: 16) {
                     statPill(label: "KEYFRAMES", value: "\(coordinator.manager.keyframeCount)")
-                    statPill(label: "BASELINE", value: String(format: "%.2f m", max(coordinator.manager.translationBaselineMeters, coordinator.guidance.translationBaselineMeters, coordinator.floorplanEngine.latestParallax.translationBaselineM)))
-                    statPill(label: "DROPPED", value: "\(coordinator.manager.droppedFrameCount)")
+                    statPill(label: "ROOM MAPPED", value: "\(Int(coordinator.floorplanEngine.floorplanMap.coveragePercentage))%")
+                    statPill(label: "WALLS", value: "\(coordinator.floorplanEngine.floorplanMap.observedWalls.count)")
                     statPill(label: "DURATION", value: formatTime(coordinator.elapsedSeconds))
                 }
             }
@@ -399,7 +455,7 @@ public struct CaptureView: View {
                 Button(action: toggleRecording) {
                     ZStack {
                         Circle()
-                            .strokeBorder(coordinator.manager.isRecording ? Color.red : Color.white, lineWidth: 4)
+                            .strokeBorder(coordinator.manager.isRecording ? Color.red : (coordinator.manager.isAwaitingBatchRelocalization ? (coordinator.manager.arController.isTrackingNormal ? Color.green : Color.orange) : Color.white), lineWidth: 4)
                             .frame(width: 82, height: 82)
                         
                         if coordinator.manager.isRecording {
@@ -408,24 +464,38 @@ public struct CaptureView: View {
                                 .frame(width: 32, height: 32)
                         } else {
                             Circle()
-                                .fill(VastuColors.brandBronze)
+                                .fill(coordinator.manager.isAwaitingBatchRelocalization ? (coordinator.manager.arController.isTrackingNormal ? VastuColors.brandSuccess : Color.orange) : VastuColors.brandBronze)
                                 .frame(width: 68, height: 68)
                         }
                     }
                 }
                 .sensoryFeedback(.impact(weight: .heavy), trigger: coordinator.manager.isRecording)
                 
-                // Finish / Complete Button
-                if coordinator.manager.isRecording {
-                    Button(action: {
-                        requestFinishCapture()
-                    }) {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: 44, height: 44)
-                            .background(VastuColors.brandSuccess)
-                            .clipShape(Circle())
+                // Next Batch / Finish Buttons
+                if (coordinator.manager.isRecording || coordinator.manager.isAwaitingBatchRelocalization) && currentStep == nil {
+                    HStack(spacing: 10) {
+                        if coordinator.manager.isRecording {
+                            Button(action: {
+                                coordinator.manager.completeCurrentBatchAndPrepareNext()
+                            }) {
+                                Image(systemName: "square.stack.3d.up.fill")
+                                    .font(.system(size: 16, weight: .bold))
+                                    .foregroundColor(.white)
+                                    .frame(width: 44, height: 44)
+                                    .background(VastuColors.brandBronze)
+                                    .clipShape(Circle())
+                            }
+                        }
+                        Button(action: {
+                            requestFinishCapture()
+                        }) {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundColor(.white)
+                                .frame(width: 44, height: 44)
+                                .background(VastuColors.brandSuccess)
+                                .clipShape(Circle())
+                        }
                     }
                 } else {
                     Spacer().frame(width: 44)
@@ -435,6 +505,8 @@ public struct CaptureView: View {
             Text(instructionsText)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(.white.opacity(0.8))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
         }
         .padding(.bottom, 36)
         .frame(maxWidth: .infinity)
@@ -449,12 +521,21 @@ public struct CaptureView: View {
     }
     
     private var instructionsText: String {
-        if !coordinator.manager.isRecording {
+        if coordinator.manager.isAwaitingBatchRelocalization {
+            let batchNum = coordinator.manager.currentBatchIndex
+            if coordinator.manager.arController.isTrackingNormal {
+                return "Map locked! Tap orange/green button to record Batch \(batchNum), or ✓ to finish"
+            } else {
+                return "Batch \(batchNum) ready • Aim at a previously scanned corner to lock map"
+            }
+        } else if !coordinator.manager.isRecording {
             return "Position phone at doorway and tap Start to record room"
         } else if coordinator.manager.isPaused {
             return "Capture paused • Tap Play to resume walking"
+        } else if currentStep != nil {
+            return "Keep recording while you move to the next part of the room."
         } else {
-            return "Walk along wall perimeter (~0.3 m/s) • Tap Checkmark when done"
+            return "Walk slowly • Tap Stack for Next Batch, or ✓ when done"
         }
     }
     
@@ -476,23 +557,115 @@ public struct CaptureView: View {
     // MARK: - Actions
     private func toggleRecording() {
         if coordinator.manager.isRecording {
-            requestFinishCapture()
+            if currentStep == nil { requestFinishCapture() }
+        } else if coordinator.manager.isAwaitingBatchRelocalization {
+            do {
+                try coordinator.manager.startNextBatchRecording()
+            } catch {
+                print("❌ Failed to start next batch: \(error)")
+            }
         } else {
             do {
                 try coordinator.startRecording(session: session)
+                stepIndex = 0
+                beginGuidedStep()
             } catch {
                 print("❌ Failed to start recording: \(error)")
             }
         }
     }
     
-    private func requestFinishCapture() {
-        let audit = coordinator.floorplanEngine.latestQualityAudit
-        if audit.submissionAllowed {
-            finishCapture()
-        } else {
-            showPrematureFinishAlert = true
+    private func importPlan(_ result: Result<URL, Error>) {
+        do {
+            let url = try result.get()
+            let hasAccess = url.startAccessingSecurityScopedResource()
+            defer { if hasAccess { url.stopAccessingSecurityScopedResource() } }
+            let plan = try JSONDecoder().decode(GuidedFloorPlan.self, from: Data(contentsOf: url))
+            let steps = plan.captureSteps()
+            guard !steps.isEmpty else {
+                planError = "Draw at least one room in the project floor plan and export it again."
+                return
+            }
+            guidedPlan = plan
+            guidedSteps = steps
+            stepIndex = 0
+        } catch {
+            planError = "Choose the capture JSON exported from a project floor plan."
         }
+    }
+
+    private func beginGuidedStep() {
+        stepStartFrame = coordinator.manager.keyframeCount
+        if let step = currentStep {
+            coordinator.manager.recordGuidedStep(step, status: "started", planRevision: guidedPlan?.planRevision)
+        }
+    }
+
+    private func advanceGuidedStep(_ step: GuidedFloorPlan.Step, status: String) {
+        guard !coordinator.manager.isPaused else { return }
+        coordinator.manager.recordGuidedStep(step, status: status, planRevision: guidedPlan?.planRevision)
+        stepIndex += 1
+        beginGuidedStep()
+    }
+
+    private func guidedStepPanel(_ step: GuidedFloorPlan.Step) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("\(step.roomName) · \(stepIndex + 1) of \(guidedSteps.count)")
+                .font(.caption)
+            Text(step.title).font(.headline)
+            Text(step.instruction).font(.subheadline)
+            if let guidedPlan {
+                guidedPlanPreview(guidedPlan, step: step).frame(height: 72)
+                    .accessibilityHidden(true)
+            }
+            HStack {
+                Button("Mark unavailable") { advanceGuidedStep(step, status: "unavailable") }
+                Spacer()
+                Button("Next step") { advanceGuidedStep(step, status: "completed") }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(coordinator.manager.isTrackingDegraded ||
+                              coordinator.manager.keyframeCount <= stepStartFrame)
+            }
+            .disabled(coordinator.manager.isPaused)
+        }
+        .padding(12)
+        .foregroundStyle(.white)
+        .background(.black.opacity(0.82), in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 16)
+    }
+
+    private func guidedPlanPreview(_ plan: GuidedFloorPlan, step: GuidedFloorPlan.Step) -> some View {
+        Canvas { context, size in
+            let rooms = plan.objects.filter { $0.roomBoundary.count >= 3 }
+            let points = rooms.flatMap(\.roomBoundary)
+            guard let minX = points.map(\.x).min(), let maxX = points.map(\.x).max(),
+                  let minY = points.map(\.y).min(), let maxY = points.map(\.y).max() else { return }
+            let scale = min(Double(size.width - 12) / max(1, maxX - minX),
+                            Double(size.height - 12) / max(1, maxY - minY))
+            func project(_ point: GuidedFloorPlan.Point) -> CGPoint {
+                CGPoint(x: 6 + (point.x - minX) * scale, y: 6 + (point.y - minY) * scale)
+            }
+            for room in rooms {
+                let outline = room.roomBoundary.map(project)
+                var path = Path()
+                path.addLines(outline)
+                path.closeSubpath()
+                if room.id == step.roomID {
+                    context.fill(path, with: .color(.yellow.opacity(0.22)))
+                }
+                context.stroke(path, with: .color(.white.opacity(0.75)), lineWidth: 1)
+            }
+            if !step.wall.isEmpty {
+                var wall = Path()
+                wall.addLines(step.wall.map(project))
+                context.stroke(wall, with: .color(.yellow), lineWidth: 3)
+            }
+        }
+    }
+
+    private func requestFinishCapture() {
+        // Direct finish without artificial baseline or score locks
+        finishCapture()
     }
     
     private func finishCapture() {

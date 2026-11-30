@@ -125,7 +125,8 @@ class ReconstructionSafetyTests(unittest.TestCase):
                           'hypothesis_step_m': [np.full(shape, 0.03)]}
                 with patch('scripts.generate_video_twin.KeyframeDepthReasoner.refine', return_value=result):
                     if verdict == 'PASS':
-                        _, masks, _ = pipeline._stage_depth_reasoning([None], [np.ones(shape)], [None], [None], None)
+                        _, masks, report = pipeline._stage_depth_reasoning([None], [np.ones(shape)], [None], [None], None)
+                        self.assertTrue(report["verified_multi_view_geometry"])
                         self.assertFalse(masks[0][:2].any())
                         self.assertTrue(masks[0][2:].all())
                     else:

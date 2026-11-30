@@ -21,28 +21,7 @@ public struct ARSegmentationOverlay: View {
     public var body: some View {
         GeometryReader { geometry in
             ZStack {
-                // 1. Semi-transparent semantic surface tinting
-                if showMasks, let seg = segmentation {
-                    SegmentationGridView(segmentation: seg, size: geometry.size)
-                        .allowsHitTesting(false)
-                }
-                
-                // 2. High-precision floor-wall contact line
-                if let bounds = boundaries, !bounds.polylineNormalized.isEmpty {
-                    BoundaryPolylineShape(normalizedPoints: bounds.polylineNormalized)
-                        .stroke(
-                            LinearGradient(
-                                colors: [Color.yellow, Color.orange],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            ),
-                            style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round)
-                        )
-                        .shadow(color: Color.yellow.opacity(0.8), radius: 4)
-                        .allowsHitTesting(false)
-                }
-                
-                // 3. AI HUD Badges
+                // HUD Badges only (no screen lines or grids)
                 VStack {
                     HStack {
                         // AI Status & FPS Pill

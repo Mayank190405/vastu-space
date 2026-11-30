@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path"
+	"strings"
 	"syscall"
 	"time"
 
@@ -135,7 +137,15 @@ func main() {
 	// Static Document Uploads
 	_ = os.MkdirAll(cfg.UploadDir, 0755)
 	fileServer := http.FileServer(http.Dir(cfg.UploadDir))
-	r.Handle("/uploads/*", http.StripPrefix("/uploads/", fileServer))
+	r.Handle("/uploads/*", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		for _, segment := range strings.Split(path.Clean(r.URL.Path), "/") {
+			if segment == "matched_views" {
+				http.NotFound(w, r)
+				return
+			}
+		}
+		http.StripPrefix("/uploads/", fileServer).ServeHTTP(w, r)
+	}))
 
 	// API v1 Routes
 	r.Route("/api/v1", func(r chi.Router) {
@@ -285,12 +295,15 @@ func main() {
 			// Public redemption for mobile apps
 			r.Post("/redeem", sessionHandler.RedeemChallenge)
 			r.With(sessionHandler.AuthenticateGrant).Post("/{sessionId}/stages/{stageName}", sessionHandler.UpdateMobileStage)
+			r.With(sessionHandler.AuthenticateGrant).Post("/{sessionId}/sensor-data", mobileUploadHandler.UploadSensorData)
 			r.With(sessionHandler.AuthenticateGrant).Post("/{sessionId}/finalize", mobileUploadHandler.Complete)
 			r.With(sessionHandler.AuthenticateGrant).Get("/{sessionId}/validate-quality", mobileUploadHandler.ValidateQuality)
 			r.With(sessionHandler.AuthenticateGrant).Post("/{sessionId}/validate-quality", mobileUploadHandler.ValidateQuality)
 			r.With(sessionHandler.AuthenticateGrant).Post("/{sessionId}/upload", mobileUploadHandler.Init)
 			r.With(sessionHandler.AuthenticateGrant).Get("/{sessionId}/upload", mobileUploadHandler.Progress)
+			r.With(sessionHandler.AuthenticateGrant).Get("/{sessionId}/matched-views", mobileUploadHandler.MatchedViews)
 			r.With(sessionHandler.AuthenticateGrant).Put("/{sessionId}/upload/chunks/{chunkIndex}", mobileUploadHandler.Chunk)
+			r.With(sessionHandler.AuthenticateGrant).Get("/{sessionId}/upload/chunks/{chunkIndex}", mobileUploadHandler.Chunk)
 
 			r.Group(func(r chi.Router) {
 				r.Use(authMiddleware.Authenticate)

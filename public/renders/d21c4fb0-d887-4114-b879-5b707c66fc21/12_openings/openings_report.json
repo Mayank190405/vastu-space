@@ -1,6 +1,6 @@
 {
-  "opening_masks_generated": 16,
-  "mean_opening_edge_pixels": 1173.4,
+  "opening_masks_generated": 32,
+  "mean_opening_edge_pixels": 4655.8,
   "door_window_recesses_preserved": true,
   "synthetic_hole_filling_forbidden": true
 }

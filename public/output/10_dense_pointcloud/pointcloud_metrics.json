@@ -1,0 +1,21 @@
+{
+  "total_points": 298149,
+  "bounding_box_min": [
+    -3.182589489867505,
+    -3.1305999099936974,
+    -0.7780715748804278
+  ],
+  "bounding_box_max": [
+    1.6500917372662396,
+    0.8155831252740247,
+    3.692610163212955
+  ],
+  "dimensions_m": {
+    "width_x": 4.832681227133745,
+    "height_y": 3.946183035267722,
+    "depth_z": 4.470681738093383
+  },
+  "room_ceiling_height_m": null,
+  "floor_level_m": 0.0,
+  "dimension_semantics": "observed_cloud_AABB_not_room_height"
+}

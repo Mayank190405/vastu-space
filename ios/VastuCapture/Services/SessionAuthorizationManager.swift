@@ -62,6 +62,48 @@ public final class SessionAuthorizationManager: ObservableObject {
         transitionTo(state: .ready)
         startExpirationWatcher(expiresAt: grantRecord.expiresAt)
     }
+
+    // MARK: - Direct Local Capture (Offline / Quick Scan)
+    @MainActor
+    public func startDirectCaptureSession(
+        projectName: String = "Sample Room",
+        roomName: String = "Bedroom & Living"
+    ) -> CaptureSession {
+        let sid = "sess_local_\(UUID().uuidString.prefix(8))"
+        let pid = UUID().uuidString
+        let grantToken = "grant_local_\(UUID().uuidString.prefix(12))"
+        let expiresAt = Date().addingTimeInterval(86400) // 24h
+        let session = CaptureSession(
+            id: sid,
+            projectId: pid,
+            projectName: projectName,
+            roomId: UUID().uuidString,
+            roomName: roomName,
+            operatorName: "Local Surveyor",
+            createdAt: Date(),
+            expiresAt: expiresAt,
+            state: .ready,
+            grantToken: grantToken,
+            uploadURL: "http://192.168.1.11:8080/api/v1/captures/upload",
+            maxDurationSeconds: 600
+        )
+        let grantRecord = SessionGrantRecord(
+            sessionId: session.id,
+            grantToken: session.grantToken,
+            createdAt: session.createdAt,
+            expiresAt: session.expiresAt,
+            deviceUUID: deviceUUID,
+            projectId: session.projectId,
+            roomName: session.roomName
+        )
+        _ = secureStore.saveGrant(grantRecord)
+        self.currentSession = session
+        self.errorMessage = nil
+        transitionTo(state: .authorized)
+        transitionTo(state: .deviceCheck)
+        transitionTo(state: .ready)
+        return session
+    }
     
     // MARK: - QR Challenge Redemption Flow
     @MainActor

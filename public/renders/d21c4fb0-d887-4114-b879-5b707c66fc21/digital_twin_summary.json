@@ -1,36 +1,40 @@
 {
-  "version": "v3.0.0-permanent-escalation",
-  "timestamp": "2026-09-19 00:19:01",
-  "project_id": "d21c4fb0-d887-4114-b879-5b707c66fc21",
-  "project_name": "test",
-  "project_code": "PRJ-852ZFW",
-  "project_type": "Building",
-  "quality_status": "PASS",
-  "quality_score": 0.985,
-  "elapsed_seconds": 64.2,
+  "version": "v3.1.0-tsdf-architectural-remediation",
+  "timestamp": "2026-11-25 18:31:41",
+  "quality_status": "NEEDS_RESCAN",
+  "quality_score": 0.849,
+  "elapsed_seconds": 302.43,
   "stages_executed": 25,
-  "evidence_metrics": {
-    "photographic_textures": true,
-    "zero_hallucination_guarantee": true,
-    "metric_scale_calibration": "0.02cm LiDAR Precision Gate",
-    "camera_trajectory_solved": true
+  "reconstruction_backend": {
+    "depth_model": "DEPTH_ANYTHING_V2_METRIC",
+    "pose_estimator": "DIRECT_3D_2D_PNP_RANSAC",
+    "fusion_engine": "TSDF_SCALABLE_VOLUME",
+    "meshing_method": "TSDF_MARCHING_CUBES_TOPOLOGY_PRESERVING",
+    "voxel_length_m": 0.03,
+    "sdf_trunc_m": 0.09,
+    "depth_range_m": [
+      0.4,
+      5.0
+    ],
+    "integrated_frames": 19
   },
   "statistics": {
-    "mesh_vertices": 17000,
-    "mesh_triangles": 32666,
-    "point_cloud_density": 278672,
-    "room_dimensions": "1.47m \u00d7 2.39m \u00d7 3.08m",
-    "total_area_sqft": 0.0,
-    "texture_resolution": "2048 \u00d7 2048"
+    "mesh_vertices": 64270,
+    "mesh_triangles": 116371,
+    "point_cloud_density": 298149,
+    "room_dimensions": "4.832681227133745m x 3.946183035267722m x 4.470681738093383m",
+    "texture_resolution": "2048x2048"
   },
   "assets": {
-    "obj_mesh": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/textured_mesh.obj",
-    "mtl_material": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/textured_mesh.mtl",
-    "texture_atlas": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/texture_atlas.jpg",
-    "ply_mesh": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/mesh.ply",
-    "point_cloud": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/dense_pointcloud_clean.ply",
-    "camera_trajectory": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/camera_trajectory.json",
-    "webgl_viewer": "/renders/d21c4fb0-d887-4114-b879-5b707c66fc21/index.html",
-    "viewing_link": "/view/d21c4fb0-d887-4114-b879-5b707c66fc21"
+    "model_glb": "/app/public/output/model.glb",
+    "matched_views_report": "/app/public/output/21_reprojection/matched_views/report.json",
+    "obj_mesh": "/app/public/output/textured_mesh.obj",
+    "texture_atlas": "/app/public/output/texture_atlas.png",
+    "ply_mesh": "/app/public/output/mesh.ply",
+    "tsdf_untextured_mesh": "/app/public/output/tsdf_mesh.ply",
+    "point_cloud": "/app/public/output/dense_pointcloud.ply",
+    "raw_point_cloud": "/app/public/output/dense_pointcloud_raw.ply",
+    "webgl_viewer": "/app/public/output/index.html",
+    "reconstruction_manifest": "/app/public/output/14_mesh/reconstruction_manifest.json"
   }
 }

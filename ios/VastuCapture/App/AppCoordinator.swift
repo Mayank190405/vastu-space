@@ -2,6 +2,7 @@ import SwiftUI
 
 public enum NavigationStep {
     case qrScanner
+    case recordingInstructions(CaptureSession)
     case sessionDetails(CaptureSession)
     case liveCapture(CaptureSession)
     case captureValidation(CaptureSession, URL, CaptureQualityAudit)
@@ -33,9 +34,24 @@ public struct AppCoordinatorView: View {
             case .qrScanner:
                 QRScannerView { session in
                     withAnimation {
-                        coordinator.currentStep = .sessionDetails(session)
+                        coordinator.currentStep = .recordingInstructions(session)
                     }
                 }
+                
+            case .recordingInstructions(let session):
+                RecordingInstructionsView(
+                    session: session,
+                    onContinue: {
+                        withAnimation {
+                            coordinator.currentStep = .sessionDetails(session)
+                        }
+                    },
+                    onBack: {
+                        withAnimation {
+                            coordinator.resetToScanner()
+                        }
+                    }
+                )
                 
             case .sessionDetails(let session):
                 SessionDetailsView(
@@ -94,6 +110,11 @@ public struct AppCoordinatorView: View {
                         authManager.completeSession()
                         withAnimation {
                             coordinator.resetToScanner()
+                        }
+                    },
+                    onRetryRecording: {
+                        withAnimation {
+                            coordinator.currentStep = .liveCapture(session)
                         }
                     }
                 )

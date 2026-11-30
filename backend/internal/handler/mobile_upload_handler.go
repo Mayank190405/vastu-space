@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
@@ -123,6 +124,10 @@ func (h *MobileUploadHandler) uploadID(r *http.Request) (uuid.UUID, error) {
 	return *s.UploadID, nil
 }
 func (h *MobileUploadHandler) Chunk(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodGet || r.Method == http.MethodHead {
+		JSONSuccess(w, 200, "Chunk status check ok", map[string]string{"status": "ok"})
+		return
+	}
 	id, err := h.uploadID(r)
 	if err != nil {
 		JSONError(w, 409, err.Error())
@@ -158,6 +163,125 @@ func (h *MobileUploadHandler) Progress(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	JSONSuccess(w, 200, "Upload progress", progress)
+}
+
+func (h *MobileUploadHandler) UploadSensorData(w http.ResponseWriter, r *http.Request) {
+	sid := chi.URLParam(r, "sessionId")
+	if sid == "" || filepath.Base(sid) != sid {
+		JSONError(w, 400, "INVALID_SESSION_ID")
+		return
+	}
+	session, err := h.sessions.GetSessionByID(r.Context(), sid)
+	if err != nil {
+		JSONError(w, 404, "SESSION_NOT_FOUND")
+		return
+	}
+	var payload struct {
+		Calibration          string  `json:"calibration"`
+		CameraPoses          string  `json:"camera_poses"`
+		Manifest             string  `json:"manifest"`
+		TrackingEvents       string  `json:"tracking_events"`
+		BoundaryObservations string  `json:"boundary_observations"`
+		FrameCount           int     `json:"frame_count"`
+		DurationSeconds      float64 `json:"duration_seconds"`
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<20)).Decode(&payload); err != nil {
+		JSONError(w, 400, "INVALID_SENSOR_PAYLOAD")
+		return
+	}
+	sessionDir := filepath.Join(h.uploadDir, "sessions", sid)
+	if err := os.MkdirAll(sessionDir, 0755); err != nil {
+		JSONError(w, 503, "SENSOR_DIR_CREATE_FAILED")
+		return
+	}
+	files := map[string]string{
+		"calibration.json":           payload.Calibration,
+		"camera_poses.jsonl":         payload.CameraPoses,
+		"manifest.json":              payload.Manifest,
+		"tracking_events.jsonl":      payload.TrackingEvents,
+		"boundary_observations.jsonl": payload.BoundaryObservations,
+	}
+	written := 0
+	for name, content := range files {
+		if strings.TrimSpace(content) == "" {
+			continue
+		}
+		if err := os.WriteFile(filepath.Join(sessionDir, name), []byte(content), 0644); err != nil {
+			JSONError(w, 503, "SENSOR_WRITE_FAILED")
+			return
+		}
+		written++
+	}
+	if session.CaptureID != nil {
+		manifestURL := "/uploads/sessions/" + sid + "/manifest.json"
+		posesURL := "/uploads/sessions/" + sid + "/camera_poses.jsonl"
+		_, _ = h.pool.Exec(r.Context(), `UPDATE captures SET manifest_url = CASE WHEN $2 <> '' THEN $2 ELSE manifest_url END, imu_url = CASE WHEN $3 <> '' THEN $3 ELSE imu_url END, imu_rate_hz = CASE WHEN $3 <> '' THEN 60 ELSE imu_rate_hz END, frames_count = GREATEST(frames_count, $4), duration_seconds = CASE WHEN $5 > 0 THEN $5 ELSE duration_seconds END, updated_at = NOW() WHERE id = $1`,
+			*session.CaptureID,
+			func() string { if strings.TrimSpace(payload.Manifest) != "" { return manifestURL }; return "" }(),
+			func() string { if strings.TrimSpace(payload.CameraPoses) != "" { return posesURL }; return "" }(),
+			payload.FrameCount,
+			payload.DurationSeconds,
+		)
+	}
+	JSONSuccess(w, 200, "Sensor data stored", map[string]interface{}{"files_written": written})
+}
+
+// MatchedViews serves capture photos only to the device grant for the published session.
+func (h *MobileUploadHandler) MatchedViews(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	session, err := h.sessions.GetSessionByID(r.Context(), chi.URLParam(r, "sessionId"))
+	if err != nil || session.JobID == nil || session.UploadVerifiedAt == nil {
+		JSONError(w, http.StatusNotFound, "VERIFIED_JOB_NOT_FOUND")
+		return
+	}
+	job, err := h.jobs.GetJob(r.Context(), *session.JobID)
+	if err != nil || job == nil {
+		JSONError(w, http.StatusServiceUnavailable, "JOB_LOOKUP_FAILED")
+		return
+	}
+	if job.Stage == domain.JobStageFailed {
+		JSONSuccess(w, http.StatusOK, "Reconstruction failed", map[string]string{"status": "failed"})
+		return
+	}
+	if job.Stage != domain.JobStageCompleted || session.Status != domain.SessionStatusCompleted || session.ViewerURL == nil {
+		JSONSuccess(w, http.StatusOK, "Reconstruction is processing", map[string]string{"status": "processing"})
+		return
+	}
+
+	prefix := "/uploads/scratch/" + job.ID.String() + "/attempts/"
+	const suffix = "/result/index.html"
+	viewer := *session.ViewerURL
+	attempt := strings.TrimSuffix(strings.TrimPrefix(viewer, prefix), suffix)
+	if viewer != prefix+attempt+suffix || !strings.HasPrefix(attempt, "attempt-") || filepath.Base(attempt) != attempt {
+		JSONSuccess(w, http.StatusOK, "Matched views unavailable", map[string]string{"status": "unavailable"})
+		return
+	}
+	dir := filepath.Join(h.uploadDir, "scratch", job.ID.String(), "attempts", attempt, "result", "21_reprojection", "matched_views")
+	var report struct {
+		Status string `json:"status"`
+		Views  []struct {
+			FrameIndex int `json:"frame_index"`
+		} `json:"views"`
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "report.json"))
+	if err != nil || json.Unmarshal(data, &report) != nil || report.Status != "ready" || len(report.Views) == 0 {
+		JSONSuccess(w, http.StatusOK, "Matched views unavailable", map[string]string{"status": "unavailable"})
+		return
+	}
+	if frame := r.URL.Query().Get("frame"); frame != "" {
+		index, err := strconv.Atoi(frame)
+		if err == nil {
+			for _, view := range report.Views {
+				if index == view.FrameIndex {
+					http.ServeFile(w, r, filepath.Join(dir, fmt.Sprintf("matched_frame_%04d.png", index)))
+					return
+				}
+			}
+		}
+		JSONError(w, http.StatusNotFound, "MATCHED_VIEW_NOT_FOUND")
+		return
+	}
+	JSONSuccess(w, http.StatusOK, "Matched views ready", report)
 }
 
 // ValidateQuality performs backend-level quality validation enforcing the 90% gate (IOS-014)

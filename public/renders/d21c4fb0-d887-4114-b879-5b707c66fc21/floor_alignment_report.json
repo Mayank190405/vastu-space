@@ -1,0 +1,39 @@
+{
+  "floor_normal_before": null,
+  "target_up": [
+    0,
+    1,
+    0
+  ],
+  "orientation_source": "UNVERIFIED_GEOMETRIC_PRIOR",
+  "rotation_axis": [
+    -0.0,
+    0.0,
+    1.0
+  ],
+  "requested_rotation_angle_deg": 180.0,
+  "applied_rotation_angle_deg": 0.0,
+  "rotation_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rotation_determinant": 1.0,
+  "diagnostic_review_required": true,
+  "floor_normal_after": null,
+  "gravity_alignment_residual_deg": null,
+  "floor_grounding_applied": false,
+  "floor_plane_after": null
+}

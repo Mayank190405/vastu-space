@@ -118,6 +118,8 @@ class TextureReconstructionEngine:
         centroids = np.mean(vertices[faces], axis=1)
 
         for cam_idx, pose in enumerate(camera_poses):
+            if pose is None or not isinstance(pose, dict) or "R" not in pose or pose.get("R") is None:
+                continue
             r_mat = pose["R"]
             t_vec = pose["t"]
             cam_center = -r_mat.T @ t_vec

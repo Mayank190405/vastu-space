@@ -1,0 +1,1223 @@
+{
+  "attempt_id": "output",
+  "final_status": "RESCAN_REQUIRED",
+  "final_verdict": "NEEDS_RESCAN",
+  "metric_verification": "NOT_ESTABLISHED",
+  "runtime_config": {
+    "attempt_id": "output",
+    "target_resolution": [
+      540,
+      960
+    ],
+    "camera_calibration": {
+      "fx_estimated": 729.271,
+      "fy_estimated": 729.271,
+      "cx_estimated": 480.0,
+      "cy_estimated": 360.0,
+      "distortion_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intrinsics_source": "self_calibrated",
+      "intrinsics_confidence": 0.929,
+      "calibration_verified": true,
+      "calibration_uncertainty": 0.0682
+    },
+    "camera_motion_parallax": {
+      "camera_rotation_per_frame_deg": [
+        3.44,
+        2.03,
+        6.43,
+        13.29,
+        8.28,
+        27.05,
+        2.93,
+        10.08,
+        49.13,
+        16.24,
+        34.88,
+        150.44,
+        131.5,
+        14.55,
+        27.23,
+        7.5,
+        1.57,
+        17.55
+      ],
+      "camera_translation_per_frame_m": [
+        0.1341,
+        0.2385,
+        0.3462,
+        0.6888,
+        0.1806,
+        0.7018,
+        0.3112,
+        0.0475,
+        0.6677,
+        0.1591,
+        0.1531,
+        0.0821,
+        0.026,
+        0.0805,
+        0.6734,
+        0.2392,
+        0.2284,
+        0.324
+      ],
+      "camera_baseline_total_m": 5.2821,
+      "camera_baseline_max_pair_m": 2.9808,
+      "median_scene_depth_m": 1.43,
+      "baseline_depth_ratio": 2.0844,
+      "triangulation_angle_deg": 92.37,
+      "parallax_confidence": 1.0,
+      "rotation_dominance_ratio": 2.48,
+      "translation_confidence": 1.0,
+      "parallax_verified": true
+    },
+    "depth_inference": {
+      "depth_backend": "DEPTH_ANYTHING_V2_METRIC",
+      "depth_model_version": "Depth-Anything-V2-Metric-Indoor-Small-hf",
+      "depth_output_units": "meters",
+      "depth_min_m": 0.35,
+      "depth_max_m": 6.0,
+      "depth_median_m": 2.2,
+      "depth_invalid_fraction": 0.0,
+      "depth_confidence_mean": 0.9,
+      "depth_temporal_variance": 0.05,
+      "depth_scale_consistency": 1.0,
+      "depth_edge_preservation_score": 0.85
+    },
+    "multiview_reasoning": {
+      "candidate_correspondence_count": 84326400,
+      "valid_depth_count": 84326400,
+      "accepted_correspondence_count": 11381003,
+      "rejected_invalid_depth": 0,
+      "rejected_reprojection": 15612688,
+      "rejected_depth_consistency": 12637862,
+      "rejected_occlusion": 726666,
+      "rejected_dynamic_objects": 504571,
+      "rejected_insufficient_parallax": 2182208,
+      "multiview_acceptance_fraction": 0.135,
+      "multiview_confidence": 0.135,
+      "multiview_status": "FAILED"
+    },
+    "adaptive_tuning": {
+      "tsdf_voxel_size_m": 0.03,
+      "tsdf_trunc_m": 0.09,
+      "ransac_threshold_px": 2.0,
+      "min_triangulation_angle_deg": 0.8,
+      "depth_consistency_rel_tol": 0.08,
+      "keyframe_stride": 1
+    }
+  },
+  "category_scores": {
+    "CAPTURE": 1.0,
+    "CAMERA": 0.311,
+    "PARALLAX": null,
+    "DEPTH": 0.986,
+    "REGISTRATION": 0.82,
+    "POINT_CLOUD": 1.0,
+    "GEOMETRY": 0.68,
+    "MESH": 1.0,
+    "TEXTURE": 1.0,
+    "REPROJECTION": 0.868,
+    "COVERAGE": 0.82
+  },
+  "category_gates": {
+    "CAPTURE": true,
+    "CAMERA": false,
+    "PARALLAX": false,
+    "DEPTH": true,
+    "MULTIVIEW_DEPTH": false,
+    "REGISTRATION": true,
+    "POINT_CLOUD": true,
+    "GEOMETRY": true,
+    "MESH": false,
+    "TEXTURE": true,
+    "REPROJECTION": true,
+    "COVERAGE": true,
+    "BACKEND_VERIFIED": true
+  },
+  "stage_reports": {
+    "00_capture": {
+      "video_path": "/app/uploads/clean/fdc5b7ec_capture.mp4",
+      "resolution": [
+        1920,
+        1440
+      ],
+      "decoded_resolution": [
+        1920,
+        1440
+      ],
+      "processing_resolution": [
+        960,
+        720
+      ],
+      "aspect_ratio": 1.3333,
+      "aspect_ratio_verified": true,
+      "video_orientation_deg": 0.0,
+      "video_orientation_auto_rotated": true,
+      "fps": 4.91,
+      "duration_sec": 95.27,
+      "total_frames": 468,
+      "mean_sharpness": 357.75,
+      "mean_exposure": 126.39,
+      "motion_blur_pct": 0.0,
+      "excessive_darkness_pct": 7.6,
+      "excessive_saturation_pct": 0.5,
+      "frame_duplication_pct": 0.0,
+      "usable_frame_pct": 100.0,
+      "verdict": "PASS"
+    },
+    "01_parallax": {
+      "status": "NEEDS_RESCAN",
+      "scale_status": "METRIC_ESTABLISHED",
+      "parallax_gate_passed": false,
+      "verified_multi_view_geometry": false,
+      "diagnostic_reconstruction_label": "DEGRADED",
+      "baseline_statistic": "maximum camera-center separation among overlapping pairs; not accumulated path length",
+      "baseline_input_units": null,
+      "trajectory_scale_consistent": false,
+      "baseline_measurement_status": "UNOBSERVABLE_NONUNIFORM_MONOCULAR_STEPS",
+      "total_baseline_displacement_m": null,
+      "baseline_statistics_input_units": null,
+      "threshold_min_baseline_m": 0.1,
+      "threshold_role": "advisory heuristic only",
+      "configuration": {
+        "max_keyframes": 16,
+        "min_baseline_m": 0.1,
+        "min_overlap": 0.2,
+        "min_correspondences": 30,
+        "min_angle_deg": 1.5,
+        "min_baseline_depth_ratio": 0.02,
+        "max_relative_depth_uncertainty": 0.25,
+        "min_sharpness": 8.0,
+        "max_reprojection_px": 2.0
+      },
+      "pair_count": 2211,
+      "useful_pair_count": 0,
+      "selected_keyframes": [],
+      "selected_pairs": [],
+      "pose_reliability": "UNVERIFIED",
+      "uncertainty_model": "First-order angular pixel/pose error and translation covariance bound; missing covariance rejects verification."
+    },
+    "02_calibration": {
+      "fx_estimated": 729.271,
+      "fy_estimated": 729.271,
+      "cx_estimated": 480.0,
+      "cy_estimated": 360.0,
+      "distortion_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intrinsics_source": "self_calibrated",
+      "intrinsics_confidence": 0.929,
+      "calibration_verified": true,
+      "calibration_uncertainty": 0.0682
+    },
+    "03_motion": {
+      "camera_rotation_per_frame_deg": [
+        3.44,
+        2.03,
+        6.43,
+        13.29,
+        8.28,
+        27.05,
+        2.93,
+        10.08,
+        49.13,
+        16.24,
+        34.88,
+        150.44,
+        131.5,
+        14.55,
+        27.23,
+        7.5,
+        1.57,
+        17.55
+      ],
+      "camera_translation_per_frame_m": [
+        0.1341,
+        0.2385,
+        0.3462,
+        0.6888,
+        0.1806,
+        0.7018,
+        0.3112,
+        0.0475,
+        0.6677,
+        0.1591,
+        0.1531,
+        0.0821,
+        0.026,
+        0.0805,
+        0.6734,
+        0.2392,
+        0.2284,
+        0.324
+      ],
+      "camera_baseline_total_m": 5.2821,
+      "camera_baseline_max_pair_m": 2.9808,
+      "median_scene_depth_m": 1.43,
+      "baseline_depth_ratio": 2.0844,
+      "triangulation_angle_deg": 92.37,
+      "parallax_confidence": 1.0,
+      "rotation_dominance_ratio": 2.48,
+      "translation_confidence": 1.0,
+      "parallax_verified": true
+    },
+    "04_depth": {
+      "model": "DEPTH_ANYTHING_V2_METRIC",
+      "metric_scale_status": "CALIBRATED_METRIC_NEURAL",
+      "depth_type": "METRIC",
+      "clutter_layer_active": true,
+      "frame_statistics": [
+        {
+          "frame_id": 0,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.802,
+          "max_depth_m": 2.745,
+          "median_depth_m": 2.359,
+          "confidence_ratio": 0.997,
+          "clutter_ratio": 0.39,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 1,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.66,
+          "max_depth_m": 2.937,
+          "median_depth_m": 2.488,
+          "confidence_ratio": 0.996,
+          "clutter_ratio": 0.413,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 2,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.51,
+          "max_depth_m": 2.701,
+          "median_depth_m": 2.245,
+          "confidence_ratio": 0.996,
+          "clutter_ratio": 0.429,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 3,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.512,
+          "max_depth_m": 2.566,
+          "median_depth_m": 2.114,
+          "confidence_ratio": 0.996,
+          "clutter_ratio": 0.447,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 4,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.915,
+          "max_depth_m": 2.015,
+          "median_depth_m": 1.465,
+          "confidence_ratio": 0.985,
+          "clutter_ratio": 0.376,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 5,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.956,
+          "max_depth_m": 2.049,
+          "median_depth_m": 1.518,
+          "confidence_ratio": 0.989,
+          "clutter_ratio": 0.367,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 6,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.726,
+          "max_depth_m": 1.6,
+          "median_depth_m": 1.218,
+          "confidence_ratio": 0.991,
+          "clutter_ratio": 0.381,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 7,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.528,
+          "max_depth_m": 1.045,
+          "median_depth_m": 0.662,
+          "confidence_ratio": 0.978,
+          "clutter_ratio": 0.043,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 8,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.515,
+          "max_depth_m": 1.661,
+          "median_depth_m": 0.667,
+          "confidence_ratio": 0.986,
+          "clutter_ratio": 0.048,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 9,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.881,
+          "max_depth_m": 1.967,
+          "median_depth_m": 1.116,
+          "confidence_ratio": 0.98,
+          "clutter_ratio": 0.649,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 10,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.015,
+          "max_depth_m": 1.711,
+          "median_depth_m": 1.264,
+          "confidence_ratio": 0.99,
+          "clutter_ratio": 0.483,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 11,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.76,
+          "max_depth_m": 1.217,
+          "median_depth_m": 0.99,
+          "confidence_ratio": 1.0,
+          "clutter_ratio": 0.12,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 12,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.649,
+          "max_depth_m": 2.106,
+          "median_depth_m": 1.026,
+          "confidence_ratio": 0.997,
+          "clutter_ratio": 0.055,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 13,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.26,
+          "max_depth_m": 2.266,
+          "median_depth_m": 1.832,
+          "confidence_ratio": 0.994,
+          "clutter_ratio": 0.273,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 14,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.064,
+          "max_depth_m": 1.72,
+          "median_depth_m": 1.383,
+          "confidence_ratio": 0.994,
+          "clutter_ratio": 0.37,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 15,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.662,
+          "max_depth_m": 2.016,
+          "median_depth_m": 1.256,
+          "confidence_ratio": 0.982,
+          "clutter_ratio": 0.302,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 16,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.36,
+          "max_depth_m": 1.428,
+          "median_depth_m": 1.013,
+          "confidence_ratio": 0.984,
+          "clutter_ratio": 0.197,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 17,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.35,
+          "max_depth_m": 1.512,
+          "median_depth_m": 0.98,
+          "confidence_ratio": 0.986,
+          "clutter_ratio": 0.192,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 18,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.415,
+          "max_depth_m": 2.258,
+          "median_depth_m": 1.504,
+          "confidence_ratio": 0.975,
+          "clutter_ratio": 0.173,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 19,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.488,
+          "max_depth_m": 1.521,
+          "median_depth_m": 1.059,
+          "confidence_ratio": 0.989,
+          "clutter_ratio": 0.102,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 20,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.739,
+          "max_depth_m": 3.737,
+          "median_depth_m": 1.972,
+          "confidence_ratio": 0.967,
+          "clutter_ratio": 0.324,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 21,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.827,
+          "max_depth_m": 3.909,
+          "median_depth_m": 1.822,
+          "confidence_ratio": 0.963,
+          "clutter_ratio": 0.308,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 22,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.762,
+          "max_depth_m": 3.679,
+          "median_depth_m": 2.037,
+          "confidence_ratio": 0.965,
+          "clutter_ratio": 0.303,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 23,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.891,
+          "max_depth_m": 2.845,
+          "median_depth_m": 1.793,
+          "confidence_ratio": 0.981,
+          "clutter_ratio": 0.435,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 24,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.861,
+          "max_depth_m": 2.079,
+          "median_depth_m": 1.64,
+          "confidence_ratio": 0.979,
+          "clutter_ratio": 0.447,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 25,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.369,
+          "max_depth_m": 3.433,
+          "median_depth_m": 1.976,
+          "confidence_ratio": 0.98,
+          "clutter_ratio": 0.277,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 26,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.862,
+          "max_depth_m": 2.212,
+          "median_depth_m": 1.52,
+          "confidence_ratio": 0.979,
+          "clutter_ratio": 0.527,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 27,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.691,
+          "max_depth_m": 1.977,
+          "median_depth_m": 1.395,
+          "confidence_ratio": 0.991,
+          "clutter_ratio": 0.259,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 28,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 1.114,
+          "max_depth_m": 2.792,
+          "median_depth_m": 1.844,
+          "confidence_ratio": 0.988,
+          "clutter_ratio": 0.623,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 29,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.498,
+          "max_depth_m": 1.293,
+          "median_depth_m": 0.948,
+          "confidence_ratio": 0.984,
+          "clutter_ratio": 0.59,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 30,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.509,
+          "max_depth_m": 1.127,
+          "median_depth_m": 0.702,
+          "confidence_ratio": 0.993,
+          "clutter_ratio": 0.592,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        },
+        {
+          "frame_id": 31,
+          "resolution": [
+            960,
+            720
+          ],
+          "min_depth_m": 0.571,
+          "max_depth_m": 1.172,
+          "median_depth_m": 0.856,
+          "confidence_ratio": 0.989,
+          "clutter_ratio": 0.468,
+          "depth_units": "meters",
+          "depth_type": "METRIC"
+        }
+      ]
+    },
+    "07_two_view": {
+      "gate_passed": false,
+      "outcome": "PROVISIONAL",
+      "metric_verification": "NOT_ESTABLISHED",
+      "pairs": [
+        {
+          "gate_passed": false,
+          "outcome": "PROVISIONAL",
+          "overlap_ratio": 0.855,
+          "depth_residual_m": 0.2381,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: PROVISIONAL (overlap: 0.85, residual: 0.238m)"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "STRICT_PASS",
+          "overlap_ratio": 0.799,
+          "depth_residual_m": 0.0488,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": null
+        },
+        {
+          "gate_passed": false,
+          "outcome": "PROVISIONAL",
+          "overlap_ratio": 0.724,
+          "depth_residual_m": 0.1463,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: PROVISIONAL (overlap: 0.72, residual: 0.146m)"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "RECOVERED_WITH_BOUNDED_ADAPTATION",
+          "overlap_ratio": 0.457,
+          "depth_residual_m": 0.0689,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": {
+            "min_overlap": 0.25,
+            "max_depth_residual_m": 0.12
+          },
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: RECOVERED_WITH_BOUNDED_ADAPTATION (overlap: 0.46, residual: 0.069m)"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "RECOVERED_WITH_BOUNDED_ADAPTATION",
+          "overlap_ratio": 0.832,
+          "depth_residual_m": 0.0709,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": {
+            "min_overlap": 0.25,
+            "max_depth_residual_m": 0.12
+          },
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: RECOVERED_WITH_BOUNDED_ADAPTATION (overlap: 0.83, residual: 0.071m)"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "PROVISIONAL",
+          "overlap_ratio": 0.7,
+          "depth_residual_m": 0.1516,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: PROVISIONAL (overlap: 0.70, residual: 0.152m)"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "PROVISIONAL",
+          "overlap_ratio": 0.567,
+          "depth_residual_m": 0.2317,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: PROVISIONAL (overlap: 0.57, residual: 0.232m)"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "STRICT_PASS",
+          "overlap_ratio": 0.805,
+          "depth_residual_m": 0.0286,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": null
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "error_reason": "Insufficient overlap"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "STRICT_PASS",
+          "overlap_ratio": 0.761,
+          "depth_residual_m": 0.0486,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": null
+        },
+        {
+          "gate_passed": false,
+          "outcome": "FAILED",
+          "overlap_ratio": 0.316,
+          "depth_residual_m": 0.2706,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: FAILED (overlap: 0.32, residual: 0.271m)"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "error_reason": "No valid projected points in view 2"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "error_reason": "Insufficient overlap"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "FAILED",
+          "overlap_ratio": 0.617,
+          "depth_residual_m": 0.4536,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: FAILED (overlap: 0.62, residual: 0.454m)"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "FAILED",
+          "overlap_ratio": 0.36,
+          "depth_residual_m": 0.402,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: FAILED (overlap: 0.36, residual: 0.402m)"
+        },
+        {
+          "gate_passed": true,
+          "outcome": "RECOVERED_WITH_BOUNDED_ADAPTATION",
+          "overlap_ratio": 0.599,
+          "depth_residual_m": 0.0742,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": {
+            "min_overlap": 0.25,
+            "max_depth_residual_m": 0.12
+          },
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: RECOVERED_WITH_BOUNDED_ADAPTATION (overlap: 0.60, residual: 0.074m)"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "PROVISIONAL",
+          "overlap_ratio": 0.523,
+          "depth_residual_m": 0.2419,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: PROVISIONAL (overlap: 0.52, residual: 0.242m)"
+        },
+        {
+          "gate_passed": false,
+          "outcome": "FAILED",
+          "overlap_ratio": 0.327,
+          "depth_residual_m": 0.7357,
+          "original_thresholds": {
+            "min_overlap": 0.4,
+            "max_depth_residual_m": 0.05
+          },
+          "adjusted_thresholds": null,
+          "reprojection_error_px": 0.66,
+          "depth_ordering_consistent": true,
+          "error_reason": "Outcome: FAILED (overlap: 0.33, residual: 0.736m)"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        },
+        {
+          "gate_passed": false,
+          "overlap_ratio": 0.0,
+          "depth_residual_m": 99.0,
+          "status": "FAIL",
+          "reason": "Insufficient tracked camera views for two-view verification"
+        }
+      ],
+      "overlap_ratio": 0.298,
+      "depth_residual_m": 99.0,
+      "reprojection_error_px": 0.66,
+      "depth_ordering_consistent": true,
+      "threshold_logging": {
+        "original": {
+          "min_overlap": 0.4,
+          "max_depth_residual_m": 0.05
+        },
+        "adapted": null
+      },
+      "error_reason": "Stage 07 validation outcome: PROVISIONAL"
+    },
+    "09_registration": {
+      "total_raw_points": 1459200,
+      "confidence_filtered_points": 1443534,
+      "voxel_downsampled_points": 370644,
+      "consensus_surviving_points": 303962,
+      "statistical_clean_points": 298149,
+      "clutter_isolated_points": 178750,
+      "consensus_support_ratio": 0.82,
+      "status": "PASS"
+    },
+    "10_pointcloud": {
+      "total_points": 298149,
+      "bounding_box_min": [
+        -3.182589489867505,
+        -3.1305999099936974,
+        -0.7780715748804278
+      ],
+      "bounding_box_max": [
+        1.6500917372662396,
+        0.8155831252740247,
+        3.692610163212955
+      ],
+      "dimensions_m": {
+        "width_x": 4.832681227133745,
+        "height_y": 3.946183035267722,
+        "depth_z": 4.470681738093383
+      },
+      "room_ceiling_height_m": null,
+      "floor_level_m": 0.0,
+      "dimension_semantics": "observed_cloud_AABB_not_room_height"
+    },
+    "15_mesh": {
+      "vertex_count": 64270,
+      "triangle_count": 116371,
+      "strict_non_manifold_edges": 0,
+      "boundary_edges": 12365,
+      "non_manifold_vertices": 67,
+      "connected_components_count": 632,
+      "largest_component_triangles": 79151,
+      "largest_component_ratio": 0.68,
+      "self_intersecting_triangles": 7888,
+      "degenerate_triangles": 7888,
+      "floating_boundary_bubbles_clipped": true,
+      "below_floor_vertices_count": 48744,
+      "corner_dihedral_angle_deg": 90.0,
+      "bounding_box_min": [
+        -3.191,
+        -3.105,
+        -0.675
+      ],
+      "bounding_box_max": [
+        1.635,
+        0.804,
+        4.061
+      ],
+      "dimensions_m": {
+        "width_x": 4.83,
+        "height_y": 3.91,
+        "depth_z": 4.74
+      },
+      "validation_verdict": "FAIL",
+      "reconstruction_backend": {
+        "depth_model": "DEPTH_ANYTHING_V2_METRIC",
+        "pose_estimator": "DIRECT_3D_2D_PNP_RANSAC",
+        "fusion_engine": "TSDF_SCALABLE_VOLUME",
+        "meshing_method": "TSDF_MARCHING_CUBES_TOPOLOGY_PRESERVING",
+        "voxel_length_m": 0.03,
+        "sdf_trunc_m": 0.09,
+        "depth_range_m": [
+          0.4,
+          5.0
+        ],
+        "integrated_frames": 19
+      }
+    },
+    "18_texture": {
+      "atlas_resolution": "2048x2048",
+      "material_file": "textured_mesh.mtl",
+      "mesh_file": "textured_mesh.obj",
+      "non_background_ratio": 99.96,
+      "surface_coverage_pct": 99.99,
+      "texture_sharpness": 1823.94,
+      "color_variance": 383.84,
+      "synthetic_projection_test": "PASSED",
+      "validation_verdict": "PASS"
+    },
+    "21_reprojection": {
+      "mean_pixel_rmse": 0.66,
+      "geometric_reprojection": {
+        "mean_rmse_px": 0.66,
+        "median_error_px": 0.66,
+        "p90_error_px": 0.66,
+        "p95_error_px": 0.66,
+        "outlier_percentage_gt_3px": 0.0,
+        "status": "PASS"
+      },
+      "photometric_intensity": {
+        "color_intensity_rmse_0_255": 68.81,
+        "color_intensity_percentage_error": 26.98,
+        "status": "FAIL"
+      },
+      "evaluated_frames": {
+        "frame_00": {
+          "reprojected_points": 26069,
+          "photometric_intensity_rmse": 44.95,
+          "diff_map": "21_reprojection/reproj_frame_00.png"
+        },
+        "frame_08": {
+          "reprojected_points": 4403,
+          "photometric_intensity_rmse": 97.41,
+          "diff_map": "21_reprojection/reproj_frame_08.png"
+        },
+        "frame_16": {
+          "reprojected_points": 3582,
+          "photometric_intensity_rmse": 64.07,
+          "diff_map": "21_reprojection/reproj_frame_16.png"
+        }
+      },
+      "metric_semantics": "Decoupled 2D geometric pixel Euclidean reprojection error (px) vs 8-bit photometric color intensity difference (0..255)",
+      "status": "FAIL"
+    }
+  },
+  "recovery_history": [
+    {
+      "stage": "STAGE_05b",
+      "failure_reason": "insufficient_multiview_depth_evidence",
+      "detected_metric": 0.0,
+      "threshold": 0.15,
+      "recovery_action": "MONOCULAR_PRIOR",
+      "retry_count": 1,
+      "result": "DEGRADED",
+      "timestamp": "2026-11-25 18:30:52"
+    },
+    {
+      "stage": "STAGE_07",
+      "failure_reason": "two_view_overlap_low",
+      "detected_metric": 0.298,
+      "threshold": 0.4,
+      "recovery_action": "provisional_continuation",
+      "retry_count": 1,
+      "result": "PROVISIONAL",
+      "timestamp": "2026-11-25 18:30:52"
+    }
+  ],
+  "adaptive_optimization_history": []
+}
