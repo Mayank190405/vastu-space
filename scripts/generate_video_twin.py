@@ -3664,7 +3664,8 @@ class VastuDigitalTwinPipeline:
                     }}
                 }});
                 scene.add(meshObject);
-                meshObject.visible = true;
+                const meshToggle = document.getElementById('toggle-mesh');
+                meshObject.visible = meshToggle ? meshToggle.checked : true;
 
                 const wireGroup = new THREE.Group();
                 meshObject.traverse((child) => {{
@@ -3675,7 +3676,8 @@ class VastuDigitalTwinPipeline:
                     }}
                 }});
                 wireframeObject = wireGroup;
-                wireframeObject.visible = false;
+                const wireToggle = document.getElementById('toggle-wireframe');
+                wireframeObject.visible = wireToggle ? wireToggle.checked : false;
                 scene.add(wireframeObject);
 
                 const box = new THREE.Box3().setFromObject(meshObject);
@@ -3706,7 +3708,8 @@ class VastuDigitalTwinPipeline:
             }}
 
             pcdObject = new THREE.Points(geom, splatMaterial);
-            pcdObject.visible = false;
+            const pcdToggle = document.getElementById('toggle-pcd');
+            pcdObject.visible = pcdToggle ? pcdToggle.checked : false;
             pcdObject.name = "photorealistic_splat_twin";
             scene.add(pcdObject);
         }});
