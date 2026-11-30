@@ -3398,7 +3398,7 @@ class VastuDigitalTwinPipeline:
                 <input type="checkbox" id="toggle-wireframe">
             </label>
             <label class="toggle-row">
-                <span>Dense 3D Room Splats</span>
+                <span>Dense 3D Room Splats <small id="pcd-status" style="color:var(--gold); font-size:10px; margin-left:4px;">(Loading...)</small></span>
                 <input type="checkbox" id="toggle-pcd">
             </label>
             <div style="margin: 6px 0 10px 0;">
@@ -3699,6 +3699,7 @@ class VastuDigitalTwinPipeline:
         }});
 
         // 2. High-Density Photographic Splats (Secondary Layer)
+        const pcdStatusEl = document.getElementById('pcd-status');
         plyLoader.load('dense_pointcloud_clean.ply', (geom) => {{
             geom.computeBoundingBox();
             if (!pcdBbox) {{
@@ -3712,6 +3713,22 @@ class VastuDigitalTwinPipeline:
             pcdObject.visible = pcdToggle ? pcdToggle.checked : false;
             pcdObject.name = "photorealistic_splat_twin";
             scene.add(pcdObject);
+            if (pcdStatusEl) {{
+                const cnt = geom.attributes.position ? Math.round(geom.attributes.position.count / 1000) : 0;
+                pcdStatusEl.textContent = `(${{cnt}}k pts)`;
+                pcdStatusEl.style.color = '#10b981';
+            }}
+        }}, (xhr) => {{
+            if (pcdStatusEl && xhr && xhr.total > 0) {{
+                const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+                pcdStatusEl.textContent = `(${{pct}}%)`;
+            }}
+        }}, (err) => {{
+            console.error('PLY splats failed to load:', err);
+            if (pcdStatusEl) {{
+                pcdStatusEl.textContent = '(Load error)';
+                pcdStatusEl.style.color = '#ef4444';
+            }}
         }});
 
         // Level Upright Bedroom Perspective
